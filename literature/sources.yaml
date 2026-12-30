@@ -1,0 +1,308 @@
+# AI-PHYSICS-LAB literature register.
+# Grades:  OPENED     = text (at least the abstract and the parts cited) actually read, via an automated
+#                       fetch-and-summary tool unless stated otherwise; not read line by line by a human.
+#          LOCATED    = bibliographic record found by web search (title, authors, venue, identifier seen in
+#                       the search result or a catalogue page); the paper itself was NOT read.
+#          UNVERIFIED = cited from memory or second-hand; treat with care.
+# Bibliographic fields copied from what the search/catalogue page showed. Volume/page numbers that were
+# NOT shown on a page we saw are marked "(vol./pages from memory, not checked)".
+# All entries checked 2026-12-30 (UTC). One entry per source; IDs are never reused.
+
+# ===================================================================== ITN / CR3BP
+- id: S-ITN-01
+  cite: "C. C. Conley, Low energy transit orbits in the restricted three-body problem, SIAM J. Appl. Math. 16 (1968)"
+  doi: 10.1137/0116060
+  grade: LOCATED
+  note: "SIAM page found (fetch failed). Origin of the transit / non-transit classification near L1, L2 used in E07."
+- id: S-ITN-02
+  cite: "R. P. McGehee, Some homoclinic orbits for the restricted three-body problem, PhD thesis, Univ. of Wisconsin (1969)"
+  grade: "LOCATED (second-hand: cited on R. McGehee's Wikipedia page and in course notes)"
+  note: "Proved the existence of homoclinic orbits to Lyapunov orbits; with Conley the theoretical base of 'tubes'."
+- id: S-ITN-03
+  cite: "W. S. Koon, M. W. Lo, J. E. Marsden, S. D. Ross, Heteroclinic connections between periodic orbits and resonance transitions in celestial mechanics, Chaos 10(2), 427-469 (2000)"
+  url: https://rossaoe.s4.es.cloud.vt.edu/papers/hetero_halos_2000.pdf
+  grade: OPENED (abstract page and first ~100,000 characters of the PDF, via automated fetch)
+  checked: >
+    Conventions (Omega includes mu(1-mu)/2; C = -2E), mu = 0.0009537, C = 3.037 for the heteroclinic
+    computation of Sec. III.E and C = 3.03 for the Oterma-like chain; sections U1..U4; the (2,2)
+    heteroclinic point near y = 0.042 on x = 1 - mu (their Fig. 22b). Reproduced in E06.
+- id: S-ITN-04
+  cite: "W. S. Koon, M. W. Lo, J. E. Marsden, S. D. Ross, Dynamical Systems, the Three-Body Problem and Space Mission Design (Springer 2007 printing, ISBN 9780387495156; free PDF on S. Ross's site)"
+  url: https://ross.aoe.vt.edu/books/space_book.html
+  grade: LOCATED
+- id: S-ITN-05
+  cite: "S. D. Ross, The Interplanetary Transport Network, American Scientist 94 (2006)"
+  url: https://rossaoe.s4.es.cloud.vt.edu/papers/AmericanScientist2006.pdf
+  grade: LOCATED (vol. from memory, not checked)
+  note: "Popular account; the name 'Interplanetary Transport Network' (ITN)."
+- id: S-ITN-06
+  cite: "G. Gomez, W. S. Koon, M. W. Lo, J. E. Marsden, J. Masdemont, S. D. Ross, Connecting orbits and invariant manifolds in the spatial restricted three-body problem, Nonlinearity 17 (2004)"
+  url: https://ross.aoe.vt.edu/papers/3D_nonlinearity.html
+  grade: LOCATED
+- id: S-ITN-07
+  cite: "J. Llibre, R. Martinez, C. Simo, Tranversality of the invariant manifolds associated to the Lyapunov family of periodic orbits near L2 in the restricted three-body problem, J. Differential Equations 58 (1985)"
+  grade: LOCATED (vol. from memory, not checked)
+- id: S-ITN-08
+  cite: "D. Wilczak, P. Zgliczynski, Heteroclinic connections between periodic orbits in planar restricted circular three-body problem - a computer assisted proof, Commun. Math. Phys. 234 (2003)"
+  doi: 10.1007/s00220-002-0709-0
+  arxiv: math/0201278
+  grade: OPENED (arXiv abstract and the PDF's Sections 1-2, via automated fetch)
+  checked: >
+    Same frame and the same Omega (with mu(1-mu)/2) as S-ITN-03; mu = 0.0009537, C = 3.03. Theorem 1.1:
+    heteroclinic connections between the L1 and L2 Lyapunov orbits in both directions, plus homoclinic
+    orbits in the Sun and exterior regions; Theorem 1.2: symbolic dynamics on 4 symbols. Transversality
+    NOT proved there (covering relations instead). This is the rigorous counterpart of our E06.
+- id: S-ITN-09
+  cite: "D. Wilczak, P. Zgliczynski, Heteroclinic connections ... - a computer assisted proof, part II (arXiv math/0401146)"
+  grade: LOCATED
+- id: S-ITN-10
+  cite: "M. J. Capinski, Lyapunov orbits at L2 and transversal intersections of invariant manifolds in the Jupiter-Sun planar restricted circular three body problem (arXiv 1109.1439)"
+  grade: OPENED (abstract and theorem statements, via automated fetch)
+  checked: "Computer-assisted proof of a Lyapunov family at L2 and of TRANSVERSAL intersection of its manifolds near the Oterma energy (mu = 0.0009537, h = 1.515)."
+- id: S-ITN-11
+  cite: "N. Todorovic, D. Wu, A. J. Rosengren, The arches of chaos in the Solar System, Science Advances 6 (2020)"
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7688325
+  grade: LOCATED (vol. from memory, not checked)
+- id: S-ITN-12
+  cite: "K. C. Howell, Three-dimensional, periodic, 'halo' orbits, Celestial Mechanics 32, 53 (1984)"
+  url: https://ui.adsabs.harvard.edu/abs/1984CeMec..32...53H/abstract
+  grade: LOCATED
+- id: S-ITN-13
+  cite: "D. L. Richardson, Analytic construction of periodic orbits about the collinear points, Celestial Mechanics 22, 241 (1980)"
+  url: https://ui.adsabs.harvard.edu/abs/1980CeMec..22..241R/abstract
+  grade: LOCATED
+- id: S-ITN-14
+  cite: "E. A. Belbruno, J. K. Miller, Sun-perturbed Earth-to-Moon transfers with ballistic capture, J. Guidance, Control, and Dynamics (1993)"
+  url: https://ntrs.nasa.gov/citations/19930057901
+  grade: LOCATED
+  note: "The Hiten rescue trajectory; weak stability boundary."
+- id: S-ITN-15
+  cite: "W. S. Koon, M. W. Lo, J. E. Marsden, S. D. Ross, Low energy transfer to the Moon, Celestial Mechanics and Dynamical Astronomy 81 (2001)"
+  doi: 10.1023/A:1013359120468
+  grade: LOCATED
+- id: S-ITN-16
+  cite: "E. Canalias, J. J. Masdemont, Homoclinic and heteroclinic transfer trajectories between planar Lyapunov orbits in the Sun-Earth and Earth-Moon systems, Discrete Contin. Dyn. Syst. (2006)"
+  url: https://portal.mardi4nfdi.de/wiki/Publication:2496404
+  grade: LOCATED
+- id: S-ITN-17
+  cite: "K. C. Howell, B. T. Barden, M. W. Lo, Application of dynamical systems theory to trajectory design for a libration point mission, J. Astronautical Sciences 45 (1997)"
+  url: https://link.springer.com/article/10.1007/BF03546374
+  grade: LOCATED
+  note: "Genesis mission design."
+- id: S-ITN-18
+  cite: "V. Szebehely, Theory of Orbits: The Restricted Problem of Three Bodies, Academic Press (1967)"
+  grade: LOCATED
+- id: S-ITN-19
+  cite: "G. Gomez, A. Jorba, J. Masdemont, C. Simo, Dynamics and Mission Design Near Libration Points (4 vols), World Scientific (2001)"
+  doi: 10.1142/4337
+  grade: LOCATED
+- id: S-ITN-20
+  cite: "J. S. Parker, R. L. Anderson, Low-Energy Lunar Trajectory Design, JPL Deep Space Communications and Navigation Series, Wiley (2014)"
+  grade: LOCATED
+- id: S-ITN-21
+  cite: "E. M. Zimovan, Characteristics and Design Strategies for Near Rectilinear Halo Orbits Within the Earth-Moon System, MS thesis, Purdue University (2017)"
+  url: https://docs.lib.purdue.edu/dissertations/AAI10615023
+  grade: LOCATED
+  note: "NRHOs; the 9:2 synodic-resonant NRHO is the Gateway baseline (Wikipedia 'Near-rectilinear halo orbit', LOCATED)."
+- id: S-ITN-22
+  cite: "NASA/JPL Solar System Dynamics, Three-Body Periodic Orbits API, version 1.0 (2020)"
+  url: https://ssd-api.jpl.nasa.gov/doc/periodic_orbits.html
+  grade: OPENED (documentation page) and USED (data downloaded 2026-12-30, data/jpl/MANIFEST.json)
+  checked: "Systems, families, normalisation, field names. The page gives no formula for 'stability'; we use nu = (|lambda_max| + 1/|lambda_max|)/2, which reproduces JPL's values (E04)."
+- id: S-ITN-23
+  cite: "B. Sicardy, Stability of the triangular Lagrange points beyond Gascheau's value, Celest. Mech. Dyn. Astron. (2010)"
+  url: https://hal.archives-ouvertes.fr/hal-00552502
+  grade: LOCATED
+  note: "History of the Gascheau (1843) / Routh (1875) criterion 27 mu (1 - mu) < 1."
+- id: S-ITN-24
+  cite: "L. Liu, P. A. S. Salomao, The dynamics through the first two Lagrange necks in the small-mass restricted three-body problem (arXiv 2611.09034)"
+  grade: OPENED (abstract and theorem statements, via automated fetch)
+  checked: "Rigorous (pseudoholomorphic curves): finite energy foliations up to slightly above the L2 value for small mu; infinitely many homoclinics to both Lyapunov orbits. Preprint."
+- id: S-ITN-25
+  cite: "M. Barcelona, A. Haro, J. M. Mondelo, On the structure of the sets of connections between libration points and some applications (arXiv 2611.15361)"
+  grade: OPENED (abstract, via automated fetch)
+  checked: "Numerical connectivity maps between L1/L2 centre manifolds (Lyapunov, halo, Lissajous, quasi-halo) in Earth-Moon and Sun-Earth. Preprint."
+
+- id: S-ITN-26
+  cite: "D. Davis, S. Bhatt, K. Howell, J.-W. Jang, R. Whitley, F. Clark, D. Guzzetti, E. Zimovan, G. Barton, Orbit maintenance and navigation of human spacecraft at cislunar near rectilinear halo orbits, AAS 17-269 (2017)"
+  url: https://ntrs.nasa.gov/api/citations/20170001347/downloads/20170001347.pdf
+  grade: "OPENED (NTRS PDF, via automated fetch, 2026-12-30)"
+  checked: >
+    "A slightly higher NRHO with rp ~ 3233 km is in a 9:2 resonance with the lunar synodic cycle"; the
+    label refers to the CR3BP orbit. The constants (mass ratio, length and time units) behind that number were
+    not stated in the part we read. Compared with E05 (3249 km in units l* = 384,400 km).
+
+# ===================================================================== N-body / Arnold diffusion
+- id: S-NB-01
+  cite: "V. I. Arnold, Instability of dynamical systems with several degrees of freedom, Dokl. Akad. Nauk SSSR (1964)"
+  url: https://mathnet.ru/eng/dan29524
+  grade: LOCATED
+- id: S-NB-02
+  cite: "A. Delshams, R. de la Llave, T. M. Seara, A geometric mechanism for diffusion in Hamiltonian systems overcoming the large gap problem: heuristics and rigorous verification on a model, Mem. Amer. Math. Soc. 179, no. 844 (2006)"
+  url: https://bookstore.ams.org/MEMO/179/844
+  grade: LOCATED
+- id: S-NB-03
+  cite: "P. Bernard, V. Kaloshin, K. Zhang, Arnold diffusion in arbitrary degrees of freedom and normally hyperbolic invariant cylinders, Acta Math. 217(1) (2016)"
+  url: https://projecteuclid.org/journals/acta-mathematica/volume-217/issue-1/Arnold-diffusion-in-arbitrary-degrees-of-freedom-and-normally-hyperbolic/10.1007/s11511-016-0141-5.full
+  grade: LOCATED
+- id: S-NB-04
+  cite: "V. Kaloshin, K. Zhang, Arnold Diffusion for Smooth Systems of Two and a Half Degrees of Freedom, Annals of Mathematics Studies 208, Princeton (2020)"
+  grade: LOCATED
+- id: S-NB-05
+  cite: "M. J. Capinski, M. Gidea, R. de la Llave, Arnold diffusion in the planar elliptic restricted three-body problem: mechanism and numerical verification (arXiv 1510.00591)"
+  grade: OPENED (abstract and the parts on rigour, via automated fetch)
+  checked: "mu = 0.0009537; key conditions checked numerically, explicitly NOT a computer-assisted proof (round-off/truncation not bounded)."
+- id: S-NB-06
+  cite: "A. Delshams, V. Kaloshin, A. de la Rosa, T. M. Seara, Global instability in the restricted planar elliptic three body problem, Commun. Math. Phys. (2019)"
+  doi: 10.1007/s00220-018-3248-z
+  grade: LOCATED
+- id: S-NB-07
+  cite: "A. Chenciner, R. Montgomery, A remarkable periodic solution of the three-body problem in the case of equal masses, Annals of Math. 152 (2000)"
+  arxiv: math/0011268
+  grade: LOCATED
+- id: S-NB-08
+  cite: "Z. Xia, The existence of noncollision singularities in Newtonian systems, Annals of Math. (1992)"
+  grade: "LOCATED (second-hand: Wikipedia 'Painleve conjecture', 'Zhihong Xia')"
+- id: S-NB-09
+  cite: "J. Xue, Non-collision singularities in a planar 4-body problem, Acta Math. 224(2) (2020)"
+  arxiv: "1409.0048"
+  grade: LOCATED
+- id: S-NB-10
+  cite: "M. Suvakov, V. Dmitrasinovic, Three classes of Newtonian three-body planar periodic orbits, Phys. Rev. Lett. 110, 114301 (2013)"
+  arxiv: "1303.0181"
+  grade: LOCATED
+- id: S-NB-11
+  cite: "X. Li, S. Liao, More than six hundred new families of Newtonian periodic planar collisionless three-body orbits (arXiv 1705.00527)"
+  grade: LOCATED
+- id: S-NB-12
+  cite: "M. Hampton, R. Moeckel, Finiteness of relative equilibria of the four-body problem, Invent. Math. (2006)"
+  url: https://experts.umn.edu/en/publications/finiteness-of-relative-equilibria-of-the-four-body-problem/
+  grade: LOCATED
+- id: S-NB-13
+  cite: "A. Albouy, V. Kaloshin, Finiteness of central configurations of five bodies in the plane, Annals of Math. 176(1) (2012)"
+  url: https://annals.math.princeton.edu/2012/176-1/p10
+  grade: LOCATED
+- id: S-NB-14
+  cite: "T. S. Tomar, Smale's sixth problem for five bodies in the plane, with a proof formalized in Lean (arXiv 2610.13100, Oct 2026)"
+  grade: OPENED (abstract and introduction, via automated fetch)
+  checked: >
+    Claims finiteness of planar 5-body central configurations for ALL positive masses, extending
+    Albouy-Kaloshin, using exact computer algebra, rigorous interval numerics and a Lean proof of the main
+    theorem (Zenodo). Which parts are inside Lean could not be read. Very recent preprint, not peer reviewed.
+- id: S-NB-15
+  cite: "Finiteness of planar central configurations of five bodies with positive masses (arXiv 2610.28168)"
+  grade: LOCATED (title only; the S-NB-14 note mentions a related submission by Z. Chen and Z. Tong)
+
+- id: S-NB-16
+  cite: "C. Moore, Braids in classical dynamics, Phys. Rev. Lett. 70, 3675 (1993)"
+  grade: UNVERIFIED
+  note: "Cited from memory as the first numerical discovery of the figure-eight; record not looked up in this session."
+
+# ===================================================================== warp metrics / energy conditions
+- id: S-WP-01
+  cite: "M. Alcubierre, The warp drive: hyper-fast travel within general relativity, Class. Quantum Grav. 11, L73 (1994)"
+  arxiv: gr-qc/0009013
+  grade: LOCATED
+- id: S-WP-02
+  cite: "M. J. Pfenning, L. H. Ford, The unphysical nature of 'warp drive', Class. Quantum Grav. 14, 1743 (1997)"
+  arxiv: gr-qc/9702026
+  url: https://ar5iv.labs.arxiv.org/html/gr-qc/9702026
+  grade: "OPENED (ar5iv HTML: abstract and Eqs. 4-5, 8, 23, 25-31, via automated fetch, 2026-12-30)"
+  checked: >
+    Eq. 8 is the Eulerian energy density -(1/8pi) v^2 rho^2/(4 r_s^2) f'^2 (matches E09 step 3); Eq. 26 is
+    E = -(1/12) v^2 int r^2 f'^2 dr (matches E09 step 5); Eq. 28 is the piecewise-linear wall value
+    -(1/12) v^2 (R^2/Delta + Delta/12) (matches E09 step 5b); Eq. 5 gives Delta ~ 2/sigma for large sigma R.
+    Quantum inequalities force Delta <= 10^2 v L_Planck (Eq. 23), giving E <= -6.2e65 v grams for R ~ 100 m
+    (Eq. 29), "roughly ten orders of magnitude greater than the total mass of the entire visible universe".
+    The CQG page number 1743 is from memory, not checked.
+- id: S-WP-03
+  cite: "C. Van Den Broeck, A 'warp drive' with more reasonable total energy requirements, Class. Quantum Grav. 16 (1999)"
+  arxiv: gr-qc/9905084
+  grade: LOCATED
+- id: S-WP-04
+  cite: "J. Natario, Warp drive with zero expansion, Class. Quantum Grav. 19 (2002)"
+  arxiv: gr-qc/0110086
+  grade: LOCATED
+- id: S-WP-05
+  cite: "F. S. N. Lobo, M. Visser, Fundamental limitations on 'warp drive' spacetimes, Class. Quantum Grav. 21 (2004)"
+  arxiv: gr-qc/0406083
+  grade: LOCATED
+- id: S-WP-06
+  cite: "E. W. Lentz, Breaking the warp barrier: hyper-fast solitons in Einstein-Maxwell-plasma theory, Class. Quantum Grav. 38, 075015 (2021)"
+  arxiv: "2006.07125"
+  grade: LOCATED
+- id: S-WP-07
+  cite: "A. Bobrick, G. Martire, Introducing physical warp drives, Class. Quantum Grav. 38 (2021)"
+  arxiv: "2102.06824"
+  grade: LOCATED
+- id: S-WP-08
+  cite: "S. D. B. Fell, L. Heisenberg, Positive energy warp drive from hidden geometric structures, Class. Quantum Grav. 38 (2021)"
+  arxiv: "2104.06488"
+  grade: LOCATED
+- id: S-WP-09
+  cite: "J. Santiago, S. Schuster, M. Visser, Generic warp drives violate the null energy condition, Phys. Rev. D 105, 064038 (2022)"
+  arxiv: "2105.03079"
+  grade: OPENED (abstract, via automated fetch)
+  checked: "Earlier positive-energy claims only checked Eulerian observers; generic warp drives violate the NEC (hence WEC, SEC, DEC) in GR."
+- id: S-WP-10
+  cite: "J. Fuchs, C. Helmerich, A. Bobrick, L. Sellers, B. Melcher, G. Martire, Constant velocity physical warp drive solution, Class. Quantum Grav. 41, 095013 (2024)"
+  doi: 10.1088/1361-6382/ad26aa
+  arxiv: "2405.02709"
+  grade: OPENED (abstract, via automated fetch)
+  checked: "Subluminal, constant-velocity solution: a regular matter shell plus an Alcubierre-like shift; all energy conditions claimed satisfied, checked NUMERICALLY (Warp Factory)."
+- id: S-WP-11
+  cite: "C. Helmerich et al., Analyzing warp drive spacetimes with Warp Factory (arXiv 2404.03095)"
+  grade: LOCATED (journal version not checked)
+- id: S-WP-12
+  cite: "S. Finazzi, S. Liberati, C. Barcelo, Semiclassical instability of dynamical warp drives, Phys. Rev. D 79, 124017 (2009)"
+  arxiv: "0904.0141"
+  grade: LOCATED
+- id: S-WP-13
+  cite: "L. H. Ford, T. A. Roman, Quantum field theory constrains traversable wormhole geometries (1996)"
+  arxiv: gr-qc/9510071
+  grade: LOCATED
+- id: S-WP-14
+  cite: "E. Curiel, A primer on energy conditions, in Towards a Theory of Spacetime Theories, Einstein Studies 13 (2017)"
+  arxiv: "1405.0403"
+  grade: LOCATED
+- id: S-WP-15
+  cite: "A. E. Everett, Warp drive and causality, Phys. Rev. D (1996)"
+  arxiv: gr-qc/9511068
+  grade: LOCATED
+- id: S-WP-16
+  cite: "S. V. Krasnikov, Hyperfast travel in general relativity, Phys. Rev. D (1998)"
+  arxiv: gr-qc/9702049
+  grade: LOCATED
+- id: S-WP-17
+  cite: "S. Schuster, J. Santiago, M. Visser, ADM mass in warp drive spacetimes, Gen. Relativ. Gravit. (2023)"
+  doi: 10.1007/s10714-022-03061-9
+  grade: LOCATED
+- id: S-WP-18
+  cite: "K. Clough, T. Dietrich, S. Khan, What no one has seen before: gravitational waveforms from warp drive collapse, Open J. Astrophys. (2024)"
+  arxiv: "2406.02466"
+  grade: LOCATED
+- id: S-WP-19
+  cite: "H. White, Warp Field Mechanics 101, NASA Technical Reports Server 20110015936 (2011)"
+  url: https://ntrs.nasa.gov/citations/20110015936
+  grade: LOCATED
+  note: "Source of popular 'reduced energy' claims; a NASA technical report, not a peer-reviewed journal paper. Treat its numbers as UNVERIFIED."
+- id: S-WP-20
+  cite: "J. Rodal, A warp drive with predominantly positive invariant energy density and global Hawking-Ellis type I (arXiv 2512.18008)"
+  grade: OPENED (abstract and results summary, via automated fetch)
+  checked: "Irrotational shift; still violates NEC/WEC (reduced magnitudes, not satisfaction). Preprint."
+- id: S-WP-21
+  cite: "H. Barzegar, T. Buchert, Q. Vigneron, General formalism, classification, and demystification of the current warp-drive spacetimes (arXiv 2602.16495, Feb 2026)"
+  grade: OPENED (abstract and classification, via automated fetch)
+  checked: "Classes S-, R-, T-Warp; new no-go theorems; argues many 'physical warp drive' claims must be reassessed. Preprint."
+- id: S-WP-22
+  cite: "A. T. Le, On the boundary cost of source-consistent warp shells (arXiv 2605.25417, May 2026)"
+  grade: OPENED (abstract, via automated fetch)
+  checked: "Subluminal positive-energy shells: energy-condition failures concentrate at the source-vacuum boundary; no admissible shell found in a 600-configuration scan. Preprint."
+- id: S-WP-23
+  cite: "A. T. Le, Steering a warp drive without exotic matter (arXiv 2606.22531, June 2026)"
+  grade: OPENED (abstract, via automated fetch)
+  checked: "Accelerating a confined positive-energy shell requires radiating momentum (null dust); subluminal; DEC-satisfying shells for compactness 2m/R < 24/25. Preprint."
+- id: S-WP-24
+  cite: "N. Bolivar, I. Vasilev, G. Abellan, Zero expansion is not free: the sharp minimum of Eulerian negative energy in Natario warp drives (arXiv 2609.36211, Sept 2026)"
+  grade: OPENED (abstract, via automated fetch)
+  checked: "Sharp lower bound on the Lobo-Visser Eulerian negative-energy integral for divergence-free shifts (thin wall: ~ v^2 R^4 / Delta^3 with constant 1/4). Preprint."

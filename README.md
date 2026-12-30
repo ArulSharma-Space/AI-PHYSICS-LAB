@@ -1,2 +1,96 @@
 # AI-PHYSICS-LAB
-Audit-and-reproduction lab for celestial mechanics and general relativity: Interplanetary Transport Network first. Every claim labelled; nothing claimed without proof.
+
+**An audit-and-reproduction lab for celestial mechanics (the Interplanetary Transport Network, the N-body
+problem) and for energy conditions of warp-drive metrics.**
+
+> **Scope.** Nothing in this repository is a new physical result, and nothing claims to solve an open
+> problem. It records what was computed or proved, how, and how well it agrees with independent data
+> (NASA/JPL) and the literature. Every claim carries exactly one status label. Every computational claim
+> points to a reproducible experiment folder.
+
+Maintainer: Arul Sharma (student). Code and documents in this first version were written by an AI
+assistant (Claude, Anthropic); see `contribution_log/`. Nothing here has yet had an independent human
+review.
+
+Companion repository: [AI-MATH-LAB](https://github.com/ArulSharma-Space/AI-MATH-LAB) (Boolean circuit
+complexity). Same conventions.
+
+---
+
+## 1. Main results (v0.1.0, 2026-12-30)
+
+| ID | Statement | Status | Evidence |
+|---|---|---|---|
+| PHY-C01, C03, C04 | Equilibria of the CR3BP. Collinear points are saddle × centre × centre for all μ (c2 > 1). Routh's μ_R = (1 - √69/9)/2 | PROVED (hand), KNOWN | `proofs/collinear_points.md`, E02 |
+| PHY-C02 | L1, L2, L3 of 8 systems enclosed to width 2e-35 with their Jacobi constants. Agrees with JPL to ≤ 1.3e-12 | PROVED (computer-assisted, interval arithmetic) | E01 |
+| PHY-C06 | Our Earth-Moon Lyapunov families pass through JPL's orbits (period ≤ 1.3e-10 relative over 600 orbits) | EXPERIMENTALLY TESTED | E04 |
+| PHY-C08, C09 | Halo families from our own bifurcations (L1 north, L2 south) match JPL (period ≤ 5e-12 relative) | EXPERIMENTALLY TESTED | E05 |
+| PHY-C10 | The 9:2 NRHO (the Gateway orbit class): perilune 2,936 km in JPL's units, NRHO_B_RP km in 384,400 km units vs 3,233 km published. The difference is the choice of units | EXPERIMENTALLY TESTED | E05, R01 §5 |
+| PHY-C11 | Conley's transit criterion: 2000/2000 random Sun-Jupiter states behave as the theorem says (C = 3.037) | EXPERIMENTALLY TESTED (of a KNOWN theorem) | E07 |
+| PHY-C12, C13 | L1 → L2 heteroclinic connections in Sun-Jupiter at the energies of KLMR (2000) and of the Wilczak-Zgliczyński proof | EXPERIMENTALLY TESTED (existence KNOWN) | E06 |
+| PHY-C07 | Stability index of L2 Lyapunov orbits passing inside the Moon | UNVERIFIED (ill-conditioned) | E04, roadmap week 1 |
+| PHY-C14, C15 | Figure-eight three-body choreography reproduced to 1e-12. Its stability not yet resolved | EXPERIMENTALLY TESTED / INCOMPLETE | E08 |
+| PHY-C16, C17 | Alcubierre metric: ρ = -(v²/32π)(F_y² + F_z²) for any shift profile F. Alcubierre's formula follows | PROVED (hand + computer algebra), KNOWN | E09, `proofs/alcubierre_energy.md` |
+| PHY-C18 | Null energy condition violated at sampled points (tanh wall) | EXPERIMENTALLY TESTED (general theorem KNOWN) | E09 |
+| PHY-C19, C20, C21 | Total Eulerian energy: Pfenning-Ford formulas, tanh-wall asymptotics, kg table | PROVED / EXPERIMENTALLY TESTED | E09 |
+| PHY-L01..L05 | Literature claims we track: positive-energy subluminal shells, 5-body central configurations, warp-energy bounds | UNVERIFIED (to audit) | roadmap |
+| PHY-X01..X04 | Four mistakes in our own first runs, found and fixed the same day | INCORRECT (kept on record) | `claims/claims.yaml` |
+
+Full register: `claims/claims.yaml` (30 entries).
+
+### Status labels
+
+PROVED · FORMALLY VERIFIED · EXPERIMENTALLY TESTED · KNOWN RESULT · POTENTIALLY NEW · CONJECTURE ·
+UNVERIFIED · INCORRECT · INCOMPLETE. Definitions are at the top of `claims/claims.yaml`.
+
+"Computer-assisted PROVED" means interval arithmetic (mpmath.iv, 50 digits) combined with a hand proof
+that reduces the claim to the checked inequalities. It is not formalised in a proof assistant.
+
+## 2. Reports
+
+| report | content |
+|---|---|
+| `reports/R01_ITN_REPRODUCTION.md` | Lagrange points, Hill's regions, Lyapunov and halo families vs JPL, the 9:2 NRHO, the transit test, heteroclinic connections |
+| `reports/R02_LITERATURE_REVIEW.md` | ITN, Arnold diffusion and N-body, warp energy conditions, lowering warp energy, positive-energy subluminal shells (66 graded sources) |
+| `reports/R03_NBODY_AND_WARP_FIRST_CHECKS.md` | figure-eight choreography; Alcubierre energy density, NEC, total energy |
+| `roadmap/ROADMAP_90_DAYS.md` | 13 weekly research sessions to 31 Mar 2027 |
+| `open_questions/OPEN_QUESTIONS.md` | what we have not settled, and what the roadmap works on |
+
+## 3. Repository layout
+
+```
+├── README.md, CHANGELOG.md, CITATION.cff, research_state.md, requirements.txt, check.sh
+├── cr3bp/            library: core (EOM, STM, Lagrange points), certified (interval enclosures),
+│                     periodic (correction, continuation, bifurcations), manifolds (tubes, Poincaré cuts)
+├── scripts/          one driver per experiment (e01..e09), fetch_jpl.py, verify_results.py, common.py
+├── experiments/      one folder per run: outputs, stdout, command.txt, environment.txt
+├── data/jpl/         NASA/JPL periodic-orbit data as downloaded, with MANIFEST.json (URLs, SHA-256)
+├── proofs/           hand proofs (collinear points; Alcubierre energy)
+├── reports/          R01-R03
+├── claims/           claims.yaml (the register)
+├── literature/       sources.yaml (graded: OPENED / LOCATED / UNVERIFIED)
+├── roadmap/, open_questions/, contribution_log/
+└── tests/            unit tests (pytest)
+```
+
+## 4. Reproducing
+
+```bash
+pip install -r requirements.txt          # Python 3.13; versions as used
+./check.sh                                # unit tests + checks of stored outputs against the claims (~5 s)
+./check.sh --rerun-fast                   # also re-runs E01, E02, E03, E08, E09 (a few minutes)
+python3 -I scripts/e04_lyapunov_families.py L1      # each long experiment: see experiments/*/command.txt
+```
+
+Long runs: E04 1 to 2 min per family; E05 L2 S about 25 min; E06 20 to 60 min per energy; E07 about 1 min.
+Every experiment folder records the exact command and package versions. Sun-Jupiter energies are given in
+the convention of Koon-Lo-Marsden-Ross, C_theirs = C_ours + μ(1-μ). The scripts take *their* value.
+
+## 5. Provenance and honesty notes
+
+- NASA/JPL data in `data/jpl/` are JPL's, unmodified, with hashes. The Sun-Jupiter system is not served by
+  JPL, so E06 and E07 are compared with published papers.
+- Sources are graded by how far they were actually read. "OPENED" means read through an automated
+  fetch-and-summary tool, not line by line.
+- Our own mistakes stay in the register as INCORRECT with the fix (PHY-X01..X04).
+- License: not chosen yet. Until one is added, all rights are reserved by the maintainer.

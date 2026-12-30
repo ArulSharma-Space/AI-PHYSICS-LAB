@@ -1,0 +1,86 @@
+{
+ "earth-moon_halo_L1_N.json": {
+  "bytes": 1249917,
+  "retrieved_utc": "2026-12-30T12:50:05+00:00",
+  "sha256": "e54877b07df36e024fa388ad4951375045e2a1144cef4af0b35bff22e7d1d136",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=halo&libr=1&branch=N"
+ },
+ "earth-moon_halo_L2_S.json": {
+  "bytes": 334366,
+  "retrieved_utc": "2026-12-30T12:50:07+00:00",
+  "sha256": "66712ce97e461b8e103a93c39847283503dddb4d466e9ebfd1101963c3d27065",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=halo&libr=2&branch=S"
+ },
+ "earth-moon_lyapunov_L1.json": {
+  "bytes": 677630,
+  "retrieved_utc": "2026-12-30T12:50:00+00:00",
+  "sha256": "909d2c4175c22750d1a37c789b46ab3ccad23e4b3a336f4dffdf061c1384bef6",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=1"
+ },
+ "earth-moon_lyapunov_L2.json": {
+  "bytes": 937630,
+  "retrieved_utc": "2026-12-30T12:50:02+00:00",
+  "sha256": "3f863334bf97fdcfc813aa5c1cb4de970e53b51ea433c86aa3f8acccaba27f42",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=2"
+ },
+ "earth-moon_lyapunov_L3.json": {
+  "bytes": 1195636,
+  "retrieved_utc": "2026-12-30T12:50:03+00:00",
+  "sha256": "257a899c7d0383d045e8e9d5287a838ffa3ffc0a90a09f7f882cfd745232111a",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=3"
+ },
+ "earth-moon_system.json": {
+  "bytes": 642,
+  "retrieved_utc": "2026-12-30T12:49:51+00:00",
+  "sha256": "382ae94e91207dae8a952ff5a79b69c4dcf0ba35912161fea55e2568ce5c1e3b",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=1&jacobimin=10"
+ },
+ "jupiter-europa_system.json": {
+  "bytes": 646,
+  "retrieved_utc": "2026-12-30T12:49:56+00:00",
+  "sha256": "c8cd2c4efa7122ebe0d2a7c581df753bc4cfdf845d22150c28ceb82128fc54e6",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=jupiter-europa&family=lyapunov&libr=1&jacobimin=10"
+ },
+ "mars-phobos_system.json": {
+  "bytes": 643,
+  "retrieved_utc": "2026-12-30T12:49:55+00:00",
+  "sha256": "3f8c524c8c942cfc6b76e217e72f1e1f7b6b6bfed679e17080debbf60c470ab5",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=mars-phobos&family=lyapunov&libr=1&jacobimin=10"
+ },
+ "saturn-enceladus_system.json": {
+  "bytes": 647,
+  "retrieved_utc": "2026-12-30T12:49:57+00:00",
+  "sha256": "3ee3ab5ba15a77592e776fd48690896e7337eb194757003b387047ac98459300",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=saturn-enceladus&family=lyapunov&libr=1&jacobimin=10"
+ },
+ "saturn-titan_system.json": {
+  "bytes": 643,
+  "retrieved_utc": "2026-12-30T12:49:58+00:00",
+  "sha256": "4e2f72c74379ac02600f473f89ec65d84cd096cc017bf8d613a94232e9007749",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=saturn-titan&family=lyapunov&libr=1&jacobimin=10"
+ },
+ "sun-earth_lyapunov_L1.json": {
+  "bytes": 246683,
+  "retrieved_utc": "2026-12-30T12:50:08+00:00",
+  "sha256": "7b067916e66816a882a216eaeb56929b2db1a3c0c66710c9b733c19293c3e3db",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=sun-earth&family=lyapunov&libr=1"
+ },
+ "sun-earth_lyapunov_L2.json": {
+  "bytes": 252787,
+  "retrieved_utc": "2026-12-30T12:50:10+00:00",
+  "sha256": "1b155c28356d6a71ed398a7e07dff15e4b8b07e37f795c1dc2fed6d04f4f60ab",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=sun-earth&family=lyapunov&libr=2"
+ },
+ "sun-earth_system.json": {
+  "bytes": 625,
+  "retrieved_utc": "2026-12-30T12:49:52+00:00",
+  "sha256": "7ef82aa33a3cb3a23e7a135c4a5506090fd99216796daf90a372ca83837422d6",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=sun-earth&family=lyapunov&libr=1&jacobimin=10"
+ },
+ "sun-mars_system.json": {
+  "bytes": 635,
+  "retrieved_utc": "2026-12-30T12:49:53+00:00",
+  "sha256": "f31175e3f06722e45a72617ac37b4d7912ee7c4eed72f9cfa481f21a50d2a210",
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=sun-mars&family=lyapunov&libr=1&jacobimin=10"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "mu": 0.01215058560962404,
+ "C_L": {
+  "L1": 3.18834111774924,
+  "L2": 3.1721604609685277,
+  "L3": 3.012147150680504,
+  "L4": 2.9879970511210328,
+  "L5": 2.9879970511210328
+ },
+ "cases": [
+  {
+   "case": "Case 1: C > C1 (no neck open)",
+   "C": 3.20834111774924,
+   "forbidden_fraction_of_box": 0.3674033781174583
+  },
+  {
+   "case": "Case 2: C2 < C < C1 (L1 neck open)",
+   "C": 3.180250789358884,
+   "forbidden_fraction_of_box": 0.33716629425520367
+  },
+  {
+   "case": "Case 3: C3 < C < C2 (L1, L2 necks open)",
+   "C": 3.092153805824516,
+   "forbidden_fraction_of_box": 0.22924692925199025
+  },
+  {
+   "case": "Case 4: C4 < C < C3 (L3 open too)",
+   "C": 3.0000721009007685,
+   "forbidden_fraction_of_box": 0.031243738738395217
+  },
+  {
+   "case": "Case 5: C < C4 = C5 (whole plane)",
+   "C": 2.977997051121033,
+   "forbidden_fraction_of_box": 0.0
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "symbolic": {
+  "L1_identity": true,
+  "L2_identity": true,
+  "L2_f_at_2_minus_mu": "-7*(mu - 1)/4",
+  "L3_identity": true,
+  "collinear_charpoly_matches": true,
+  "L4_gradient_zero": [
+   true,
+   true
+  ],
+  "L4_hessian": [
+   [
+    "3/4",
+    "3*sqrt(3)*(1 - 2*mu)/4"
+   ],
+   [
+    "3*sqrt(3)*(1 - 2*mu)/4",
+    "9/4"
+   ]
+  ],
+  "L4_charpoly_matches": true,
+  "L4_C": "mu**2 - mu + 3",
+  "routh_mu_exact": "1/2 - sqrt(69)/18",
+  "routh_mu_equals_(1-sqrt(69)/9)/2": true,
+  "routh_mu_numeric": 0.0385208965045514
+ },
+ "numerical": {
+  "n_mass_ratios": 2000,
+  "collinear_not_saddle_centre": [],
+  "max_rel_error_closed_form_vs_eig": 8.517169418930594e-08,
+  "L4": {
+   "stable_ok": 948,
+   "unstable_ok": 1052,
+   "violations": []
+  },
+  "routh_mu": 0.03852089650455137
+ }
+}

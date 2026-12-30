@@ -1,0 +1,1 @@
+python3 -I scripts/e07_transit_test.py 3.037 2000

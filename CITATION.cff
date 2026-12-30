@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below. It is an unreviewed audit-and-reproduction record, not a peer-reviewed publication. Results are reproductions of known work unless claims/claims.yaml says otherwise."
+title: "AI-PHYSICS-LAB: audit and reproduction in celestial mechanics (Interplanetary Transport Network) and warp-metric energy conditions"
+authors:
+  - family-names: Sharma
+    given-names: Arul
+date-released: 2026-12-30
+version: 0.1.0
+repository-code: "https://github.com/ArulSharma-Space/AI-PHYSICS-LAB"
+keywords:
+  - circular restricted three-body problem
+  - interplanetary transport network
+  - halo orbits
+  - invariant manifolds
+  - warp drive
+  - energy conditions
