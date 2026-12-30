@@ -1,0 +1,34 @@
+# Experiment outputs
+
+Each folder holds the stored output of one run: `command.txt` (the exact command), `environment.txt`
+(Python and library versions), `log.txt`, `stdout.txt`, `summary.json` and any tables or figures. The
+script for experiment Enn is `scripts/enn_*.py`; `scripts/verify_results.py` re-checks the claims in
+`claims/claims.yaml` against these files.
+
+| folder | what | run time |
+|---|---|---|
+| E01_lagrange_points | certified enclosures of L1-L5 for 8 systems, compared with JPL | seconds |
+| E02_linear_stability | linear stability of the collinear points (closed form vs eigenvalues) | seconds |
+| E03_hill_regions | zero-velocity curves and Hill regions | seconds |
+| E04_lyapunov_* | planar Lyapunov families vs JPL (Earth-Moon L1-L3, Sun-Earth L1-L2) | minutes |
+| E05_halo_* | halo families from our own bifurcation vs JPL; 9:2 NRHO (L2 S) | 30 s / 27 min |
+| E06_heteroclinic_* | Sun-Jupiter L1 -> L2 heteroclinic connections at two energies | 21 / 48 min |
+| E06b_orbit_crossings_* | which E06 points lie on the same orbit; cut index along the whole line | seconds |
+| E07_transit_test_* | Conley's transit criterion on random states | minutes |
+| E08_figure_eight | figure-eight three-body choreography | seconds |
+| E09_alcubierre_energy | Alcubierre energy density, NEC sampling, total energy | 1.5 s |
+
+## Notes on E05
+
+The halo continuation and the comparison with JPL were run separately. `family.csv` comes from the full
+run (`python3 -I scripts/e05_halo_families.py L2 S`, 27 minutes); its log is `log_continuation.txt`.
+The last line of that log is the summary of a comparison method we later found to be ill-conditioned
+(claim PHY-X05), so ignore that line. `summary.json`, `comparison_rows.json`, `log.txt` and `stdout.txt`
+come from the final comparison, `... L2 S --reuse-family`, which reloads `family.csv`. The continuation
+is deterministic, so a full run gives the same family. The same split applies to E05_halo_L1_N, whose
+results did not change.
+
+In `E05_halo_L2_S/family.csv` the `stability` and `closure` columns are computed at our (perilune)
+crossing. For C > 3.08 the orbits pass close to the Moon and these two columns are not reliable
+(stability up to 1136 where the true value is about 1.00002). Use the comparison rows, which are
+computed at the apolune crossing.

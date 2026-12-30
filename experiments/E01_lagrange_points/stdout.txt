@@ -1,0 +1,7 @@
+all collinear certified: True | triangular identity consistent: True
+max |ours - JPL| over all coordinates: 1.305178187749334e-12
+earth-moon L1 C(L) - JPL family C_max = 2.288630174263062e-09
+earth-moon L2 C(L) - JPL family C_max = 4.3027747587132126e-08
+earth-moon L3 C(L) - JPL family C_max = 8.340274249007962e-09
+sun-earth L1 C(L) - JPL family C_max = 3.946423672296362e-07
+sun-earth L2 C(L) - JPL family C_max = 2.3592938172001254e-06

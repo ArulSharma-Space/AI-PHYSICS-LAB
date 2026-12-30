@@ -1,0 +1,53 @@
+{
+ "mu": 0.0009537,
+ "C_their_convention": 3.03,
+ "C_ours": 3.02904720954369,
+ "n_samples": 2000,
+ "n_tube_phases": 1200,
+ "n_phases_without_first_cut": 24,
+ "n_first_cuts_above_jupiter_y_ge_0": 291,
+ "closest_approach_of_cut_to_y0": 1.0429193793979407e-05,
+ "clean_closed_curve_on_U2": false,
+ "first_cut_entirely_on_U2": false,
+ "xdot_sign_on_cut": 1.0,
+ "label_counts": {
+  "L2_transit": 30,
+  "L1_transit": 811,
+  "recross": 1151,
+  "collision": 8
+ },
+ "inside_gamma": 809,
+ "transit_L1": 811,
+ "agreement": 1996,
+ "agreement_fraction": 0.998,
+ "disagreements_distance_to_gamma": [
+  0.039108371008470755,
+  0.36453557196717823,
+  0.46332093573014344,
+  1.2866223082927486
+ ],
+ "disagreements_points_y_ydot_label": [
+  [
+   -1.0638052554329258e-05,
+   7.290250793567129,
+   "L1_transit"
+  ],
+  [
+   -4.782958991006447e-06,
+   6.892423162461769,
+   "L1_transit"
+  ],
+  [
+   -0.0001771698913080877,
+   2.726624323681166,
+   "recross"
+  ],
+  [
+   -3.865762615906654e-06,
+   10.812945761466876,
+   "L1_transit"
+  ]
+ ],
+ "gamma_sampling_spacing_median": 0.0009513651808930909,
+ "runtime_s": 59.7
+}

@@ -1,0 +1,15 @@
+L1_identity True
+L2_identity True
+L2_f_at_2_minus_mu -7*(mu - 1)/4
+L3_identity True
+collinear_charpoly_matches True
+L4_gradient_zero [True, True]
+L4_hessian [['3/4', '3*sqrt(3)*(1 - 2*mu)/4'], ['3*sqrt(3)*(1 - 2*mu)/4', '9/4']]
+L4_charpoly_matches True
+L4_C mu**2 - mu + 3
+routh_mu_exact 1/2 - sqrt(69)/18
+routh_mu_equals_(1-sqrt(69)/9)/2 True
+routh_mu_numeric 0.0385208965045514
+mass ratios scanned: 2000 | collinear points not saddle x centre: 0
+max rel. error closed form vs numerical eigenvalues: 8.517169418930594e-08
+L4: stable as predicted: 948 unstable as predicted: 1052 violations: 0

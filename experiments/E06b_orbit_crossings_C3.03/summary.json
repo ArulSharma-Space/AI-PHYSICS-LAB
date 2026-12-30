@@ -1,0 +1,39 @@
+{
+ "source": "experiments/E06_heteroclinic_C3.03/summary.json",
+ "match_tolerance": 1e-06,
+ "n_refined_points": 1,
+ "n_distinct_orbits": 1,
+ "orbits": [
+  [
+   "U3 (1,1) y = 0.002225"
+  ]
+ ],
+ "points": [
+  {
+   "half": "U3",
+   "q": 1,
+   "p": 1,
+   "y": 0.0022250564151185996,
+   "ydot": -0.7184929080221988,
+   "crossings_before_on_L1_side": [],
+   "crossings_after_on_L2_side": [
+    {
+     "t": 0.0031621853056701416,
+     "half": "U2",
+     "y": -0.001230354170713815,
+     "ydot": -0.7177886231750074
+    },
+    {
+     "t": 1.2757502309484183,
+     "half": "U2",
+     "y": -0.006624935849136974,
+     "ydot": -0.027779412193854183
+    }
+   ],
+   "reached_L1_side": true,
+   "reached_L2_side": true,
+   "index_whole_line_unstable_tube": 1,
+   "index_whole_line_stable_tube": 3
+  }
+ ]
+}

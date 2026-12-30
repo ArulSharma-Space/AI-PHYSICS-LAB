@@ -1,0 +1,3 @@
+U3 (1, 1) y = 0.002225 ydot = -0.718493 mismatch 1.8e-11
+validation: {'connection': '(q, p) = (1, 1) on U3', 'min_distance_forward_to_L2_orbit': 1.4718130868050858e-05, 'min_distance_backward_to_L1_orbit': 3.4827029122907994e-05, 'jacobi_drift': 7.87458986906131e-12}
+runtime 1272.1

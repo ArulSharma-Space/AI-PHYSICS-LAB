@@ -1,0 +1,1 @@
+python3 -I scripts/e09_alcubierre_energy.py

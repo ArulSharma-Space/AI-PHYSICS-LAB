@@ -1,0 +1,94 @@
+{
+ "source": "experiments/E06_heteroclinic_C3.037/summary.json",
+ "match_tolerance": 1e-06,
+ "n_refined_points": 3,
+ "n_distinct_orbits": 1,
+ "orbits": [
+  [
+   "U2 (1,2) y = -0.024858",
+   "U2 (2,1) y = -0.022587",
+   "U3 (1,1) y = 0.042237"
+  ]
+ ],
+ "points": [
+  {
+   "half": "U2",
+   "q": 1,
+   "p": 2,
+   "y": -0.024857766465872944,
+   "ydot": 0.0444202733882904,
+   "crossings_before_on_L1_side": [],
+   "crossings_after_on_L2_side": [
+    {
+     "t": 0.6533516364891847,
+     "half": "U3",
+     "y": 0.04223742280411255,
+     "ydot": -0.013447829908202005
+    },
+    {
+     "t": 1.1761204551033801,
+     "half": "U2",
+     "y": -0.02258709216616303,
+     "ydot": -0.060530314663833046
+    }
+   ],
+   "reached_L1_side": true,
+   "reached_L2_side": true,
+   "index_whole_line_unstable_tube": 1,
+   "index_whole_line_stable_tube": 3
+  },
+  {
+   "half": "U2",
+   "q": 2,
+   "p": 1,
+   "y": -0.022587092166487063,
+   "ydot": -0.06053031466799168,
+   "crossings_before_on_L1_side": [
+    {
+     "t": -0.522768818568794,
+     "half": "U3",
+     "y": 0.04223742280240917,
+     "ydot": -0.013447829920223777
+    },
+    {
+     "t": -1.1761204551211044,
+     "half": "U2",
+     "y": -0.024857766467751712,
+     "ydot": 0.044420273372813075
+    }
+   ],
+   "crossings_after_on_L2_side": [],
+   "reached_L1_side": true,
+   "reached_L2_side": true,
+   "index_whole_line_unstable_tube": 3,
+   "index_whole_line_stable_tube": 1
+  },
+  {
+   "half": "U3",
+   "q": 1,
+   "p": 1,
+   "y": 0.042237422804954926,
+   "ydot": -0.01344782989754925,
+   "crossings_before_on_L1_side": [
+    {
+     "t": -0.6533516364961829,
+     "half": "U2",
+     "y": -0.024857766468291853,
+     "ydot": 0.04442027338761004
+    }
+   ],
+   "crossings_after_on_L2_side": [
+    {
+     "t": 0.5227688186944504,
+     "half": "U2",
+     "y": -0.02258709216966566,
+     "ydot": -0.06053031465097567
+    }
+   ],
+   "reached_L1_side": true,
+   "reached_L2_side": true,
+   "index_whole_line_unstable_tube": 2,
+   "index_whole_line_stable_tube": 2
+  }
+ ]
+}

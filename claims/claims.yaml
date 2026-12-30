@@ -1,0 +1,238 @@
+# AI-PHYSICS-LAB claim register.  One ID = one statement; IDs are never reused.
+# Status vocabulary (exactly one per claim):
+#   PROVED                 proof written out (hand, or computer-assisted with the method stated)
+#   FORMALLY VERIFIED      checked by a proof assistant (none yet in this lab)
+#   EXPERIMENTALLY TESTED  supported by computation with stated tolerances; not a proof
+#   KNOWN RESULT           established in the literature (source IDs in literature/sources.yaml)
+#   POTENTIALLY NEW        not found in a documented literature search AND proved or tested here (none yet)
+#   CONJECTURE             believed, not proved
+#   UNVERIFIED             not checked (yet), or checked and found ill-conditioned
+#   INCORRECT              shown wrong (kept, with the correction)
+#   INCOMPLETE             partly done; what is missing is stated
+# Secondary information (e.g. "also KNOWN RESULT") goes in status_note.  Experiments: experiments/E**.
+# scripts/verify_results.py re-checks the number each claim relies on from the stored outputs.
+
+# ------------------------------------------------------------------ Interplanetary Transport Network / CR3BP
+- id: PHY-C01
+  statement: "In the CR3BP (0 < mu <= 1/2) the equilibria are exactly three collinear points and the two triangular points L4, L5 = (1/2 - mu, +-sqrt(3)/2, 0), and C(L4) = C(L5) = 3 - mu + mu^2."
+  evidence: [{type: proof, path: proofs/collinear_points.md, part: "sections 1-3"}, {type: computation, path: experiments/E02_linear_stability/results.json}]
+  status: PROVED
+  status_note: "hand proof; also KNOWN RESULT (S-ITN-18)."
+  history: ["2026-12-30: PROVED"]
+
+- id: PHY-C02
+  statement: "For the 8 systems of E01, each collinear point lies in an interval of width 2e-35 given in experiments/E01_lagrange_points/results.json, and its Jacobi constant in the enclosure listed there."
+  evidence: [{type: computation, path: experiments/E01_lagrange_points/results.json, certificate: "sign change of Omega_x in 50-digit interval arithmetic (mpmath.iv) + monotonicity (proofs/collinear_points.md)"}]
+  status: PROVED
+  status_note: "computer-assisted; relies on mpmath's interval arithmetic being correct. Float values agree with JPL to <= 1.3e-12 (Sun-Earth) and <= 4.2e-15 (Earth-Moon). The numbers themselves are KNOWN to lower precision."
+  history: ["2026-12-30: PROVED (computer-assisted)"]
+
+- id: PHY-C03
+  statement: "At L1, L2 and L3, c2 = (1-mu)/|x+mu|^3 + mu/|x-1+mu|^3 > 1 for every mu in (0, 1/2]; hence each collinear point is a saddle x centre x centre."
+  evidence: [{type: proof, path: proofs/collinear_points.md, part: "section 4"}, {type: computation, path: experiments/E02_linear_stability/results.json, part: "symbolic identities True; 2000 mass ratios, no exception"}]
+  status: PROVED
+  status_note: "hand proof with sympy-checked identities; KNOWN RESULT (S-ITN-18, S-ITN-04)."
+  history: ["2026-12-30: PROVED"]
+
+- id: PHY-C04
+  statement: "L4 is linearly stable iff 27 mu (1 - mu) < 1, i.e. mu < mu_R = (1 - sqrt(69)/9)/2 = 0.0385208965045514."
+  evidence: [{type: proof, path: proofs/collinear_points.md, part: "section 5"}, {type: computation, path: experiments/E02_linear_stability/results.json, part: "948 stable / 1052 unstable as predicted, 0 violations"}]
+  status: PROVED
+  status_note: "KNOWN RESULT (Gascheau 1843, Routh 1875; S-ITN-23)."
+  history: ["2026-12-30: PROVED"]
+
+- id: PHY-C05
+  statement: "Earth-Moon Hill's regions show Conley's five cases at the energies listed in experiments/E03_hill_regions/results.json."
+  evidence: [{type: figure, path: experiments/E03_hill_regions/hill_regions_earth_moon.png}]
+  status: KNOWN RESULT
+  status_note: "illustration only (S-ITN-01, S-ITN-04)."
+  history: ["2026-12-30"]
+
+- id: PHY-C06
+  statement: "Our Earth-Moon planar Lyapunov families (L1, L2, L3), computed from the linearisation by pseudo-arclength continuation, pass through JPL's orbits: over the sampled JPL orbits inside our energy range (198, 199, 199 of 200) the period differs by <= 1.7e-12 (L1), 5.6e-12 (L2), 2.7e-12 (L3) relative, and the stability index by <= 3.3e-7 (L1), 2.3e-5 (L2 orbits outside the Moon), 1.7e-9 (L3)."
+  evidence: [{type: computation, path: "experiments/E04_lyapunov_L1|L2|L3/summary.json"}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "reproduction of KNOWN RESULT data (S-ITN-22). Comparison B converged for 594 of the 596 in-range JPL orbits (2 L2 failures listed in comparison_rows.json). Corrections are accepted only if they stay near our family (moved <= 3 x distance to JPL)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED", "2026-12-30: re-run with energy-range and stay-on-family guards; worst L1 period difference 1.3e-10 -> 1.7e-12 (the old worst case was a JPL orbit outside our range)"]
+
+- id: PHY-C07
+  statement: "For the 52 sampled Earth-Moon L2 Lyapunov orbits whose path passes inside the Moon's radius (closest approach 820-880 km from the centre), our stability index agrees with JPL's only to 2.3e-3 (A) / 3.3e-4 (B) relative."
+  evidence: [{type: computation, path: experiments/E04_lyapunov_L2/summary.json, part: passing_inside_moon}]
+  status: UNVERIFIED
+  status_note: "ill-conditioned: the index changes by ~1% between integrators/tolerances, so neither agreement nor disagreement with JPL is claimed. Periods agree to 5.6e-12. Roadmap week 1: regularised integration."
+  history: ["2026-12-30: UNVERIFIED"]
+
+- id: PHY-C08
+  statement: "Earth-Moon L1 northern halo family from our own vertical bifurcation (C = 3.1743519541, T = 2.7429940694): 97 orbits down to C = 2.948; on the 61 JPL orbits in that range the period differs by <= 5.1e-12 relative, the initial state by <= 3.0e-12, the stability index by <= 1.8e-10 relative."
+  evidence: [{type: computation, path: experiments/E05_halo_L1_N/summary.json}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "reproduction (S-ITN-12, S-ITN-22). JPL's smallest-amplitude member (z0 = 9.9e-4) differs from our bifurcation by 8.4e-6 in C, as expected for its amplitude."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED (after fixing the branch-jump bug, PHY-X01)"]
+
+- id: PHY-C09
+  statement: "Earth-Moon L2 southern halo family from our own vertical bifurcation (C = 3.1521189031, T = 3.4155308932): 3,001 orbits continued through the near-rectilinear (NRHO) part to C = 3.15887, T = 0.71740. On 238 of the 239 sampled JPL orbits in that range, compared at JPL's listed (apolune) crossing: initial state <= 1.4e-10, period <= 4.3e-11 relative, stability index <= 2.0e-5 relative."
+  evidence: [{type: computation, path: experiments/E05_halo_L2_S/summary.json}, {type: computation, path: experiments/E05_halo_L2_S/comparison_rows.json}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "reproduction (S-ITN-21, S-ITN-22). 1 JPL orbit (index 1406) did not converge (residual stalled at 4.6e-12). The first run produced the mirror (northern) family, see PHY-X02; the first comparison was done at the perilune and was ill-conditioned, see PHY-X05. The 'stability' and 'closure' columns of family.csv are computed at the perilune crossing and are NOT reliable for C > 3.08 (stability up to 1136 where JPL and our apolune value give 1.00002)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+
+- id: PHY-C10
+  statement: "The 9:2 synodic-resonant L2 southern NRHO (period 6.5624 d) has, in JPL's units, perilune radius 2,936 km, apolune radius 71,407 km, C = 3.0488708 and stability index 1.2564 (perilune above the lunar north pole); in units l* = 384,400 km, t* = sqrt(l*^3/G(M_E+M_M)) it has perilune radius 3,249 km, apolune 71,222 km, C = 3.0464938, stability index 1.3230, within 0.5% of the 3,233 km quoted by Davis et al. (2017)."
+  evidence: [{type: computation, path: experiments/E05_halo_L2_S/summary.json, part: nrho_9_2}, {type: data, path: "JPL orbits 651/653 integrated: perilune 2,955.8 / 2,930.7 km, JPL stability 1.2603 / 1.2554 (R01 section 5)"}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "the orbit class is a KNOWN RESULT (S-ITN-21, S-ITN-26). Interpolating JPL's two nearest orbits to our period gives perilune 2,936.1 km and stability 1.25641, matching ours. That the selected orbit depends on the CR3BP's dimensional units is an elementary observation, not claimed new. Davis et al.'s exact constants were not checked."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+
+- id: PHY-C11
+  statement: "Sun-Jupiter (mu = 0.0009537), C = 3.037 (KLMR convention): for 2000 random states on U2 near the first cut of the L1 unstable tube, 'inside the cut' coincides with 'backward orbit came through the L1 neck' in 2000/2000 cases."
+  evidence: [{type: computation, path: experiments/E07_transit_test_C3.037/summary.json}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "numerical test of a KNOWN RESULT (Conley 1968, McGehee 1969, KLMR 2000: S-ITN-01..03). At C = 3.03 the cut is not a closed curve inside U2 (near-collision with Jupiter) and the test is degenerate: 1996/2000, all disagreements in the near-collision region."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+
+- id: PHY-C12
+  statement: "Sun-Jupiter, C = 3.03 (KLMR convention): there is a numerically validated L1 -> L2 heteroclinic orbit through (x, y, xdot, ydot) = (1 - mu, 0.0022251, 0.55511, -0.71849)."
+  evidence: [{type: computation, path: experiments/E06_heteroclinic_C3.03/summary.json, part: validation}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "existence of L1 <-> L2 connections at this energy is PROVED in the literature (computer-assisted, Wilczak-Zgliczynski, S-ITN-08): KNOWN RESULT. 150 other cut crossings did not refine (INCOMPLETE; mostly polyline artefacts near Jupiter)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+
+- id: PHY-C13
+  statement: "Sun-Jupiter, C = 3.037 (KLMR convention): an L1 -> L2 heteroclinic orbit that crosses x = 1 - mu three times inside the Jupiter region, at (y, ydot) = (-0.024858, 0.044420), (0.042237, -0.013448) and (-0.022587, -0.060530). Counted along the whole line, the second crossing is the (2,2) intersection of the tubes. Validated: backward distance to the L1 orbit 1.9e-7, forward distance to the L2 orbit 1.1e-5, Jacobi drift 4.7e-12."
+  evidence: [{type: computation, path: experiments/E06_heteroclinic_C3.037/summary.json}, {type: computation, path: experiments/E06b_orbit_crossings_C3.037/summary.json}, {type: figure, path: experiments/E06_heteroclinic_C3.037/heteroclinic.png}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "reproduces KLMR 2000's heteroclinic point near y = 0.042 (S-ITN-03, Fig. 22): KNOWN RESULT. The three refined E06 points lie on this one orbit (E06b: crossings agree to 6 digits). 218 other cut crossings did not refine (INCOMPLETE)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED", "2026-12-30: first write-up counted three connections; corrected to one orbit with three crossings (PHY-X06)"]
+
+- id: PHY-C22
+  statement: "Our Sun-Earth planar Lyapunov families pass through JPL's orbits: L1, 195 of 200 sampled JPL orbits matched, period <= 1.3e-11 relative, stability index <= 1.0e-4 relative; L2, 143 matched (all with C >= 2.99975), period <= 1.6e-11, stability index <= 4.9e-6."
+  evidence: [{type: computation, path: "experiments/E04_lyapunov_sun-earth_L1|L2/summary.json"}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "reproduction of KNOWN RESULT data (S-ITN-22). L2 is INCOMPLETE below C = 2.99975: our continuation stalled at C = 2.998804 (orbit passes 10,640 km from the Earth's centre; 7 JPL orbits beyond), and 50 near-Earth JPL orbits failed the stay-on-family test. Roadmap week 1."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED / INCOMPLETE part"]
+
+# ------------------------------------------------------------------ N-body
+- id: PHY-C14
+  statement: "The equal-mass figure-eight choreography (G = m = 1, x1 = (0.97000436, -0.24308753)) has v2 = (-0.9324073681390599, -0.8647314618352135) and period T = 6.325914009781168, to about 1e-12 (periodicity residual 4.8e-13, energy drift 2.0e-12, choreography error 2.4e-12)."
+  evidence: [{type: computation, path: experiments/E08_figure_eight/summary.json}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "existence KNOWN RESULT (S-NB-07); the widely quoted 8-digit values agree to 2e-9 (velocities) and 3e-8 (period)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+
+- id: PHY-C15
+  statement: "The figure-eight is linearly stable (all Floquet multipliers on the unit circle)."
+  evidence: [{type: computation, path: experiments/E08_figure_eight/summary.json, part: "finite-difference monodromy: moduli within 1.3e-4 of 1"}]
+  status: INCOMPLETE
+  status_note: "consistent with the literature (numerical stability, Simo; not opened here) but our finite-difference monodromy cannot resolve it. Roadmap week 5: variational equations."
+  history: ["2026-12-30: INCOMPLETE"]
+
+# ------------------------------------------------------------------ warp metrics
+- id: PHY-C16
+  statement: "For ds^2 = -dt^2 + (dx - v F dt)^2 + dy^2 + dz^2 with ANY smooth F(t,x,y,z), the Eulerian energy density is rho = G_ab n^a n^b / 8 pi = -(v^2/32 pi)(F_y^2 + F_z^2)."
+  evidence: [{type: proof, path: proofs/alcubierre_energy.md, part: "section 2"}, {type: computation, path: experiments/E09_alcubierre_energy/summary.json, part: "steps 1-2: expand(...) = 0 exactly"}]
+  status: PROVED
+  status_note: "hand proof (Hamiltonian constraint) and computer algebra on the full 4D Einstein tensor; KNOWN RESULT."
+  history: ["2026-12-30: PROVED"]
+
+- id: PHY-C17
+  statement: "For F = f(r_s): rho = -(1/8 pi) v^2 (y^2 + z^2)/(4 r_s^2) f'(r_s)^2 (Alcubierre 1994; Pfenning-Ford 1997 Eq. 8). Hence the WEC fails for Eulerian observers wherever f' != 0 off the axis."
+  evidence: [{type: proof, path: proofs/alcubierre_energy.md}, {type: computation, path: experiments/E09_alcubierre_energy/summary.json, part: "step 3 = 0; pointwise check 2e-16"}]
+  status: PROVED
+  status_note: "KNOWN RESULT (S-WP-01, S-WP-02)."
+  history: ["2026-12-30: PROVED"]
+
+- id: PHY-C18
+  statement: "For the tanh profile with R = 1, sigma = 4, v = 1, the NEC fails (G_ab k^a k^b < 0 for null k = n + e) at 175-263 of 400 random wall points for each tested direction e."
+  evidence: [{type: computation, path: experiments/E09_alcubierre_energy/summary.json, part: step4_nec}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "sampling only; the general statement (generic warp drives violate the NEC) is a KNOWN RESULT (S-WP-09)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+
+- id: PHY-C19
+  statement: "E = int rho dV = -(v^2/12) int_0^oo f'(r)^2 r^2 dr; for a piecewise-linear wall of thickness D, E = -(v^2/12)(R^2/D + D/12)."
+  evidence: [{type: proof, path: proofs/alcubierre_energy.md, part: "section 3"}, {type: computation, path: experiments/E09_alcubierre_energy/summary.json, part: step5b}]
+  status: PROVED
+  status_note: "KNOWN RESULT (Pfenning-Ford 1997 Eqs. 26, 28; S-WP-02 opened)."
+  history: ["2026-12-30: PROVED"]
+
+- id: PHY-C20
+  statement: "For Alcubierre's tanh profile, int_0^oo f'^2 r^2 dr = sigma R^2/3 + (pi^2 - 6)/(36 sigma) + O(sigma R^2 e^{-2 sigma R}) as sigma R -> oo; so E = -v^2 [sigma R^2/36 + (pi^2 - 6)/(432 sigma)] + (exp. small), a factor 2/3 below the piecewise-linear wall with Pfenning-Ford's Delta = 2/sigma at leading order."
+  evidence: [{type: proof, path: proofs/alcubierre_energy.md, part: "section 4"}, {type: computation, path: experiments/E09_alcubierre_energy/summary.json, part: "integral_minus_two_term"}]
+  status: PROVED
+  status_note: "elementary; novelty NOT claimed (not searched; very likely written down before)."
+  history: ["2026-12-30: PROVED"]
+
+- id: PHY-C21
+  statement: "Total Eulerian energy of the tanh-wall Alcubierre bubble at v = c: R = 100 m, sigma = 1/m: -3.74e29 kg (-0.188 solar masses); sigma = 10/m: -3.74e30 kg; sigma = 100/m: -3.74e31 kg; R = 10 m, sigma = 5/m: -1.87e28 kg."
+  evidence: [{type: computation, path: experiments/E09_alcubierre_energy/summary.json, part: step5_total_energy, certificate: "two independent quadratures agree to <= 1e-12 relative"}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "these wall thicknesses (0.01-1 m) are far thicker than the Planck-scale walls forced by quantum inequalities (S-WP-02), so these are not the physically relevant (much larger) magnitudes."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+
+# ------------------------------------------------------------------ literature claims we track (not ours)
+- id: PHY-L01
+  statement: "Fuchs et al. (CQG 41, 095013, 2024): a constant-velocity subluminal warp shell satisfies all point-wise energy conditions."
+  status: UNVERIFIED
+  status_note: "refereed, checked numerically by its authors (Warp Factory, MATLAB). Not reproduced here yet; roadmap week 11. Preprints question the shell boundary (S-WP-22)."
+  history: ["2026-12-30: UNVERIFIED (S-WP-10 abstract opened)"]
+
+- id: PHY-L02
+  statement: "Tomar (arXiv 2610.13100): planar 5-body central configurations are finite for all positive masses, main theorem formalised in Lean."
+  status: UNVERIFIED
+  status_note: "unrefereed preprint; which parts are in Lean not determined. Roadmap week 8."
+  history: ["2026-12-30: UNVERIFIED (S-NB-14 opened)"]
+
+- id: PHY-L03
+  statement: "Bolivar-Vasilev-Abellan (arXiv 2609.36211): sharp lower bound on the Eulerian negative energy of divergence-free (Natario-type) warp shifts, ~ v^2 R^4 / Delta^3 with constant 1/4 in the thin-wall limit."
+  status: UNVERIFIED
+  status_note: "unrefereed preprint. Roadmap week 10."
+  history: ["2026-12-30: UNVERIFIED (S-WP-24 opened)"]
+
+- id: PHY-L04
+  statement: "Positive-energy (superluminal) warp solitons (Lentz 2021; Fell-Heisenberg 2021)."
+  status: UNVERIFIED
+  status_note: "not opened here; Santiago-Schuster-Visser 2022 (opened) state generic warp drives violate the NEC and that positive-energy claims checked only Eulerian observers."
+  history: ["2026-12-30: UNVERIFIED"]
+
+- id: PHY-L05
+  statement: "Large reductions of warp energy claimed in H. White, 'Warp Field Mechanics 101' (NASA NTRS 20110015936)."
+  status: UNVERIFIED
+  status_note: "technical report, not peer reviewed; not opened."
+  history: ["2026-12-30: UNVERIFIED"]
+
+# ------------------------------------------------------------------ our own errors, kept on record
+- id: PHY-X01
+  statement: "(first L1-halo run) the family contains a member with period 4.3e-19 at x0 = -2.49."
+  status: INCORRECT
+  status_note: "branch jump to the trivial solution tau = 0 of the periodicity residual. Fixed: correctors reject a collapsing half-period and corrector steps that leave the predictor; unit test tests/test_cr3bp.py. Never reported as a result."
+  history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X02
+  statement: "(first L2-halo run) the computed family is JPL's L2 southern family."
+  status: INCORRECT
+  status_note: "it was the mirror image (northern family; z -> -z symmetry), because JPL's north/south label refers to the crossing far from the Moon. Fixed in scripts/e05_halo_families.py; final run uses the corrected sign."
+  history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X03
+  statement: "(first E09 run) total energy for R = 100 m, sigma = 100/m equals -1.39e4 m (geometric)."
+  status: INCORRECT
+  status_note: "adaptive quadrature missed the 0.01 m wall on [0, R] (returned half the value, error estimate 0). Caught by a second, independent quadrature; correct value -2.78e4 m. Never reported as a result."
+  history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X04
+  statement: "(first E04 run) JPL's L1 Lyapunov initial states differ from ours by up to 1.4e-2 in x0."
+  status: INCORRECT
+  status_note: "JPL lists some orbits at the other y = 0 crossing; comparing against both crossings gives <= 8.1e-13. A later re-run also excluded JPL orbits outside our energy range and corrections that leave our family; before that, Sun-Earth L2 orbits outside our range had 'matched' orbits of a different shape (period off by up to 6x)."
+  history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X05
+  statement: "(first L2 southern halo comparison) Near the Moon our halo orbits differ from JPL's by up to 3.4e-6 in vy0 and by up to a factor 44 in stability index."
+  status: INCORRECT
+  status_note: "artefact of the comparison, not of the orbits. JPL lists these orbits at the apolune crossing; we had integrated JPL's state half a period to our perilune crossing, which amplifies its last digits, and computed the monodromy from the perilune, where the trivial eigenvalue pair at 1 splits badly. Comparing at JPL's crossing (our corrected orbit moved half a period) gives <= 1.4e-10 in state and <= 2.0e-5 in stability. Correcting at the apolune instead does not converge for the closest orbits (24 failures), so we correct at our crossing and compare at JPL's."
+  history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X06
+  statement: "(first write-up of E06 at C = 3.037) Three distinct L1 -> L2 heteroclinic connections were found."
+  status: INCORRECT
+  status_note: "the three refined points are three crossings of ONE heteroclinic orbit (E06b integrates each point both ways; the crossings agree to 6 digits). E06 numbers cuts separately in each half of the section, so one orbit got three labels. Found while preparing the lab for outside review."
+  history: ["2026-12-30: found and fixed the same day"]
