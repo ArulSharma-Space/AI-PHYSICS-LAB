@@ -13,7 +13,9 @@
 - Literature register with 66 graded sources (`literature/sources.yaml`) and review (R02).
 - 90-day research roadmap (`roadmap/ROADMAP_90_DAYS.md`), changed the same day from 13 weekly sessions to
   90 daily sessions (31 Dec 2026 to 30 Mar 2027), one step per day.
+- `REVIEW_GUIDE.md` and a GitHub issue template for corrections by outside reviewers.
 - Sun-Earth L1/L2 Lyapunov families compared with JPL (the near-Earth end of L2 still INCOMPLETE).
-- Five mistakes in first runs found and fixed the same day, kept on record as INCORRECT (PHY-X01..X05):
-  continuation branch jump, mirrored L2 halo family, a quadrature that missed a thin wall, comparing
-  against only one y = 0 crossing, and comparing near-Moon halo orbits at the ill-conditioned perilune.
+- Six mistakes found and fixed the same day, kept on record as INCORRECT (PHY-X01..X06): continuation
+  branch jump, mirrored L2 halo family, a quadrature that missed a thin wall, comparing against only one
+  y = 0 crossing, comparing near-Moon halo orbits at the ill-conditioned perilune, and counting one
+  heteroclinic orbit as three connections (E06b).

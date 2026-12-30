@@ -1,0 +1,10 @@
+{
+ "n_refined_points": 1,
+ "n_distinct_orbits": 1,
+ "orbits": [
+  [
+   "U3 (1,1) y = 0.002225"
+  ]
+ ]
+}
+U3 (1, 1) whole-line index (unstable, stable) = (1, 3) reached both sides: True

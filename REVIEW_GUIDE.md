@@ -1,0 +1,45 @@
+# How to review this lab
+
+Everything here is meant to be checked by others: people, other AI tools, and specialists in orbital
+mechanics or general relativity. Corrections are welcome and are credited.
+
+## Start here (about an hour)
+
+1. Read the results table in `README.md` (section 1). Each row points to a claim in `claims/claims.yaml`,
+   where every claim has a status label, its evidence files and its history.
+2. Run the checks:
+   ```bash
+   pip install -r requirements.txt
+   ./check.sh          # 15 unit tests, then re-checks the stored numbers behind the claims
+   ```
+3. Pick one claim and try to break it: re-derive it, re-run its experiment (the exact command is in
+   `experiments/<name>/command.txt`), or compare it with the cited source in `literature/sources.yaml`.
+
+## Claims most worth an expert's time
+
+| claim | what to check | where |
+|---|---|---|
+| PHY-C10 | the 9:2 NRHO (Gateway orbit class) and why its perilune depends on the CR3BP units | `reports/R01_ITN_REPRODUCTION.md` §5 |
+| PHY-C09, PHY-X05 | comparing near-Moon halo orbits at the apolune instead of the perilune | R01 §4 |
+| PHY-C11 | Conley's transit criterion on 2000 random states | R01 §6, E07 |
+| PHY-C13, PHY-X06 | the Sun-Jupiter heteroclinic orbit and the cut-counting convention | R01 §7, E06, E06b |
+| PHY-C16, PHY-C17 | the Alcubierre energy density for any shift profile | `proofs/alcubierre_energy.md`, E09 |
+| PHY-C07, PHY-C22 | known weak points (near-Moon stability; the Sun-Earth L2 stall) | R01 §3 |
+
+## How to report a correction
+
+Open a GitHub issue with the **Correction** template. Give the claim ID, what is wrong, and your
+evidence (a calculation, code, or a reference). A confirmed mistake is never deleted. It is recorded in
+`claims/claims.yaml` with the label INCORRECT and the fix, and the reviewer is credited in
+`contribution_log/`.
+
+## Notes for AI tools reviewing this repository
+
+- The status labels have strict meanings, defined at the top of `claims/claims.yaml`. Nothing here is
+  claimed as a new result.
+- Check numbers in the prose against `experiments/*/summary.json`. `scripts/verify_results.py` does this
+  automatically for the main claims.
+- Literature grades in `literature/sources.yaml`: OPENED (read through an automated fetch-and-summary
+  tool), LOCATED (bibliographic record only) and UNVERIFIED. A citation graded LOCATED has not been
+  checked against the paper's text.
+- Energies for Sun-Jupiter follow Koon-Lo-Marsden-Ross: C_theirs = C_ours + μ(1 - μ).

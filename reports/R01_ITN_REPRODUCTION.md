@@ -256,19 +256,29 @@ as long straight segments in `heteroclinic.png`). Their status is INCOMPLETE, no
 Existence of connections at this energy is a theorem (Wilczak-Zgliczyński); our numerics agree with it and
 add nothing to it.
 
-**C = 3.037** (KLMR's heteroclinic figure). Three heteroclinic points refined, with cut mismatch ≤ 5.1e-12:
+**C = 3.037** (KLMR's heteroclinic figure). E06 refined three points with cut mismatch ≤ 5.1e-12. They
+are **not three connections**. Integrating each point both ways (E06b) shows that all three lie on **one**
+heteroclinic orbit, which crosses x = 1 - μ three times inside the Jupiter region. In time order:
 
-| section | cuts (L1 unstable, L2 stable) | y | ẏ | ẋ | validated by integration |
+| crossing | section | y | ẏ | E06 label (cut index within each half) | index along the whole line (L1 tube, L2 tube) |
 |---|---|---|---|---|---|
-| U3 (y > 0) | (1st, 1st) | 0.042237 | -0.013448 | -0.071562 | yes: backward distance to the L1 orbit 1.9e-7, forward distance to the L2 orbit 1.1e-5, Jacobi drift 4.7e-12 |
-| U2 (y < 0) | (1st, 2nd) | -0.024858 | 0.044420 | 0.186813 | no (refined only) |
-| U2 (y < 0) | (2nd, 1st) | -0.022587 | -0.060530 | 0.202292 | no (refined only) |
+| 1 | U2 (y < 0, below Jupiter) | -0.024858 | 0.044420 | (1, 2) | (1, 3) |
+| 2 | U3 (y > 0, above Jupiter) | 0.042237 | -0.013448 | (1, 1) | (2, 2) |
+| 3 | U2 (y < 0, below Jupiter) | -0.022587 | -0.060530 | (2, 1) | (3, 1) |
 
-The U3 point is KLMR's heteroclinic point near y ≈ 0.042 (their Fig. 22). The orbit through it is drawn
-in `experiments/E06_heteroclinic_C3.037/heteroclinic.png`. It leaves the L1 Lyapunov orbit, swings
-below and around Jupiter, crosses x = 1 - μ above Jupiter at y = 0.0422, and settles onto the L2
-Lyapunov orbit. 218 further polyline crossings did not refine (INCOMPLETE), for the same reasons as at
-C = 3.03. Run time 48 minutes; most of it went into failed refinements.
+The crossings found by integration agree with the refined points to 6 digits. KLMR count cuts along the
+whole line x = 1 - μ, and in that count the second crossing is the (2, 2) intersection: their heteroclinic
+point near y ≈ 0.042 (Fig. 22). E06 counted cuts separately in each half, which is why it gave this point
+the label (1, 1). Validation of the orbit: backward distance to the L1 orbit 1.9e-7, forward distance to
+the L2 orbit 1.1e-5, Jacobi drift 4.7e-12. The orbit is drawn in
+`experiments/E06_heteroclinic_C3.037/heteroclinic.png`. It leaves the L1 Lyapunov orbit, passes below
+Jupiter, swings round above it, passes below it again, and settles onto the L2 Lyapunov orbit. The first
+write-up called these "three connections"; that overcount is recorded as PHY-X06. 218 further polyline
+crossings did not refine (INCOMPLETE), for the same reasons as at C = 3.03. Run time 48 minutes; most of
+it went into failed refinements.
+
+At C = 3.03 the single connection is the first crossing of the L1 tube and the third of the L2 tube
+(E06b).
 
 **Labels:** EXPERIMENTALLY TESTED for the validated connections; KNOWN RESULT for existence. The refinement
 method is the main weakness of this first version and is rebuilt in roadmap week 2.

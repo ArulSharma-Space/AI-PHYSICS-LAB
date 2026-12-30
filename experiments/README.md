@@ -13,6 +13,7 @@ script for experiment Enn is `scripts/enn_*.py`; `scripts/verify_results.py` re-
 | E04_lyapunov_* | planar Lyapunov families vs JPL (Earth-Moon L1-L3, Sun-Earth L1-L2) | minutes |
 | E05_halo_* | halo families from our own bifurcation vs JPL; 9:2 NRHO (L2 S) | 30 s / 27 min |
 | E06_heteroclinic_* | Sun-Jupiter L1 -> L2 heteroclinic connections at two energies | 21 / 48 min |
+| E06b_orbit_crossings_* | which E06 points lie on the same orbit; cut index along the whole line | seconds |
 | E07_transit_test_* | Conley's transit criterion on random states | minutes |
 | E08_figure_eight | figure-eight three-body choreography | seconds |
 | E09_alcubierre_energy | Alcubierre energy density, NEC sampling, total energy | 1.5 s |

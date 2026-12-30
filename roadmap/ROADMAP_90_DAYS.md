@@ -24,7 +24,8 @@ has a "done when" test.
 5. **Reproducibility.** Each experiment gets a script, a fixed seed, an `environment.txt` and a
    `command.txt`. Long runs are split into resumable chunks, because the sandbox can restart.
 6. **Write-up after each session.** Update `claims/claims.yaml`, `research_state.md`, `CHANGELOG.md` and
-   `contribution_log/`, then push to the working branch and update the pull request.
+   `contribution_log/`, then commit and push to `main` (from 30 Dec 2026 the daily results go straight to
+   `main`, so that outside reviewers always see the latest state).
 7. **Daily update.** After each session, post Arul a short update (under 80 words): what was done, what it
    showed, and its label. Mark the day in the `done` column below (✓, or "split" with where the rest went).
 

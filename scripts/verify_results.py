@@ -84,6 +84,11 @@ def main():
     check("PHY-C13", "C=3.037: U3 connection validated (approach < 1e-4 both ways)",
           v["min_distance_forward_to_L2_orbit"] < 1e-4 and v["min_distance_backward_to_L1_orbit"] < 1e-4)
 
+    s = load("E06b_orbit_crossings_C3.037", "summary.json")
+    check("PHY-C13", "C=3.037: the refined points are one orbit; its U3 crossing is the (2,2) intersection",
+          s["n_distinct_orbits"] == 1 and any(r["half"] == "U3" and r["index_whole_line_unstable_tube"] == 2
+                                              and r["index_whole_line_stable_tube"] == 2 for r in s["points"]))
+
     for L, n_min in (("L1", 190), ("L2", 140)):
         s = load(f"E04_lyapunov_sun-earth_{L}", "summary.json")
         check("PHY-C22", f"Sun-Earth Lyapunov {L}: >= {n_min} matched, period rel. diff. <= 1e-10",

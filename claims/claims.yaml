@@ -98,11 +98,11 @@
   history: ["2026-12-30: EXPERIMENTALLY TESTED"]
 
 - id: PHY-C13
-  statement: "Sun-Jupiter, C = 3.037 (KLMR convention): three L1 -> L2 heteroclinic points on x = 1 - mu: (first, first) cuts on U3 at (y, ydot) = (0.042237, -0.013448); (first, second) on U2 at (-0.024858, 0.044420); (second, first) on U2 at (-0.022587, -0.060530); cut mismatch <= 5.1e-12. The U3 connection was validated: backward distance to the L1 orbit 1.9e-7, forward distance to the L2 orbit 1.1e-5, Jacobi drift 4.7e-12."
-  evidence: [{type: computation, path: experiments/E06_heteroclinic_C3.037/summary.json}, {type: figure, path: experiments/E06_heteroclinic_C3.037/heteroclinic.png}]
+  statement: "Sun-Jupiter, C = 3.037 (KLMR convention): an L1 -> L2 heteroclinic orbit that crosses x = 1 - mu three times inside the Jupiter region, at (y, ydot) = (-0.024858, 0.044420), (0.042237, -0.013448) and (-0.022587, -0.060530). Counted along the whole line, the second crossing is the (2,2) intersection of the tubes. Validated: backward distance to the L1 orbit 1.9e-7, forward distance to the L2 orbit 1.1e-5, Jacobi drift 4.7e-12."
+  evidence: [{type: computation, path: experiments/E06_heteroclinic_C3.037/summary.json}, {type: computation, path: experiments/E06b_orbit_crossings_C3.037/summary.json}, {type: figure, path: experiments/E06_heteroclinic_C3.037/heteroclinic.png}]
   status: EXPERIMENTALLY TESTED
-  status_note: "the U3 point reproduces KLMR 2000's heteroclinic point near y = 0.042 (S-ITN-03, Fig. 22): KNOWN RESULT. The two U2 points were refined but not separately validated by integration. 218 other cut crossings did not refine (INCOMPLETE)."
-  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+  status_note: "reproduces KLMR 2000's heteroclinic point near y = 0.042 (S-ITN-03, Fig. 22): KNOWN RESULT. The three refined E06 points lie on this one orbit (E06b: crossings agree to 6 digits). 218 other cut crossings did not refine (INCOMPLETE)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED", "2026-12-30: first write-up counted three connections; corrected to one orbit with three crossings (PHY-X06)"]
 
 - id: PHY-C22
   statement: "Our Sun-Earth planar Lyapunov families pass through JPL's orbits: L1, 195 of 200 sampled JPL orbits matched, period <= 1.3e-11 relative, stability index <= 1.0e-4 relative; L2, 143 matched (all with C >= 2.99975), period <= 1.6e-11, stability index <= 4.9e-6."
@@ -229,4 +229,10 @@
   statement: "(first L2 southern halo comparison) Near the Moon our halo orbits differ from JPL's by up to 3.4e-6 in vy0 and by up to a factor 44 in stability index."
   status: INCORRECT
   status_note: "artefact of the comparison, not of the orbits. JPL lists these orbits at the apolune crossing; we had integrated JPL's state half a period to our perilune crossing, which amplifies its last digits, and computed the monodromy from the perilune, where the trivial eigenvalue pair at 1 splits badly. Comparing at JPL's crossing (our corrected orbit moved half a period) gives <= 1.4e-10 in state and <= 2.0e-5 in stability. Correcting at the apolune instead does not converge for the closest orbits (24 failures), so we correct at our crossing and compare at JPL's."
+  history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X06
+  statement: "(first write-up of E06 at C = 3.037) Three distinct L1 -> L2 heteroclinic connections were found."
+  status: INCORRECT
+  status_note: "the three refined points are three crossings of ONE heteroclinic orbit (E06b integrates each point both ways; the crossings agree to 6 digits). E06 numbers cuts separately in each half of the section, so one orbit got three labels. Found while preparing the lab for outside review."
   history: ["2026-12-30: found and fixed the same day"]
