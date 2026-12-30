@@ -54,7 +54,7 @@ that reduces the claim to the checked inequalities. It is not formalised in a pr
 | `reports/R01_ITN_REPRODUCTION.md` | Lagrange points, Hill's regions, Lyapunov and halo families vs JPL, the 9:2 NRHO, the transit test, heteroclinic connections |
 | `reports/R02_LITERATURE_REVIEW.md` | ITN, Arnold diffusion and N-body, warp energy conditions, lowering warp energy, positive-energy subluminal shells (66 graded sources) |
 | `reports/R03_NBODY_AND_WARP_FIRST_CHECKS.md` | figure-eight choreography; Alcubierre energy density, NEC, total energy |
-| `roadmap/ROADMAP_90_DAYS.md` | 13 weekly research sessions to 31 Mar 2027 |
+| `roadmap/ROADMAP_90_DAYS.md` | 90 daily research sessions, 31 Dec 2026 to 30 Mar 2027 |
 | `open_questions/OPEN_QUESTIONS.md` | what we have not settled, and what the roadmap works on |
 
 ## 3. Repository layout

@@ -11,7 +11,8 @@
   reports R01-R03, hand proofs in `proofs/`, 15 unit tests and an automatic stored-results checker
   (`check.sh`).
 - Literature register with 66 graded sources (`literature/sources.yaml`) and review (R02).
-- 90-day research roadmap (`roadmap/ROADMAP_90_DAYS.md`).
+- 90-day research roadmap (`roadmap/ROADMAP_90_DAYS.md`), changed the same day from 13 weekly sessions to
+  90 daily sessions (31 Dec 2026 to 30 Mar 2027), one step per day.
 - Sun-Earth L1/L2 Lyapunov families compared with JPL (the near-Earth end of L2 still INCOMPLETE).
 - Five mistakes in first runs found and fixed the same day, kept on record as INCORRECT (PHY-X01..X05):
   continuation branch jump, mirrored L2 halo family, a quadrature that missed a thin wall, comparing

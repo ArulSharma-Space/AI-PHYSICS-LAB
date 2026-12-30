@@ -15,8 +15,9 @@ Last updated: 2026-12-30.
 - **Open for us:** OQ-01..04 in `open_questions/OPEN_QUESTIONS.md`.
 
 ## Next task
-Roadmap week 1 (`roadmap/ROADMAP_90_DAYS.md`): far-crossing stability test for PHY-C07, then Levi-Civita
-regularisation; continue Sun-Earth L2 past its stall; re-integrate near-Jupiter connections.
+Day 1 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, Thu 31 Dec 2026): far-crossing stability test
+for PHY-C07. Then follow the roadmap one day at a time (block 1: regularisation, Sun-Earth L2 past its
+stall, near-Jupiter connections).
 
 ## Practical notes for the next session
 - Run scripts as `python3 -I scripts/<name>.py`; each script adds its own folder to `sys.path`.
