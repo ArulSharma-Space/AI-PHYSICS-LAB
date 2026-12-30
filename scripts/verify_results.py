@@ -52,12 +52,20 @@ def main():
           abs(s["bifurcation"]["dC_vs_that_member"]) <= 1e-6)
     check("PHY-C09", "halo L2S: matched JPL orbits agree in period to 1e-9",
           s["B_T_rel"] is not None and s["B_T_rel"]["max"] <= 1e-9)
+    check("PHY-C09", "halo L2S: southern family (z0 at JPL's crossing agrees to 1e-9), >= 235 of 239 matched",
+          s["B_dz0"]["max"] <= 1e-9 and s["n_B_converged"] >= 235)
+    check("PHY-C09", "halo L2S: stability index at JPL's crossing agrees to 1e-4",
+          s["B_nu_rel"]["max"] <= 1e-4)
     sol = s["nrho_9_2"]["A_jpl"]["solutions"]
     check("PHY-C10", "9:2 NRHO found (JPL units), perilune 2900-2970 km",
           len(sol) >= 1 and 2900 <= sol[0]["perilune_radius_km"] <= 2970)
     solB = s["nrho_9_2"]["B_384400km"]["solutions"]
     check("PHY-C10", "9:2 NRHO (384,400 km units) within 1% of 3233 km",
           len(solB) >= 1 and abs(solB[0]["perilune_radius_km"] - 3233) / 3233 <= 0.01)
+    check("PHY-C10", "9:2 NRHO: perilune above the north pole (z > 0), apolune south (z < 0)",
+          sol[0]["z0"] > 0 and sol[0]["apolune_crossing"]["z0"] < 0)
+    check("PHY-C10", "9:2 NRHO: stability index the same from perilune and apolune (1e-6)",
+          abs(sol[0]["stability"] - sol[0]["stability_from_perilune"]) <= 1e-6)
 
     s = load("E07_transit_test_C3.037", "summary.json")
     check("PHY-C11", "transit test C=3.037: clean cut and full agreement",
@@ -67,6 +75,19 @@ def main():
     v = s["validation"]
     check("PHY-C12", "C=3.03: a validated L1->L2 connection",
           v is not None and v["min_distance_forward_to_L2_orbit"] < 1e-4 and v["min_distance_backward_to_L1_orbit"] < 1e-4)
+
+    s = load("E06_heteroclinic_C3.037", "summary.json")
+    u3 = [f for f in s["heteroclinic_points"] if f["half"] == "U3" and f["q"] == 1 and f["p"] == 1]
+    check("PHY-C13", "C=3.037: (1,1) connection on U3 at y = 0.0422 (KLMR Fig. 22)",
+          len(u3) == 1 and abs(u3[0]["y"] - 0.042237) < 1e-5 and u3[0]["state_mismatch"] < 1e-10)
+    v = s["validation"]
+    check("PHY-C13", "C=3.037: U3 connection validated (approach < 1e-4 both ways)",
+          v["min_distance_forward_to_L2_orbit"] < 1e-4 and v["min_distance_backward_to_L1_orbit"] < 1e-4)
+
+    for L, n_min in (("L1", 190), ("L2", 140)):
+        s = load(f"E04_lyapunov_sun-earth_{L}", "summary.json")
+        check("PHY-C22", f"Sun-Earth Lyapunov {L}: >= {n_min} matched, period rel. diff. <= 1e-10",
+              s["n_B_converged"] >= n_min and s["all"]["B_T_rel"]["max"] <= 1e-10)
 
     s = load("E08_figure_eight", "summary.json")
     check("PHY-C14", "figure-eight periodicity residual <= 1e-12", s["newton_residual_history"][-1] <= 1e-12)

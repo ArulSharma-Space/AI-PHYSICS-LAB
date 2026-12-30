@@ -10,7 +10,14 @@ Usage: python3 -I scripts/e05_halo_families.py L1 N   |   python3 -I scripts/e05
 Two details that matter when comparing with JPL:
 * JPL lists each halo orbit by ONE of its two crossings of y = 0 (for NRHOs the apolune crossing), while
   our continuation follows the crossing it started from (for NRHOs the perilune crossing).  Comparison B
-  therefore matches against both crossings of every JPL orbit.
+  therefore matches against both crossings of every JPL orbit.  When JPL's crossing is the other one, we
+  correct our orbit at our crossing (fixing C, or else the period), then move it half a period and compare
+  at JPL's crossing.
+* For orbits that pass close to the Moon, anything computed from the perilune crossing (closure of a
+  full-period integration, monodromy matrix, stability index) is ill-conditioned.  The "stability" and
+  "closure" columns of family.csv are computed at our crossing, so for the L2 S family they are not
+  reliable near the Moon end (closure up to 4e-5; stability index wrong by large factors).  The stability
+  values in comparison_rows.json and in the NRHO section are computed from the far (apolune) crossing.
 * The 9:2 "synodic resonance" fixes the period in DAYS (2/9 of a synodic month).  Its value in CR3BP time
   units, and hence which member of the family it picks out, depends on the dimensional units chosen for
   the CR3BP.  We report it for JPL's units and for the common choice l* = 384,400 km, t* = sqrt(l*^3 / G(M_E + M_M)).
@@ -50,6 +57,13 @@ def apsides(X, mu, n=4000):
         res = minimize_scalar(g, bounds=(lo, hi), method="bounded", options={"xatol": 1e-12})
         out.append(k * res.fun)
     return out[0], out[1]
+
+
+def far_crossing(X, mu):
+    """The same symmetric orbit described from its other crossing of y = 0, half a period later."""
+    s = solve_ivp(core.eom, (0, X[-1]), list(po.state0(X, True)), method="DOP853", args=(mu,),
+                  rtol=1e-13, atol=1e-13).y[:, -1]
+    return np.array([s[0], s[2], s[4], X[-1]])
 
 
 def main():
@@ -141,10 +155,18 @@ def main():
             # look at the JPL answer): distance moved <= 3 * (distance to JPL) + 1e-9.
             Xs = fam[k][0]
             errs = []
-            for how in ("C", "z0", "x0"):
+            # For a JPL orbit listed at the other crossing only crossing-independent quantities (C, period)
+            # are safe to fix: x0 and z0 at our crossing would come from integrating JPL's state through
+            # the close lunar passage, which amplifies its last digits.
+            hows = ("C", "z0", "x0") if which == 0 else ("C", "T")
+            for how in hows:
                 try:
                     if how == "C":
                         XB, _ = po.correct_jacobi(Xs, MU, True, C)
+                    elif how == "T":
+                        Xg = Xs.copy()
+                        Xg[-1] = T / 2
+                        XB, _ = po.correct_fixed(Xg, MU, True, fix=3)
                     else:
                         fix = 1 if how == "z0" else 0
                         Xg = Xs.copy()
@@ -157,10 +179,22 @@ def main():
                 if moved > 3 * dk + 1e-9:
                     errs.append(f"{how}: left the family (moved {moved:.2e})")
                     continue
+                if which == 1:
+                    # Correct at our crossing (where the corrector converges), compare at JPL's crossing
+                    # (where the comparison is well conditioned): move our corrected orbit half a period.
+                    # A first version compared at our crossing after integrating JPL's state half a
+                    # period, and showed vy0 differences up to 3.4e-6 and stability differences up to
+                    # 44x for the orbits passing closest to the Moon; correcting at JPL's crossing
+                    # instead fails to converge there (residual stalls at 1e-11..1e-10 at the perilune).
+                    XB = far_crossing(XB, MU)
+                    xr, zr, vyr = x, z, vy
                 recB, _ = po.orbit_record(XB, MU, True)
-                row.update({"B_ok": True, "B_fixed": how, "B_dx0": XB[0] - xr, "B_dz0": XB[1] - zr,
+                row.update({"B_ok": True, "B_fixed": how,
+                            "B_compared_at": ["our crossing", "JPL's listed crossing"][which],
+                            "B_dx0": XB[0] - xr, "B_dz0": XB[1] - zr,
                             "B_dvy0": XB[2] - vyr, "B_dC": recB["jacobi"] - C,
-                            "B_T_rel": abs(recB["period"] - T) / T, "B_nu_rel": abs(recB["stability"] - nu) / nu})
+                            "B_T_rel": abs(recB["period"] - T) / T, "B_nu_rel": abs(recB["stability"] - nu) / nu,
+                            "B_closure": recB["closure"]})
                 break
             else:
                 row.update({"B_ok": False, "B_error": "; ".join(errs)})
@@ -178,7 +212,8 @@ def main():
             "n_B_in_range": len([r for r in rows if r.get("B_ok") is not None]), "n_B_converged": len(ok),
             "B_dx0": q("B_dx0", ok), "B_dz0": q("B_dz0", ok), "B_dvy0": q("B_dvy0", ok),
             "B_dC": q("B_dC", ok), "B_T_rel": q("B_T_rel", ok), "B_nu_rel": q("B_nu_rel", ok),
-            "B_fixed_parameter_counts": {h: len([r for r in ok if r.get("B_fixed") == h]) for h in ("C", "z0", "x0")}}
+            "B_fixed_parameter_counts": {h: len([r for r in ok if r.get("B_fixed") == h]) for h in ("C", "T", "z0", "x0")},
+            "B_closure": q("B_closure", ok)}
     # 4. the 9:2 synodic-resonant NRHO (L2 south only)
     if L == "L2":
         units = {"A_jpl": (lunit, tunit),
@@ -207,12 +242,22 @@ def nrho_9_2(fam, lunit, tunit, r_moon):
         rec, M = po.orbit_record(Xn, MU, True)
         rp, ra = apsides(Xn, MU)
         ev = np.linalg.eigvals(M)
+        # The same orbit seen from its apolune crossing: the monodromy computed from there is far better
+        # conditioned (the trivial eigenvalue pair at 1 splits much less), so its stability index is the
+        # one we report.
+        Xf, _ = po.correct_fixed(far_crossing(Xn, MU), MU, True, fix=3)
+        recf, Mf = po.orbit_record(Xf, MU, True)
+        evf = np.linalg.eigvals(Mf)
         nrhos.append({"x0": Xn[0], "z0": Xn[1], "vy0": Xn[2], "period_TU": rec["period"],
                       "period_days": rec["period"] * tunit / 86400, "jacobi": rec["jacobi"],
-                      "stability": rec["stability"], "perilune_radius_km": rp * lunit,
+                      "stability_from_perilune": rec["stability"], "perilune_radius_km": rp * lunit,
                       "apolune_radius_km": ra * lunit, "perilune_altitude_km": rp * lunit - r_moon,
                       "perilune_radius_nondim": rp, "apolune_radius_nondim": ra,
-                      "monodromy_eigenvalues": [[float(e.real), float(e.imag)] for e in ev]})
+                      "monodromy_eigenvalues_from_perilune": [[float(e.real), float(e.imag)] for e in ev],
+                      "apolune_crossing": {"x0": Xf[0], "z0": Xf[1], "vy0": Xf[2], "jacobi": recf["jacobi"],
+                                           "closure": recf["closure"]},
+                      "stability": recf["stability"],
+                      "monodromy_eigenvalues": [[float(e.real), float(e.imag)] for e in evf]})
     return {"T_target_TU": Ttarget, "assumed_synodic_month_days": SYNODIC_MONTH_DAYS,
             "lunit_km": lunit, "tunit_s": tunit, "solutions": nrhos}
 

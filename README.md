@@ -23,20 +23,21 @@ complexity). Same conventions.
 |---|---|---|---|
 | PHY-C01, C03, C04 | Equilibria of the CR3BP. Collinear points are saddle × centre × centre for all μ (c2 > 1). Routh's μ_R = (1 - √69/9)/2 | PROVED (hand), KNOWN | `proofs/collinear_points.md`, E02 |
 | PHY-C02 | L1, L2, L3 of 8 systems enclosed to width 2e-35 with their Jacobi constants. Agrees with JPL to ≤ 1.3e-12 | PROVED (computer-assisted, interval arithmetic) | E01 |
-| PHY-C06 | Our Earth-Moon Lyapunov families pass through JPL's orbits (period ≤ 1.3e-10 relative over 600 orbits) | EXPERIMENTALLY TESTED | E04 |
-| PHY-C08, C09 | Halo families from our own bifurcations (L1 north, L2 south) match JPL (period ≤ 5e-12 relative) | EXPERIMENTALLY TESTED | E05 |
-| PHY-C10 | The 9:2 NRHO (the Gateway orbit class): perilune 2,936 km in JPL's units, NRHO_B_RP km in 384,400 km units vs 3,233 km published. The difference is the choice of units | EXPERIMENTALLY TESTED | E05, R01 §5 |
+| PHY-C06 | Our Earth-Moon Lyapunov families (L1, L2, L3) pass through JPL's orbits: period ≤ 5.6e-12 relative over 594 orbits | EXPERIMENTALLY TESTED | E04 |
+| PHY-C22 | The same for Sun-Earth L1 and L2: period ≤ 1.6e-11. The near-Earth end of L2 is not yet covered | EXPERIMENTALLY TESTED / INCOMPLETE part | E04 |
+| PHY-C08, C09 | Halo families from our own bifurcations (L1 north, L2 south, the latter through the NRHO part) match JPL: period ≤ 5.1e-12 (L1) and 4.3e-11 (L2) relative | EXPERIMENTALLY TESTED | E05 |
+| PHY-C10 | The 9:2 NRHO (the Gateway orbit class): perilune 2,936 km in JPL's units, 3,249 km in 384,400 km units vs 3,233 km published. The difference is the choice of units | EXPERIMENTALLY TESTED | E05, R01 §5 |
 | PHY-C11 | Conley's transit criterion: 2000/2000 random Sun-Jupiter states behave as the theorem says (C = 3.037) | EXPERIMENTALLY TESTED (of a KNOWN theorem) | E07 |
-| PHY-C12, C13 | L1 → L2 heteroclinic connections in Sun-Jupiter at the energies of KLMR (2000) and of the Wilczak-Zgliczyński proof | EXPERIMENTALLY TESTED (existence KNOWN) | E06 |
+| PHY-C12, C13 | L1 → L2 heteroclinic connections in Sun-Jupiter: three at KLMR's energy, one of them their published point at y = 0.0422, and one validated at the energy of the Wilczak-Zgliczyński proof | EXPERIMENTALLY TESTED (existence KNOWN) | E06 |
 | PHY-C07 | Stability index of L2 Lyapunov orbits passing inside the Moon | UNVERIFIED (ill-conditioned) | E04, roadmap week 1 |
 | PHY-C14, C15 | Figure-eight three-body choreography reproduced to 1e-12. Its stability not yet resolved | EXPERIMENTALLY TESTED / INCOMPLETE | E08 |
 | PHY-C16, C17 | Alcubierre metric: ρ = -(v²/32π)(F_y² + F_z²) for any shift profile F. Alcubierre's formula follows | PROVED (hand + computer algebra), KNOWN | E09, `proofs/alcubierre_energy.md` |
 | PHY-C18 | Null energy condition violated at sampled points (tanh wall) | EXPERIMENTALLY TESTED (general theorem KNOWN) | E09 |
 | PHY-C19, C20, C21 | Total Eulerian energy: Pfenning-Ford formulas, tanh-wall asymptotics, kg table | PROVED / EXPERIMENTALLY TESTED | E09 |
 | PHY-L01..L05 | Literature claims we track: positive-energy subluminal shells, 5-body central configurations, warp-energy bounds | UNVERIFIED (to audit) | roadmap |
-| PHY-X01..X04 | Four mistakes in our own first runs, found and fixed the same day | INCORRECT (kept on record) | `claims/claims.yaml` |
+| PHY-X01..X05 | Five mistakes in our own first runs, found and fixed the same day | INCORRECT (kept on record) | `claims/claims.yaml` |
 
-Full register: `claims/claims.yaml` (30 entries).
+Full register: `claims/claims.yaml` (32 entries).
 
 ### Status labels
 
@@ -92,5 +93,5 @@ the convention of Koon-Lo-Marsden-Ross, C_theirs = C_ours + μ(1-μ). The script
   JPL, so E06 and E07 are compared with published papers.
 - Sources are graded by how far they were actually read. "OPENED" means read through an automated
   fetch-and-summary tool, not line by line.
-- Our own mistakes stay in the register as INCORRECT with the fix (PHY-X01..X04).
+- Our own mistakes stay in the register as INCORRECT with the fix (PHY-X01..X05).
 - License: not chosen yet. Until one is added, all rights are reserved by the maintainer.

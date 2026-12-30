@@ -82,9 +82,14 @@
  },
  "B_fixed_parameter_counts": {
   "C": 61,
+  "T": 0,
   "z0": 0,
   "x0": 0
  },
- "reused_family_csv": false,
- "runtime_s": 28.0
+ "B_closure": {
+  "max": 3.4483004125729355e-11,
+  "median": 6.270331476265767e-14
+ },
+ "reused_family_csv": true,
+ "runtime_s": 18.4
 }

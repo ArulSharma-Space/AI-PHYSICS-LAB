@@ -12,6 +12,7 @@
   (`check.sh`).
 - Literature register with 66 graded sources (`literature/sources.yaml`) and review (R02).
 - 90-day research roadmap (`roadmap/ROADMAP_90_DAYS.md`).
-- Four mistakes in first runs found and fixed the same day, kept on record as INCORRECT (PHY-X01..X04):
-  continuation branch jump, mirrored L2 halo family, a quadrature that missed a thin wall, and comparing
-  against only one y = 0 crossing.
+- Sun-Earth L1/L2 Lyapunov families compared with JPL (the near-Earth end of L2 still INCOMPLETE).
+- Five mistakes in first runs found and fixed the same day, kept on record as INCORRECT (PHY-X01..X05):
+  continuation branch jump, mirrored L2 halo family, a quadrature that missed a thin wall, comparing
+  against only one y = 0 crossing, and comparing near-Moon halo orbits at the ill-conditioned perilune.

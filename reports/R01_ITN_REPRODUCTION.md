@@ -70,20 +70,38 @@ with 200 JPL orbits per family, sampled evenly. There are two comparisons:
 - **A (JPL's orbit in our code).** Integrate JPL's initial state for JPL's period and measure the closure
   error, the Jacobi constant and our stability index.
 - **B (our family through JPL's orbit).** Take our nearest family member, correct it to JPL's Jacobi
-  constant, and compare initial state, period and stability. JPL lists some orbits at the *other* crossing
-  of y = 0, so we compare against both crossings. The first run did not, and showed spurious differences
-  of 1e-2.
+  constant, and compare initial state, period and stability. A JPL orbit counts as "in range" only if
+  its C lies inside the energy range our continuation reached. A correction is accepted only if it stays
+  near our family: it may move no more than 3 times the distance to JPL's orbit. This is an internal test
+  that does not use JPL's answer.
 
-| family | our orbits | B: period rel. diff. (max) | B: x0 diff. (max) | stability ν rel. diff. (max) |
-|---|---|---|---|---|
-| L1 | 185 | 1.3e-10 | 3.8e-11 | 3.3e-7 |
-| L2, orbits staying outside the Moon (148 of 200) | 225 | 2.0e-12 | 2.3e-12 | 2.3e-5 |
-| L2, orbits passing inside the Moon's radius (52 of 200) | (same) | 5.6e-12 | 1.5e-13 | 3.3e-4 (A: 2.3e-3) |
-| L3 | 106 | 4.1e-12 | 4.5e-12 | 1.7e-9 |
+JPL lists some orbits at the *other* crossing of y = 0, so B compares against both crossings. The first
+run did not, and showed spurious differences of 1e-2 (PHY-X04). That first run also had no range test.
+One JPL orbit just outside our L1 range then "matched" only to 1.3e-10. With the range test, the worst
+L1 case is 1.7e-12.
 
-Comparison A agrees as well: the Jacobi constant matches to ≤ 4.9e-15 in every family. B converged for
-598 of the 600 JPL orbits. The two failures (L2, JPL indices 0 and 173) are recorded in the comparison
-rows.
+| family | our orbits | B in range: converged | B: period rel. diff. (max) | B: x0 diff. (max) | stability ν rel. diff. (max) |
+|---|---|---|---|---|---|
+| Earth-Moon L1 | 185 | 198 / 198 | 1.7e-12 | 8.1e-13 | 3.3e-7 |
+| Earth-Moon L2, orbits staying outside the Moon (148 of 200) | 225 | 197 / 199 (both L2 rows) | 2.0e-12 | 3.3e-13 | 2.3e-5 |
+| Earth-Moon L2, orbits passing inside the Moon's radius (52 of 200) | (same) | (same) | 5.6e-12 | 1.5e-13 | 3.3e-4 (A: 2.3e-3) |
+| Earth-Moon L3 | 106 | 199 / 199 | 2.7e-12 | 4.5e-12 | 1.7e-9 |
+| Sun-Earth L1 | 309 | 195 / 200 | 1.3e-11 | 5.9e-12 | 1.0e-4 (A: 4.5e-4) |
+| Sun-Earth L2 | 261 | 143 / 193 | 1.6e-11 | 1.8e-12 | 4.9e-6 |
+
+Comparison A agrees as well: the Jacobi constant matches to ≤ 4.9e-15 in every family. Sun-Earth Lyapunov
+orbits are very unstable (JPL's ν runs from 71 to 1025), which is why their stability indices agree only
+to 1e-4. The relative error in ν grows with ν.
+
+**Sun-Earth L2 is only partly covered (INCOMPLETE).**
+- Our continuation stalled at C = 2.998804: the step size fell below its minimum. There the orbit
+  passes 10,640 km from the Earth's centre. JPL's family continues to C = 2.998447, and 7 of the 200
+  sampled JPL orbits lie beyond our range.
+- For C < 2.99975, a further 50 JPL orbits are larger orbits that pass close to the Earth. For these,
+  our member-to-JPL correction left the family (47 cases) or did not converge (3), so they are not
+  compared.
+- All 143 accepted comparisons have C ≥ 2.99975.
+- Regularisation (roadmap week 1) should fix both problems.
 
 **One open issue (UNVERIFIED, claim PHY-C07).** The large L2 Lyapunov orbits pass 820 to 880 km from the
 Moon's centre, inside its 1737 km radius. For them the stability index is extremely sensitive: changing the
@@ -106,9 +124,34 @@ range: period ≤ 5.1e-12 relative, initial state ≤ 3.0e-12, stability ≤ 1.8
 sampled JPL orbits close to ≤ 1.0e-10 in our integrator.
 
 **L2 southern.** Bifurcation at C = 3.1521189031, T = 3.4155308932. JPL's smallest-amplitude member
-(z0 = -1.0e-4) differs by 4.7e-8 in C and 8.7e-8 in T. RESULTS_L2S_PLACEHOLDER
+(z0 = -1.0e-4) differs by 4.7e-8 in C and 8.7e-8 in T. We continued 3,001 orbits. Along the family the
+Jacobi constant first falls to C = 3.01518, then rises again as the orbits stretch into NRHOs, down to
+period T = 0.71740 at C = 3.15887; the period falls monotonically. That covers JPL's whole family except
+its first orbit (C = 3.0151777, just below our minimum).
 
-**Two mistakes caught on the way** (recorded as INCORRECT intermediate results, now fixed):
+JPL lists every one of these orbits at its apolune crossing, half a period from ours. Comparison B
+therefore corrects our nearest member at our crossing (fixing C, or the period where C is stationary),
+moves it half a period, and compares at JPL's crossing. On 238 of the 239 sampled JPL orbits in range:
+
+| quantity | max difference | median |
+|---|---|---|
+| x0 at JPL's crossing | 1.7e-12 | 1.1e-13 |
+| z0 at JPL's crossing | 1.0e-11 | 1.2e-13 |
+| vy0 at JPL's crossing | 1.4e-10 | 1.3e-13 |
+| period (relative) | 4.3e-11 | 2.1e-13 |
+| stability index (relative) | 2.0e-5 | 3.6e-11 |
+
+One JPL orbit (index 1406, C = 3.14637) did not converge: the residual stalled at 4.6e-12. Comparison A
+(JPL's states in our integrator) gives closure ≤ 2.9e-10 and stability ≤ 2.3e-5 relative.
+
+**Near the Moon, where you measure matters.** JPL's orbits with C > 3.08 pass close to the Moon and are
+linearly stable (JPL's ν = 1.000000 to 1.000015). Anything computed *at the perilune* is ill-conditioned
+there. A full-period integration started at perilune closes only to 4.1e-5. The monodromy started at
+perilune has its trivial eigenvalue pair at 1 split so badly that the computed ν reaches 1136. The
+`stability` and `closure` columns of `family.csv` are computed at our (perilune) crossing, so for C > 3.08
+they should not be used. The same orbits seen from the apolune give ν = 1.00002, as JPL does.
+
+**Three mistakes caught on the way** (recorded as INCORRECT intermediate results, now fixed):
 1. *Branch jumping.* One L1-halo continuation step converged to the trivial solution τ → 0. The
    periodicity residual vanishes identically at τ = 0, because y = ẋ = ż = 0 at the start. The step
    produced a "member" with period 4e-19. All correctors now reject a solution whose half-period
@@ -120,6 +163,11 @@ sampled JPL orbits close to ≤ 1.0e-10 in our integrator.
    exact mirror image (z → -z, a symmetry of the CR3BP): identical C, T and stability, opposite z0.
    Comparison B exposed it, with every z0 off by exactly twice its value. Fixed in the script, and the
    final L2 run uses the corrected sign.
+3. *Comparing at the wrong crossing (PHY-X05).* The first L2 comparison integrated JPL's apolune state
+   half a period to our perilune crossing and compared there. Near the Moon this showed vy0 differences up
+   to 3.4e-6 and stability indices off by a factor of up to 44. The orbits were fine; the comparison was
+   ill-conditioned. Correcting at the apolune instead failed for 24 orbits (the residual at the perilune
+   stalls at 1e-11 to 1e-10). The final method corrects at our crossing and compares at JPL's.
 
 ## 5. The Gateway-type orbit: the 9:2 synodic-resonant NRHO (E05)
 
@@ -130,15 +178,15 @@ units of the CR3BP:
 | units | T in CR3BP units | perilune radius | apolune radius | C | stability ν |
 |---|---|---|---|---|---|
 | JPL: l* = 389,703.26 km, t* = 382,981.29 s | 1.4804569 | 2,936.1 km | 71,407 km | 3.0488708 | 1.2564 |
-| l* = 384,400 km, t* = √(l*³/G(M_E+M_M)) = 375,190 s | 1.5111994 | NRHO_B_RP km | NRHO_B_RA km | NRHO_B_C | NRHO_B_NU |
+| l* = 384,400 km, t* = √(l*³/G(M_E+M_M)) = 375,190 s | 1.5111994 | 3,249.3 km | 71,222 km | 3.0464938 | 1.3230 |
 
 Checks:
 - **Against JPL's own data**, which is independent of our continuation. Integrating JPL's L2S orbits
   nearest in period gives perilune radii 2,930.7 km (T = 1.479980) and 2,955.8 km (T = 1.482196).
   Interpolating at our period gives 2,936.1 km, which matches ours.
 - **Against the literature.** Davis et al. (AAS 17-269, 2017) [S-ITN-26] state that the CR3BP NRHO with
-  perilune radius about 3,233 km is the 9:2 orbit. In the second set of units we get NRHO_B_RP km,
-  within NRHO_B_PCT% of their figure. The remaining difference is plausibly their exact constants, which
+  perilune radius about 3,233 km is the 9:2 orbit. In the second set of units we get 3,249.3 km,
+  within 0.5% of their figure. The remaining difference is plausibly their exact constants, which
   the part of the paper we read did not state. In JPL's units the same resonance picks an orbit 300 km
   lower.
 
@@ -148,8 +196,11 @@ comparing numbers across papers.
 
 The monodromy of the 9:2 orbit (JPL units) has eigenvalues -2.017 and -0.496 (a reciprocal pair with
 negative real part), a pair on the unit circle at angle ±45.1°, and the trivial pair near 1. The orbit is
-mildly unstable, ν = 1.256, consistent with JPL's ν = 1.255 for its nearest orbit. The perilune lies
-above the lunar north pole (z > 0) for the southern family.
+mildly unstable, ν = 1.25642. Interpolating JPL's two nearest orbits (ν = 1.25535 and 1.26029) to our
+period gives 1.25641. We computed the monodromy from both crossings. The two values of ν agree to 1e-8,
+but the trivial pair splits by 4.7e-4 from the perilune and by 4.1e-5 from the apolune, a sign of the
+conditioning problem above. The perilune lies above the lunar north pole (z = +0.0075) and the apolune
+far below the south pole (z = -0.180), as expected for the southern family.
 
 **Labels:**
 - NRHO in our model: EXPERIMENTALLY TESTED.
@@ -205,7 +256,19 @@ as long straight segments in `heteroclinic.png`). Their status is INCOMPLETE, no
 Existence of connections at this energy is a theorem (Wilczak-Zgliczyński); our numerics agree with it and
 add nothing to it.
 
-**C = 3.037** (KLMR's heteroclinic figure). E06_3037_PLACEHOLDER
+**C = 3.037** (KLMR's heteroclinic figure). Three heteroclinic points refined, with cut mismatch ≤ 5.1e-12:
+
+| section | cuts (L1 unstable, L2 stable) | y | ẏ | ẋ | validated by integration |
+|---|---|---|---|---|---|
+| U3 (y > 0) | (1st, 1st) | 0.042237 | -0.013448 | -0.071562 | yes: backward distance to the L1 orbit 1.9e-7, forward distance to the L2 orbit 1.1e-5, Jacobi drift 4.7e-12 |
+| U2 (y < 0) | (1st, 2nd) | -0.024858 | 0.044420 | 0.186813 | no (refined only) |
+| U2 (y < 0) | (2nd, 1st) | -0.022587 | -0.060530 | 0.202292 | no (refined only) |
+
+The U3 point is KLMR's heteroclinic point near y ≈ 0.042 (their Fig. 22). The orbit through it is drawn
+in `experiments/E06_heteroclinic_C3.037/heteroclinic.png`. It leaves the L1 Lyapunov orbit, swings
+below and around Jupiter, crosses x = 1 - μ above Jupiter at y = 0.0422, and settles onto the L2
+Lyapunov orbit. 218 further polyline crossings did not refine (INCOMPLETE), for the same reasons as at
+C = 3.03. Run time 48 minutes; most of it went into failed refinements.
 
 **Labels:** EXPERIMENTALLY TESTED for the validated connections; KNOWN RESULT for existence. The refinement
 method is the main weakness of this first version and is rebuilt in roadmap week 2.

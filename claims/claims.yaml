@@ -49,11 +49,11 @@
   history: ["2026-12-30"]
 
 - id: PHY-C06
-  statement: "Our Earth-Moon planar Lyapunov families (L1, L2, L3), computed from the linearisation by pseudo-arclength continuation, pass through JPL's orbits: over 200 sampled JPL orbits per family the period differs by <= 1.3e-10 (L1), 5.6e-12 (L2), 4.1e-12 (L3) relative, and the stability index by <= 3.3e-7 (L1), 2.3e-5 (L2 orbits outside the Moon), 1.7e-9 (L3)."
+  statement: "Our Earth-Moon planar Lyapunov families (L1, L2, L3), computed from the linearisation by pseudo-arclength continuation, pass through JPL's orbits: over the sampled JPL orbits inside our energy range (198, 199, 199 of 200) the period differs by <= 1.7e-12 (L1), 5.6e-12 (L2), 2.7e-12 (L3) relative, and the stability index by <= 3.3e-7 (L1), 2.3e-5 (L2 orbits outside the Moon), 1.7e-9 (L3)."
   evidence: [{type: computation, path: "experiments/E04_lyapunov_L1|L2|L3/summary.json"}]
   status: EXPERIMENTALLY TESTED
-  status_note: "reproduction of KNOWN RESULT data (S-ITN-22). Comparison B converged for 598 of 600 JPL orbits; the 2 failures (L2, JPL indices 0 and 173) are listed in comparison_rows.json."
-  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+  status_note: "reproduction of KNOWN RESULT data (S-ITN-22). Comparison B converged for 594 of the 596 in-range JPL orbits (2 L2 failures listed in comparison_rows.json). Corrections are accepted only if they stay near our family (moved <= 3 x distance to JPL)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED", "2026-12-30: re-run with energy-range and stay-on-family guards; worst L1 period difference 1.3e-10 -> 1.7e-12 (the old worst case was a JPL orbit outside our range)"]
 
 - id: PHY-C07
   statement: "For the 52 sampled Earth-Moon L2 Lyapunov orbits whose path passes inside the Moon's radius (closest approach 820-880 km from the centre), our stability index agrees with JPL's only to 2.3e-3 (A) / 3.3e-4 (B) relative."
@@ -70,17 +70,17 @@
   history: ["2026-12-30: EXPERIMENTALLY TESTED (after fixing the branch-jump bug, PHY-X01)"]
 
 - id: PHY-C09
-  statement: "Earth-Moon L2 southern halo family from our own vertical bifurcation (C = 3.1521189031, T = 3.4155308932): RESULT_PHY_C09"
-  evidence: [{type: computation, path: experiments/E05_halo_L2_S/summary.json}]
+  statement: "Earth-Moon L2 southern halo family from our own vertical bifurcation (C = 3.1521189031, T = 3.4155308932): 3,001 orbits continued through the near-rectilinear (NRHO) part to C = 3.15887, T = 0.71740. On 238 of the 239 sampled JPL orbits in that range, compared at JPL's listed (apolune) crossing: initial state <= 1.4e-10, period <= 4.3e-11 relative, stability index <= 2.0e-5 relative."
+  evidence: [{type: computation, path: experiments/E05_halo_L2_S/summary.json}, {type: computation, path: experiments/E05_halo_L2_S/comparison_rows.json}]
   status: EXPERIMENTALLY TESTED
-  status_note: "reproduction (S-ITN-21, S-ITN-22). The first run produced the mirror (northern) family, see PHY-X02."
+  status_note: "reproduction (S-ITN-21, S-ITN-22). 1 JPL orbit (index 1406) did not converge (residual stalled at 4.6e-12). The first run produced the mirror (northern) family, see PHY-X02; the first comparison was done at the perilune and was ill-conditioned, see PHY-X05. The 'stability' and 'closure' columns of family.csv are computed at the perilune crossing and are NOT reliable for C > 3.08 (stability up to 1136 where JPL and our apolune value give 1.00002)."
   history: ["2026-12-30: EXPERIMENTALLY TESTED"]
 
 - id: PHY-C10
-  statement: "The 9:2 synodic-resonant L2 southern NRHO (period 6.5624 d) has, in JPL's units, perilune radius 2,936 km, apolune radius 71,407 km, C = 3.0488708 and stability index 1.256; in units l* = 384,400 km, t* = sqrt(l*^3/G(M_E+M_M)) it has perilune radius NRHO_B_RP km, within NRHO_B_PCT% of the 3,233 km quoted by Davis et al. (2017)."
-  evidence: [{type: computation, path: experiments/E05_halo_L2_S/summary.json, part: nrho_9_2}, {type: data, path: "JPL orbits 651/653 integrated: perilune 2,955.8 / 2,930.7 km (R01 section 5)"}]
+  statement: "The 9:2 synodic-resonant L2 southern NRHO (period 6.5624 d) has, in JPL's units, perilune radius 2,936 km, apolune radius 71,407 km, C = 3.0488708 and stability index 1.2564 (perilune above the lunar north pole); in units l* = 384,400 km, t* = sqrt(l*^3/G(M_E+M_M)) it has perilune radius 3,249 km, apolune 71,222 km, C = 3.0464938, stability index 1.3230, within 0.5% of the 3,233 km quoted by Davis et al. (2017)."
+  evidence: [{type: computation, path: experiments/E05_halo_L2_S/summary.json, part: nrho_9_2}, {type: data, path: "JPL orbits 651/653 integrated: perilune 2,955.8 / 2,930.7 km, JPL stability 1.2603 / 1.2554 (R01 section 5)"}]
   status: EXPERIMENTALLY TESTED
-  status_note: "the orbit class is a KNOWN RESULT (S-ITN-21, S-ITN-26). That the selected orbit depends on the CR3BP's dimensional units is an elementary observation, not claimed new."
+  status_note: "the orbit class is a KNOWN RESULT (S-ITN-21, S-ITN-26). Interpolating JPL's two nearest orbits to our period gives perilune 2,936.1 km and stability 1.25641, matching ours. That the selected orbit depends on the CR3BP's dimensional units is an elementary observation, not claimed new. Davis et al.'s exact constants were not checked."
   history: ["2026-12-30: EXPERIMENTALLY TESTED"]
 
 - id: PHY-C11
@@ -98,11 +98,18 @@
   history: ["2026-12-30: EXPERIMENTALLY TESTED"]
 
 - id: PHY-C13
-  statement: "Sun-Jupiter, C = 3.037 (KLMR convention): RESULT_PHY_C13"
-  evidence: [{type: computation, path: experiments/E06_heteroclinic_C3.037/summary.json}]
-  status: STATUS_PHY_C13
-  status_note: "compare KLMR 2000 Fig. 22 (S-ITN-03)."
-  history: ["2026-12-30"]
+  statement: "Sun-Jupiter, C = 3.037 (KLMR convention): three L1 -> L2 heteroclinic points on x = 1 - mu: (first, first) cuts on U3 at (y, ydot) = (0.042237, -0.013448); (first, second) on U2 at (-0.024858, 0.044420); (second, first) on U2 at (-0.022587, -0.060530); cut mismatch <= 5.1e-12. The U3 connection was validated: backward distance to the L1 orbit 1.9e-7, forward distance to the L2 orbit 1.1e-5, Jacobi drift 4.7e-12."
+  evidence: [{type: computation, path: experiments/E06_heteroclinic_C3.037/summary.json}, {type: figure, path: experiments/E06_heteroclinic_C3.037/heteroclinic.png}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "the U3 point reproduces KLMR 2000's heteroclinic point near y = 0.042 (S-ITN-03, Fig. 22): KNOWN RESULT. The two U2 points were refined but not separately validated by integration. 218 other cut crossings did not refine (INCOMPLETE)."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED"]
+
+- id: PHY-C22
+  statement: "Our Sun-Earth planar Lyapunov families pass through JPL's orbits: L1, 195 of 200 sampled JPL orbits matched, period <= 1.3e-11 relative, stability index <= 1.0e-4 relative; L2, 143 matched (all with C >= 2.99975), period <= 1.6e-11, stability index <= 4.9e-6."
+  evidence: [{type: computation, path: "experiments/E04_lyapunov_sun-earth_L1|L2/summary.json"}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "reproduction of KNOWN RESULT data (S-ITN-22). L2 is INCOMPLETE below C = 2.99975: our continuation stalled at C = 2.998804 (orbit passes 10,640 km from the Earth's centre; 7 JPL orbits beyond), and 50 near-Earth JPL orbits failed the stay-on-family test. Roadmap week 1."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED / INCOMPLETE part"]
 
 # ------------------------------------------------------------------ N-body
 - id: PHY-C14
@@ -215,5 +222,11 @@
 - id: PHY-X04
   statement: "(first E04 run) JPL's L1 Lyapunov initial states differ from ours by up to 1.4e-2 in x0."
   status: INCORRECT
-  status_note: "JPL lists some orbits at the other y = 0 crossing; comparing against both crossings gives <= 3.8e-11."
+  status_note: "JPL lists some orbits at the other y = 0 crossing; comparing against both crossings gives <= 8.1e-13. A later re-run also excluded JPL orbits outside our energy range and corrections that leave our family; before that, Sun-Earth L2 orbits outside our range had 'matched' orbits of a different shape (period off by up to 6x)."
+  history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X05
+  statement: "(first L2 southern halo comparison) Near the Moon our halo orbits differ from JPL's by up to 3.4e-6 in vy0 and by up to a factor 44 in stability index."
+  status: INCORRECT
+  status_note: "artefact of the comparison, not of the orbits. JPL lists these orbits at the apolune crossing; we had integrated JPL's state half a period to our perilune crossing, which amplifies its last digits, and computed the monodromy from the perilune, where the trivial eigenvalue pair at 1 splits badly. Comparing at JPL's crossing (our corrected orbit moved half a period) gives <= 1.4e-10 in state and <= 2.0e-5 in stability. Correcting at the apolune instead does not converge for the closest orbits (24 failures), so we correct at our crossing and compare at JPL's."
   history: ["2026-12-30: found and fixed the same day"]
