@@ -196,6 +196,33 @@ def main():
     check("PHY-P08", "Q8: Van Den Broeck region IV = 6.249e29 kg (0.314 solar masses)",
           abs(vdb["universal_lower_bound_kg"] / 6.24866e29 - 1) < 1e-5)
 
+    # ---------------------------------------------------------------- far-crossing stability (E12)
+    s = load("E12_far_crossing_stability", "summary.json")
+    ins = s["inside_moon"]
+    worst = max(ins["A_far_tol_change_rel"]["max"], ins["A_far_tol_change_1e-13_to_3e-14_rel"]["max"],
+                ins["B_far_vs_A_far_nu_rel"]["max"], ins["A_far_eig_vs_trace_rel"]["max"])
+    check("PHY-C23", "52/52 far-crossing runs (JPL and ours); index reproducible to 1.9e-9; states to 1e-14",
+          ins["n"] == 52 and ins["n_A_far_ok"] == 52 and ins["n_B_far_ok"] == 52 and worst <= 1.9e-9
+          and max(ins["B_far_vs_A_far_dx"]["max"], ins["B_far_vs_A_far_dvy"]["max"]) <= 1e-14)
+    check("PHY-C23", "monodromy entries: listed crossing up to ~1e9, far crossing <= 2.6e3",
+          ins["listed_M_max_abs"]["max"] > 9e8 and ins["A_far_M_max_abs"]["max"] <= 2.6e3)
+    bins = {tuple(b["range_km"]): b["stats"]["max"] for b in s["jpl_vs_A_far_by_min_distance_km"]}
+    check("PHY-C24", "JPL vs far: <= 2.4e-4 inside the Moon; <= 2.1e-5, 4.3e-6, 4.6e-7, 1.3e-8 farther out",
+          2.3e-4 < ins["jpl_vs_A_far_rel"]["max"] <= 2.4e-4 and bins[(1737.1, 3000)] <= 2.1e-5
+          and bins[(3000, 6000)] <= 4.3e-6 and bins[(6000, 12000)] <= 4.6e-7 and bins[(12000, 1e9)] <= 1.3e-8)
+    import math
+    rows12 = load("E12_far_crossing_stability", "rows.json")
+    xs, ys = [], []
+    for r in rows12:
+        far = r["A_far"]["1e-13"]["nu_eig"]
+        xs.append(math.log10(r["listed_M_max_abs"]))
+        ys.append(math.log10(abs(r["jpl_nu"] - far) / far))
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    corr = sum((a - mx) * (b - my) for a, b in zip(xs, ys)) / math.sqrt(
+        sum((a - mx) ** 2 for a in xs) * sum((b - my) ** 2 for b in ys))
+    check("PHY-C25", f"evidence: log-log correlation of JPL's deviation with |M_listed| = {corr:.2f} >= 0.95; "
+          "JPL inside our listed spread for 33/52", corr >= 0.95 and ins["jpl_within_listed_spread"] == 33)
+
     width = max(len(c[1]) for c in checks)
     for claim, desc, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {claim:8s} {desc}")

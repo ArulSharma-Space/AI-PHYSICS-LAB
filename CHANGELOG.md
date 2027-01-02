@@ -1,5 +1,16 @@
 # Changelog
 
+## 2027-01-02 (v0.2.1, roadmap day 4)
+- E12 (`scripts/e12_far_crossing_stability.py`): the stability index of the 200 sampled Earth-Moon L2
+  Lyapunov orbits computed from the crossing far from the Moon. For the 52 that pass inside the Moon's
+  radius it is reproducible to 1.9e-9 (PHY-C23), and JPL's listed values differ from it by up to 2.4e-4,
+  less the farther the orbit stays from the Moon (PHY-C24; figure `deviation_vs_distance.png`). Possible
+  cause recorded as a CONJECTURE (PHY-C25). PHY-C07 explained but kept UNVERIFIED until the third method
+  (roadmap day 6).
+- PHY-X12: the closest-approach range of those orbits was misstated as 820-880 km in R01 and PHY-C07; the
+  data say 824-1721 km. PHY-C07 corrected; R01 left unchanged.
+- Claim register 55 -> 59 entries; `verify_results.py` 55 -> 59 checks.
+
 ## 2027-01-02 (v0.2.0)
 - `problems/`: worked solutions of ten graduate questions posed by the maintainer on 2026-12-30 (Q1-Q10:
   KAM tori, Nekhoroshev, Hill regions, manifold tubes and ballistic capture, Alcubierre energy and energy

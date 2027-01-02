@@ -56,11 +56,11 @@
   history: ["2026-12-30: EXPERIMENTALLY TESTED", "2026-12-30: re-run with energy-range and stay-on-family guards; worst L1 period difference 1.3e-10 -> 1.7e-12 (the old worst case was a JPL orbit outside our range)"]
 
 - id: PHY-C07
-  statement: "For the 52 sampled Earth-Moon L2 Lyapunov orbits whose path passes inside the Moon's radius (closest approach 820-880 km from the centre), our stability index agrees with JPL's only to 2.3e-3 (A) / 3.3e-4 (B) relative."
-  evidence: [{type: computation, path: experiments/E04_lyapunov_L2/summary.json, part: passing_inside_moon}]
+  statement: "For the 52 sampled Earth-Moon L2 Lyapunov orbits whose path passes inside the Moon's radius (closest approach 824-1721 km from the centre), our stability index computed from JPL's listed crossing agrees with JPL's only to 2.3e-3 (A) / 3.3e-4 (B) relative."
+  evidence: [{type: computation, path: experiments/E04_lyapunov_L2/summary.json, part: passing_inside_moon}, {type: computation, path: experiments/E12_far_crossing_stability/summary.json}]
   status: UNVERIFIED
-  status_note: "ill-conditioned: the index changes by ~1% between integrators/tolerances, so neither agreement nor disagreement with JPL is claimed. Periods agree to 5.6e-12. Roadmap week 1: regularised integration."
-  history: ["2026-12-30: UNVERIFIED"]
+  status_note: "ill-conditioned at the listed crossing: the index changes by up to 1.5% between tolerances there (E12). E12 explains the disagreement: from the crossing far from the Moon the index is reproducible to 1.9e-9 (PHY-C23), and JPL's values differ from that by up to 2.4e-4 (PHY-C24; possible cause PHY-C25). To be settled on roadmap day 6 with a third method (regularised integration)."
+  history: ["2026-12-30: UNVERIFIED", "2027-01-02: distance range corrected from '820-880 km' to '824-1721 km' (PHY-X12); E12 added; still UNVERIFIED until day 6"]
 
 - id: PHY-C08
   statement: "Earth-Moon L1 northern halo family from our own vertical bifurcation (C = 3.1743519541, T = 2.7429940694): 97 orbits down to C = 2.948; on the 61 JPL orbits in that range the period differs by <= 5.1e-12 relative, the initial state by <= 3.0e-12, the stability index by <= 1.8e-10 relative."
@@ -110,6 +110,27 @@
   status: EXPERIMENTALLY TESTED
   status_note: "reproduction of KNOWN RESULT data (S-ITN-22). L2 is INCOMPLETE below C = 2.99975: our continuation stalled at C = 2.998804 (orbit passes 10,640 km from the Earth's centre; 7 JPL orbits beyond), and 50 near-Earth JPL orbits failed the stay-on-family test. Roadmap week 1."
   history: ["2026-12-30: EXPERIMENTALLY TESTED / INCOMPLETE part"]
+
+- id: PHY-C23
+  statement: "For the 52 Earth-Moon L2 Lyapunov orbits of PHY-C07, the stability index computed from the y = 0 crossing far from the Moon (158,000-184,000 km from its centre) is reproducible to <= 1.9e-9 relative across tolerances 1e-12, 1e-13 and 3e-14, across initial data (JPL's states and our own family; the two corrected far-crossing states agree to 6.7e-15), and between the eigenvalue and in-plane trace formulas (3.2e-10). The values run from 55.444 to 72.745. The monodromy from the listed crossing has entries up to 9.7e8; from the far crossing, up to 2.6e3."
+  evidence: [{type: computation, path: experiments/E12_far_crossing_stability/summary.json, part: inside_moon}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "two sets of initial data, three tolerances, one integrator (DOP853); the third method (regularised integration) is roadmap day 6. The reversing-symmetry formula M = G A^-1 G A agrees only to 7.0e-7, because the half-period matrix A ends at the near-Moon crossing."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E12, roadmap day 4)"]
+
+- id: PHY-C24
+  statement: "JPL's listed stability indices for those 52 orbits differ from the far-crossing values by 2.7e-7 to 2.4e-4 relative (median 4.2e-5; 23 above, 29 below). Over all 200 sampled L2 Lyapunov orbits the difference falls with the closest approach to the Moon: <= 2.1e-5 at 1737-3000 km, <= 4.3e-6 at 3000-6000 km, <= 4.6e-7 at 6000-12000 km, <= 1.3e-8 beyond 12000 km (median 3.8e-11 there)."
+  evidence: [{type: computation, path: experiments/E12_far_crossing_stability/summary.json, part: jpl_vs_A_far_by_min_distance_km}, {type: figure, path: experiments/E12_far_crossing_stability/deviation_vs_distance.png}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "a comparison of numbers that takes the far-crossing values (PHY-C23) as the accurate ones. For the same orbits the periods agree with JPL to 5.2e-12."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E12)"]
+
+- id: PHY-C25
+  statement: "JPL's listed stability indices for the large Earth-Moon L2 Lyapunov orbits were computed from the monodromy at the listed (near-Moon) crossing, so they carry that crossing's conditioning error."
+  evidence: [{type: computation, path: experiments/E12_far_crossing_stability/rows.json}]
+  status: CONJECTURE
+  status_note: "evidence for: over the 200 orbits, JPL's deviation from the far-crossing value grows with the size of the listed-crossing monodromy (correlation of the logarithms 0.96) and follows our own listed-crossing computation (figure in E12); for 33 of the 52 orbits JPL's value lies inside the spread of our listed-crossing values over five tolerances; the sign of the deviation is mixed. We have not seen JPL's procedure documented, so this is not established."
+  history: ["2027-01-02: CONJECTURE"]
 
 # ------------------------------------------------------------------ N-body
 - id: PHY-C14
@@ -242,6 +263,12 @@
   status: INCORRECT
   status_note: "the three refined points are three crossings of ONE heteroclinic orbit (E06b integrates each point both ways; the crossings agree to 6 digits). E06 numbers cuts separately in each half of the section, so one orbit got three labels. Found while preparing the lab for outside review."
   history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X12
+  statement: "(R01 section 3 and claim PHY-C07, 2026-12-30) The 52 large L2 Lyapunov orbits pass 820 to 880 km from the Moon's centre."
+  status: INCORRECT
+  status_note: "the stored E04 data give 824 to 1721 km (only 6 of the 52 pass within 880 km). Found on 2027-01-02 while preparing E12; PHY-C07 corrected, R01 left unchanged as a frozen report."
+  history: ["2027-01-02: found and recorded"]
 
 - id: PHY-X07
   statement: "(first chat answer to Q9, 2026-12-30) Matter obeying the NEC has a timelike total ADM 4-momentum, by the positive-mass theorem."

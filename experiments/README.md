@@ -17,6 +17,9 @@ script for experiment Enn is `scripts/enn_*.py`; `scripts/verify_results.py` re-
 | E07_transit_test_* | Conley's transit criterion on random states | minutes |
 | E08_figure_eight | figure-eight three-body choreography | seconds |
 | E09_alcubierre_energy | Alcubierre energy density, NEC sampling, total energy | 1.5 s |
+| E10_problem_checks | numerical and symbolic checks for the worked problems Q1-Q10 | 16 s |
+| E11_warp_energy_bound | theorem T01: symbolic steps, quadratures, trial shapes, sharpness | 2 s |
+| E12_far_crossing_stability | stability index of Earth-Moon L2 Lyapunov orbits from the crossing far from the Moon, vs the listed crossing and JPL (PHY-C23..C25) | 2 min |
 
 ## Notes on E05
 

@@ -10,7 +10,7 @@ mechanics or general relativity. Corrections are welcome and are credited.
 2. Run the checks:
    ```bash
    pip install -r requirements.txt
-   ./check.sh          # 15 unit tests, then re-checks the stored numbers behind the claims (55 checks)
+   ./check.sh          # 15 unit tests, then re-checks the stored numbers behind the claims (59 checks)
    ```
 3. Pick one claim and try to break it: re-derive it, re-run its experiment (the exact command is in
    `experiments/<name>/command.txt`), or compare it with the cited source in `literature/sources.yaml`.
@@ -27,6 +27,7 @@ mechanics or general relativity. Corrections are welcome and are credited.
 | PHY-C13, PHY-X06 | the Sun-Jupiter heteroclinic orbit and the cut-counting convention | R01 §7, E06, E06b |
 | PHY-C16, PHY-C17 | the Alcubierre energy density for any shift profile | `proofs/alcubierre_energy.md`, E09 |
 | PHY-C07, PHY-C22 | known weak points (near-Moon stability; the Sun-Earth L2 stall) | R01 §3 |
+| PHY-C23..C25 | near-Moon stability from the far crossing; JPL's listed values differ by up to 2.4e-4 (a possible data issue, worth checking with JPL's own method) | E12 |
 
 ## How to report a correction
 

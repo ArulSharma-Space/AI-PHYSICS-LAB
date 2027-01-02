@@ -9,7 +9,7 @@ in the literature.
 
 | ID | question | status | plan |
 |---|---|---|---|
-| OQ-01 | What is the stability index of Earth-Moon L2 Lyapunov orbits whose paths pass inside the Moon's radius? Our value moves by ~1% between integrators (PHY-C07). | UNVERIFIED | Levi-Civita regularisation; roadmap week 1 |
+| OQ-01 | What is the stability index of Earth-Moon L2 Lyapunov orbits whose paths pass inside the Moon's radius? Our value moves by ~1% between integrators (PHY-C07). **2 Jan:** computed from the crossing far from the Moon it is reproducible to 1.9e-9, and JPL's values differ from that by up to 2.4e-4 (PHY-C23, C24; E12). | UNVERIFIED (explained; third method pending) | regularised integration, roadmap days 5-6 |
 | OQ-02 | Which of the 150 unrefined cut crossings at C = 3.03 (Sun-Jupiter) are real connections? | INCOMPLETE | subdivision refinement, drop jump segments, second section; week 2 |
 | OQ-03 | Are all non-trivial Floquet multipliers of the figure-eight on the unit circle, to 1e-10? | INCOMPLETE | variational equations; week 5 |
 | OQ-04 | Can one planar Lyapunov orbit be enclosed rigorously (interval Newton + validated integration) with our own code? | not started | week 4 stretch |
