@@ -1,5 +1,25 @@
 # Changelog
 
+## 2027-01-02 (v0.2.0)
+- `problems/`: worked solutions of ten graduate questions posed by the maintainer on 2026-12-30 (Q1-Q10:
+  KAM tori, Nekhoroshev, Hill regions, manifold tubes and ballistic capture, Alcubierre energy and energy
+  conditions, quantum inequalities, Pfenning-Ford energy, Van Den Broeck, Bobrick-Martire shells, Lentz
+  solitons), with numerical and symbolic checks (E10, `scripts/e10_problem_checks.py`). All KNOWN RESULT.
+- `problems/ERRATA_FIRST_ANSWERS.md`: an independent check of the first chat answers to those questions
+  found ten problems, five of them errors of reasoning or attribution (PHY-X07..X11).
+- **Theorem T01** (`papers/T01_alcubierre_energy_bound/`, E11): a sharp, shape-independent lower bound on
+  the Eulerian energy of Alcubierre-class warp bubbles, with proofs, a documented literature search, a
+  verification table and a one-page summary. Labelled POTENTIALLY NEW, pending expert review
+  (PHY-T01..T05); one numerical remark EXPERIMENTALLY TESTED (PHY-T06).
+- `reports/R04_CANDIDATE_THEOREMS.md`: where new results are realistic, and the four targets chosen on
+  2026-12-31 (cheaper Earth-Moon transfers, cheap asteroid retrieval, proofs about the Gateway orbit, the
+  combination).
+- Roadmap version 3: days 8-56 now follow the four targets; Arnold diffusion and warp metrics compressed to
+  days 57-84; deferred steps listed. Days 1 and 2 (31 Dec, 1 Jan) were missed because the scheduled sessions
+  did not run; their steps moved to days 4 and 5.
+- Claim register 33 -> 55 entries; literature register 66 -> 86 sources (several updated after opening the
+  papers); `verify_results.py` 36 -> 55 checks; `check.sh --rerun-fast` also re-runs E10 and E11.
+
 ## 2026-12-30 (v0.1.0)
 - Repository created (private at first, like AI-MATH-LAB). Layout, status labels and claim register follow
   AI-MATH-LAB.

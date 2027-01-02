@@ -110,6 +110,92 @@ def main():
           all(abs(r["integral_minus_two_term"]) / r["integral_fprime2_r2"] < 1e-6 for r in rows
               if r["R_m"] * r["sigma_per_m"] >= 50))
 
+    # ---------------------------------------------------------------- worked problems Q1-Q10 (E10)
+    s = load("E10_problem_checks", "summary.json")
+    q = s["Q1"]
+    check("PHY-P01", "Q1: planar rotating Kepler isoenergetic determinant 3/L^4; Hessian, inertial, spatial 0",
+          q["planar_rotating_det_equals_3/L^4"] and q["hessian_det_planar_rotating_Kepler"] == "0"
+          and q["isoenergetic_det_planar_inertial_Kepler(-1/2L^2)"] == "0"
+          and q["isoenergetic_det_spatial_rotating_Kepler(-1/2L^2 - H)"] == "0")
+    row = [r for r in s["Q2"] if r["N"] == 3 and r["eps"] == 1e-3][0]
+    check("PHY-P02", "Q2: N=3, eps=1e-3: T/T0 = 23.62, drift 0.3162",
+          abs(row["T/T0=exp(eps^-a)"] - 23.6243) < 1e-3 and abs(row["drift_bound_eps^b"] - 0.316228) < 1e-5)
+    c = s["Q3"]["cases"]
+    check("PHY-P03", "Q3: Hill-region components 3 / 2 / 1 with the right connections",
+          c["C_L1 + d/4"]["n_components"] == 3 and not c["C_L1 + d/4"]["earth_and_moon_connected"]
+          and c["(C_L1 + C_L2)/2"]["n_components"] == 2 and c["(C_L1 + C_L2)/2"]["earth_and_moon_connected"]
+          and not c["(C_L1 + C_L2)/2"]["exterior_connected_to_earth"]
+          and c["C_L2 - d/4"]["n_components"] == 1 and c["C_L2 - d/4"]["exterior_connected_to_earth"])
+    q = s["Q4"]
+    check("PHY-P04", "Q4: lambda_u ~ 2051, |lambda_u lambda_s| = 1 to 1e-9, vertical pair on the unit circle, symplectic to 1e-8",
+          abs(q["lambda_u"] - 2051.05) < 0.01 and abs(q["product_of_largest_and_smallest_modulus"] - 1) < 1e-9
+          and all(abs(complex(*z)) - 1 < 1e-9 for z in q["vertical_pair_on_unit_circle"])
+          and q["symplecticity_max_abs(Mp^T J Mp - J)"] < 1e-8 and q["closure"] < 1e-11)
+    q = s["Q5"]
+    check("PHY-P05", "Q5: 3 rho + tr S < 0 at 471/600 wall points and on the axis at x = 0.4..1.0",
+          q["n_negative"] == 471 and q["min_3rho+trS"] < -0.39
+          and all(r["3rho+trS"] < 0 for r in q["on_axis"] if r["x"] <= 1.0 + 1e-9))
+    q = s["Q6"]
+    check("PHY-P06", "Q6: sqrt(C) l_P = 1.575e-36 m; sqrt(32 pi C) = sqrt(3/pi)",
+          abs(q["Delta_max_as_posed(sqrt(C) lP)_m"] / 1.5752e-36 - 1) < 1e-4
+          and abs(q["sqrt(32 pi C)"] - (3 / 3.141592653589793) ** 0.5) < 1e-12)
+    q = s["Q7"]
+    check("PHY-P07", "Q7: 1.3466e64 kg (formula as posed), 1.1222e63 kg (1/12), 6.943e62 kg (Delta = 1e2 l_P)",
+          abs(q["|E|/c^2_question_formula_kg"] / 1.34659e64 - 1) < 1e-5
+          and abs(q["|E|/c^2_exact_piecewise_linear_(1/12)(R^2/D + D/12)_kg"] / 1.12216e63 - 1) < 1e-5
+          and abs(q["|E|/c^2_with_Delta=1e2_lP_and_1/12_kg"] / 6.94296e62 - 1) < 1e-5)
+    q = s["Q8"]
+    check("PHY-P08", "Q8: pocket proper radius 100 m; reduction factor 1e34",
+          abs(q["inner_proper_radius_B*R_m"] - 100) < 1e-9 and abs(q["reduction_factor_vs_Q7"] / 1e34 - 1) < 1e-9)
+    q = s["Q9"]
+    check("PHY-P09", "Q9: 3R = 4 m'/r^2 exactly; constant shift gives K = 0",
+          q["3R_minus_4m'/r^2"] == "0" and q["constant_shift_K_ij_all_zero"])
+    q = s["Q10"]
+    check("PHY-P10", "Q10: four identities exact; int rho = 0 to 1e-12 relative in the example",
+          all(q["identities"].values()) and abs(q["example"]["relative_total"]) < 1e-12)
+
+    # ---------------------------------------------------------------- theorem T01 (E11)
+    s = load("E11_warp_energy_bound", "summary.json")
+    sy = s["symbolic"]
+    zero_keys = ["2D_energy_minus_2pi/ln(b/a)", "3D_energy_minus_R1R2/(R2-R1)", "h'(u)_minus_u^2/((1+u)(2+u)^2)",
+                 "int(R1^2-x^2)_minus_4R1^3/3", "J_rad/lower_minus_(1+d)(2+d)/2", "PF_linear_minus_(R^2/D + D/12)",
+                 "VdB_3R_minus_(2|gradB|^2/B^4 - 4 lapB/B^3)"]
+    check("PHY-T01", "T01 proof steps: all symbolic identities exact",
+          all(sy[k] == "0" for k in zero_keys) and sy["2D_log_profile_harmonic"] and sy["3D_capacitor_profile_harmonic"]
+          and all(sy["2D_log_profile_boundary_values"]) and all(sy["3D_capacitor_boundary_values"])
+          and sy["series_matches_1/u+1/2-u/12"] and sy["int_sin^2_dOmega"] == "8*pi/3")
+    t = s["trials"]
+    check("PHY-T01", f"T01: all {len(t['rows'])} trial shapes above 4 pi J; two resolutions agree to 1e-10",
+          len(t["rows"]) == 27 and all(r["above_infimum"] for r in t["rows"])
+          and all(r["rel_change_n200_n400"] < 1e-10 for r in t["rows"]))
+    sh = s["sharpness"]
+    rats = [r["D_perp/(4 pi J)"] for r in sh["rows"]]
+    check("PHY-T01", "T01 sharpness: D[f_eps]/(4 pi J) > 1, decreasing, < 1.0001 at eps = 1e-5; grid check 1e-3",
+          all(x > 1 for x in rats) and all(a > b for a, b in zip(rats, rats[1:])) and rats[-1] < 1.0001
+          and sh["grid_check"]["rel_diff"] < 1e-3 and sh["constraints_eps0.02"]["f=1_inside"]
+          and sh["constraints_eps0.02"]["f=0_outside"])
+    jt = s["J_table"]
+    check("PHY-T02", "T02: J by two quadratures (1e-12) inside the bounds for 10 wall thicknesses",
+          len(jt) == 10 and all(r["rel_diff_methods"] < 1e-12 and r["lower<J"] and r["J<J_rad"] for r in jt))
+    ph = s["physical"]["R1=100m_Delta=1e2_lP"]
+    check("PHY-T03", "T03: 6.943e62 kg bound; PF and round optimum above it by 1.5 Delta/R1 (2.42e-35)",
+          abs(ph["universal_lower_bound_kg"] / 6.94296e62 - 1) < 1e-5
+          and abs(ph["pf/lower_minus_1"] / ph["1.5*Delta/R1"] - 1) < 1e-6)
+    cyl = s["cylinder"]["rows"]
+    check("PHY-T04", "T04: cylinder/ball energy ratio within 1% of 3h/(4a) for h/a <= 0.1",
+          all(abs(r["D_cylinder/D_ball"] / r["3h/(4a)"] - 1) < 0.01 for r in cyl if r["h/a"] <= 0.1))
+    lr = s["large_R2"]
+    check("PHY-T05", "T05: J decreases to 0.036 at R2/R1 = 1e12 and stays below 2R1/ln((R2^2-R1^2)/R1^2)",
+          all(r["J"] <= r["upper_2R1/ln((R2^2-R1^2)/R1^2)"] for r in lr)
+          and all(a["J"] > b["J"] for a, b in zip(lr, lr[1:])) and lr[-1]["J"] < 0.04)
+    import math
+    thin = [r for r in jt if r["Delta/R1"] <= 1e-3]
+    check("PHY-T06", "T06: (J_rad/J - 1) / ((delta^2/4) ln(1/delta)) within 10% of 1 for delta <= 1e-3",
+          all(abs((r["J_rad/J"] - 1) / (r["Delta/R1"] ** 2 / 4 * math.log(1 / r["Delta/R1"])) - 1) < 0.1 for r in thin))
+    vdb = s["vdb_region_IV"]
+    check("PHY-P08", "Q8: Van Den Broeck region IV = 6.249e29 kg (0.314 solar masses)",
+          abs(vdb["universal_lower_bound_kg"] / 6.24866e29 - 1) < 1e-5)
+
     width = max(len(c[1]) for c in checks)
     for claim, desc, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {claim:8s} {desc}")

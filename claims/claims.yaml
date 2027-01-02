@@ -4,7 +4,7 @@
 #   FORMALLY VERIFIED      checked by a proof assistant (none yet in this lab)
 #   EXPERIMENTALLY TESTED  supported by computation with stated tolerances; not a proof
 #   KNOWN RESULT           established in the literature (source IDs in literature/sources.yaml)
-#   POTENTIALLY NEW        not found in a documented literature search AND proved or tested here (none yet)
+#   POTENTIALLY NEW        not found in a documented literature search AND proved or tested here (from 2027-01-02: PHY-T01..T05)
 #   CONJECTURE             believed, not proved
 #   UNVERIFIED             not checked (yet), or checked and found ill-conditioned
 #   INCORRECT              shown wrong (kept, with the correction)
@@ -191,14 +191,20 @@
 - id: PHY-L04
   statement: "Positive-energy (superluminal) warp solitons (Lentz 2021; Fell-Heisenberg 2021)."
   status: UNVERIFIED
-  status_note: "not opened here; Santiago-Schuster-Visser 2022 (opened) state generic warp drives violate the NEC and that positive-energy claims checked only Eulerian observers."
-  history: ["2026-12-30: UNVERIFIED"]
+  status_note: "not opened here; Santiago-Schuster-Visser 2022 (opened) state generic warp drives violate the NEC and that positive-energy claims checked only Eulerian observers. 2027-01-02: Celmaster-Rubin (arXiv 2511.18251, preprint, S-WP-25, opened) report negative Eulerian energy in Lentz's own soliton, a sign error, and a divergent total energy; for decaying gradient shifts int rho = 0 (problems/Q10, PHY-P10), so rho >= 0 everywhere is impossible unless rho = 0."
+  history: ["2026-12-30: UNVERIFIED", "2027-01-02: still UNVERIFIED (not reproduced here); evidence against it added to the note"]
 
 - id: PHY-L05
   statement: "Large reductions of warp energy claimed in H. White, 'Warp Field Mechanics 101' (NASA NTRS 20110015936)."
   status: UNVERIFIED
   status_note: "technical report, not peer reviewed; not opened."
   history: ["2026-12-30: UNVERIFIED"]
+
+- id: PHY-L06
+  statement: "The total energy of Lentz's positive-energy soliton is about 0.1 solar masses or more (stated in the first chat answer to Q10, 2026-12-30)."
+  status: UNVERIFIED
+  status_note: "no source found (errata E-06 in problems/ERRATA_FIRST_ANSWERS.md); Celmaster-Rubin (S-WP-25) report that the total energy of Lentz's potential diverges."
+  history: ["2027-01-02: UNVERIFIED"]
 
 # ------------------------------------------------------------------ our own errors, kept on record
 - id: PHY-X01
@@ -236,3 +242,147 @@
   status: INCORRECT
   status_note: "the three refined points are three crossings of ONE heteroclinic orbit (E06b integrates each point both ways; the crossings agree to 6 digits). E06 numbers cuts separately in each half of the section, so one orbit got three labels. Found while preparing the lab for outside review."
   history: ["2026-12-30: found and fixed the same day"]
+
+- id: PHY-X07
+  statement: "(first chat answer to Q9, 2026-12-30) Matter obeying the NEC has a timelike total ADM 4-momentum, by the positive-mass theorem."
+  status: INCORRECT
+  status_note: "the positive energy theorem (Schoen-Yau 1979, Witten 1981) assumes the dominant energy condition; the NEC allows rho < 0. Errata E-01; corrected solution problems/Q09."
+  history: ["2027-01-02: INCORRECT (independent check of the first answers)"]
+
+- id: PHY-X08
+  statement: "(first chat answer to Q9) For v >= c the shell's matter would have a spacelike 4-velocity, and then some null k gives T_kk < 0."
+  status: INCORRECT
+  status_note: "type I matter always has a timelike rest frame and the NEC is rho + p_i >= 0; the valid arguments are Olum 1998, Visser-Bassett-Liberati and Gao-Wald 2000. Errata E-02."
+  history: ["2027-01-02: INCORRECT"]
+
+- id: PHY-X09
+  statement: "(first chat answer to Q9) Bobrick and Martire's spherically symmetric positive-energy drive adds a shift that is constant in the interior and varies in the matter shell."
+  status: INCORRECT
+  status_note: "misattribution: their Sec. 3.1 metric (Eq. 5) is diagonal (no shift; the lapse does the work). The shell with a shift is Fuchs et al. 2024 (S-WP-10). Errata E-03."
+  history: ["2027-01-02: INCORRECT"]
+
+- id: PHY-X10
+  statement: "(first chat answer to Q10) Imposing the hyperbolic equation on phi lets the Hessian keep sigma_2 >= 0 across the soliton."
+  status: INCORRECT
+  status_note: "2 sigma_2(D^2 phi) is a total divergence, so int rho = 0 for decaying gradient shifts and rho >= 0 everywhere forces rho = 0 (Santiago-Schuster-Visser 2022, Eq. 7.14; PHY-P10). Errata E-04."
+  history: ["2027-01-02: INCORRECT"]
+
+- id: PHY-X11
+  statement: "(first chat answer to Q10) Fell and Heisenberg (2021) showed that observers boosted relative to Eulerian ones see negative energy in Lentz's solution."
+  status: INCORRECT
+  status_note: "misattribution, not verified in any source; Fell-Heisenberg proposed their own drive. NEC violation for the class: Santiago-Schuster-Visser 2022; negative Eulerian energy in Lentz's soliton: Celmaster-Rubin 2025. Errata E-05. Smaller imprecisions E-07..E-10 are listed only in the errata file."
+  history: ["2027-01-02: INCORRECT"]
+
+# ------------------------------------------------------------------ worked problems Q1-Q10 (problems/)
+- id: PHY-P01
+  statement: "Q1: for the planar rotating Kepler Hamiltonian H0 = -1/(2L^2) - G the isoenergetic (bordered) determinant is 3/L^4 and the Hessian determinant is 0; the inertial planar and the spatial rotating Kepler parts are isoenergetically degenerate (determinant 0)."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q1}]
+  status: KNOWN RESULT
+  status_note: "sympy; worked solution problems/Q01."
+  history: ["2027-01-02: KNOWN RESULT (checked)"]
+
+- id: PHY-P02
+  statement: "Q2: with a = b = 1/6 (N = 3) and epsilon = 1e-3 the Nekhoroshev time is T/T0 = exp(epsilon^-a) = 23.6 and the drift bound is epsilon^b = 0.316."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q2}]
+  status: KNOWN RESULT
+  status_note: "arithmetic of the standard estimate; problems/Q02."
+  history: ["2027-01-02: KNOWN RESULT (checked)"]
+
+- id: PHY-P03
+  statement: "Q3: Earth-Moon Hill regions (JPL mu): for C between C_L2 and C_L1 the Earth and Moon realms are connected and the exterior is separate; above C_L1 three components; below C_L2 one component."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q3}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "connected components on a 2401^2 grid at three energies; the statement itself is KNOWN RESULT (Szebehely 1967, Conley 1968); problems/Q03."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED"]
+
+- id: PHY-P04
+  statement: "Q4: for a Sun-Earth L1 Lyapunov orbit (x0 = 0.989871, T = 3.0116) the monodromy matrix has lambda_u = 2051.05 with |lambda_u lambda_s| = 1 to 6e-11, a double eigenvalue at 1 (split by 6e-8), the vertical pair 0.97720 +- 0.21233 i on the unit circle, and is symplectic to 3.6e-10."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q4}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "structure is KNOWN RESULT; problems/Q04."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED"]
+
+- id: PHY-P05
+  statement: "Q5: for the tanh Alcubierre profile (R = 1, sigma = 4, v = 1), 3 rho + tr S < 0 at 471 of 600 random wall points (minimum -0.391) and on the axis for x = 0.4..1.0, so the NEC fails there for some null vector."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q5}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "full Einstein tensor at sample points; the general NEC violation is KNOWN RESULT (Santiago-Schuster-Visser 2022); problems/Q05."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED"]
+
+- id: PHY-P06
+  statement: "Q6: the quantum-inequality wall bound as posed is sqrt(C) l_P = 1.575e-36 m for C = 3/(32 pi^2); with the Alcubierre prefactor it is sqrt(3/pi) l_P = 1.579e-35 m."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q6}]
+  status: KNOWN RESULT
+  status_note: "order-of-magnitude estimate; Pfenning-Ford's careful bound is ~1e2 l_P; problems/Q06."
+  history: ["2027-01-02: KNOWN RESULT (checked)"]
+
+- id: PHY-P07
+  statement: "Q7: |E|/c^2 = (c^2/G) R^2/Delta = 1.347e64 kg for R = 100 m, Delta = 1e-33 m, v = c (1.12e63 kg with the exact 1/12; 6.94e62 kg with Delta = 1e2 l_P)."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q7}]
+  status: KNOWN RESULT
+  status_note: "Pfenning-Ford 1997 (their Eq. 29: 6.2e62 kg); problems/Q07."
+  history: ["2027-01-02: KNOWN RESULT (checked)"]
+
+- id: PHY-P08
+  statement: "Q8: Van Den Broeck's pocket has proper radius (1+alpha) R~ = 100 m for alpha = 1e17, R~ = 1e-15 m; his region-IV (Alcubierre wall) energy with R = 3e-15 m, Delta = 1e2 l_P is 6.25e29 kg = 0.314 solar masses; 3R of B^2 delta_ij is 2|grad B|^2/B^4 - 4 lap B/B^3."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q8}, {type: computation, path: experiments/E11_warp_energy_bound/summary.json, part: "vdb_region_IV; symbolic"}]
+  status: KNOWN RESULT
+  status_note: "reproduces Van Den Broeck 1999 (6.3e29 v kg as read from the paper); problems/Q08."
+  history: ["2027-01-02: KNOWN RESULT (checked)"]
+
+- id: PHY-P09
+  statement: "Q9: for gamma = dr^2/(1 - 2m(r)/r) + r^2 dOmega^2, 3R = 4 m'(r)/r^2, and a constant shift on it gives K_ij = 0."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q9}]
+  status: KNOWN RESULT
+  status_note: "sympy; problems/Q09."
+  history: ["2027-01-02: KNOWN RESULT (checked)"]
+
+- id: PHY-P10
+  statement: "Q10: for beta = grad phi on flat slices with unit lapse, 16 pi rho = 2 sigma_2(D^2 phi) = div(phi_i lap phi - phi_j phi_ij), so int rho = 0 for decaying shifts; for a general shift 16 pi rho = -|curl beta|^2/2 + div(...)."
+  evidence: [{type: computation, path: experiments/E10_problem_checks/summary.json, part: Q10}]
+  status: KNOWN RESULT
+  status_note: "identities exact in sympy; numerical example int rho = 0 to 4e-17 relative; Santiago-Schuster-Visser 2022 Eqs. 4.5, 7.12, 7.14, 7.17; problems/Q10."
+  history: ["2027-01-02: KNOWN RESULT (checked)"]
+
+# ------------------------------------------------------------------ theorem T01 (papers/T01_alcubierre_energy_bound/)
+- id: PHY-T01
+  statement: "For the Alcubierre class (unit lapse, flat slices, beta = -v f e_x) and ANY Lipschitz shape function f with f = 1 on the closed ball B(R1) and f = 0 outside B(R2): E[f] = int rho < -(v^2/8) J(R1,R2), J = int_{-R1}^{R1} dx / ln((R2^2 - x^2)/(R1^2 - x^2)); the constant is sharp (inf over smooth f) and not attained."
+  evidence: [{type: proof, path: papers/T01_alcubierre_energy_bound/PAPER.md, part: "Theorem 1; Lemmas 1-3"}, {type: computation, path: experiments/E11_warp_energy_bound/summary.json, part: "symbolic; trials; sharpness"}]
+  status: POTENTIALLY NEW
+  status_note: "PROVED (pen and paper); documented literature search papers/T01_alcubierre_energy_bound/LITERATURE_SEARCH.md found no bound valid for all shapes; the round case is KNOWN (Bobrick-Martire 2021 App. A.3). Pending expert review."
+  history: ["2027-01-02: POTENTIALLY NEW"]
+
+- id: PHY-T02
+  statement: "4 R1^3/(3 (R2^2 - R1^2)) < J(R1,R2) < (2/3) R1 R2/(R2 - R1); hence every admissible shape has |E| > (v^2/6) R1^3/(R2^2 - R1^2), and the best round profile (|E| = (v^2/12) R1 R2/(R2 - R1)) is not optimal."
+  evidence: [{type: proof, path: papers/T01_alcubierre_energy_bound/PAPER.md, part: "Theorem 2"}, {type: computation, path: experiments/E11_warp_energy_bound/summary.json, part: J_table}]
+  status: POTENTIALLY NEW
+  status_note: "PROVED; the round optimum itself is KNOWN (Bobrick-Martire 2021, R2 = infinity)."
+  history: ["2027-01-02: POTENTIALLY NEW"]
+
+- id: PHY-T03
+  statement: "Thin walls: no Alcubierre-class bubble with passenger ball B(R1) and warp field inside B(R1 + Delta) has |E| below (v^2/12)(R1^2/Delta)(1 + Delta/(2 R1))^-1; for R1 = 100 m, Delta = 1e2 l_P this is 6.94e62 kg, equal to the Pfenning-Ford value to 2.4e-35 relative."
+  evidence: [{type: proof, path: papers/T01_alcubierre_energy_bound/PAPER.md, part: "Corollary 3"}, {type: computation, path: experiments/E11_warp_energy_bound/summary.json, part: physical}]
+  status: POTENTIALLY NEW
+  status_note: "PROVED; numbers at 80-digit precision."
+  history: ["2027-01-02: POTENTIALLY NEW"]
+
+- id: PHY-T04
+  statement: "General regions: if the passenger region contains a disc of radius a(x) and the warp region lies in a concentric disc of radius b(x) in each slice x in I, then D[f] >= 2 pi int_I dx / ln(b/a); for a cylinder of length h the bound is attained in the limit, so a flat passenger region needs about 3h/(4a) of the energy of a ball."
+  evidence: [{type: proof, path: papers/T01_alcubierre_energy_bound/PAPER.md, part: "Theorem 4, Example 5"}, {type: computation, path: experiments/E11_warp_energy_bound/summary.json, part: cylinder}]
+  status: POTENTIALLY NEW
+  status_note: "PROVED; makes precise the flattening scaling of Bobrick-Martire 2021 Sec. 4.2."
+  history: ["2027-01-02: POTENTIALLY NEW"]
+
+- id: PHY-T05
+  statement: "Without a bound on the warp region, inf |E| over compactly supported Alcubierre shapes with f = 1 on B(R1) is 0 (J <= 2 R1 / ln((R2^2 - R1^2)/R1^2) -> 0), whereas for round shapes it is (v^2/12) R1."
+  evidence: [{type: proof, path: papers/T01_alcubierre_energy_bound/PAPER.md, part: "Corollary 6"}, {type: computation, path: experiments/E11_warp_energy_bound/summary.json, part: large_R2}]
+  status: POTENTIALLY NEW
+  status_note: "PROVED; the decay is only logarithmic, so it has no practical use."
+  history: ["2027-01-02: POTENTIALLY NEW"]
+
+- id: PHY-T06
+  statement: "For thin walls (delta = Delta/R1 -> 0) the best round bubble exceeds the infimum of |E| by the relative amount (delta^2/4) ln(1/delta) + O(delta^2)."
+  evidence: [{type: computation, path: experiments/E11_warp_energy_bound/summary.json, part: J_table}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "formal expansion in PAPER.md Remark 7 plus numerics (ratio to the leading term 1.065 at delta = 1e-4); error term not proved."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED"]

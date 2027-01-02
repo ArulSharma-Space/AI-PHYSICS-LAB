@@ -4,8 +4,8 @@ title: "AI-PHYSICS-LAB: audit and reproduction in celestial mechanics (Interplan
 authors:
   - family-names: Sharma
     given-names: Arul
-date-released: 2026-12-30
-version: 0.1.0
+date-released: 2027-01-02
+version: 0.2.0
 repository-code: "https://github.com/ArulSharma-Space/AI-PHYSICS-LAB"
 keywords:
   - circular restricted three-body problem

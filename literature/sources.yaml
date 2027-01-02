@@ -132,6 +132,36 @@
     label refers to the CR3BP orbit. The constants (mass ratio, length and time units) behind that number were
     not stated in the part we read. Compared with E05 (3249 km in units l* = 384,400 km).
 
+- id: S-ITN-27
+  cite: "I. Walawska, D. Wilczak, Validated numerics for period-tupling and touch-and-go bifurcations of symmetric periodic orbits in reversible systems, Commun. Nonlinear Sci. Numer. Simul. (2019)"
+  arxiv: "1903.01195"
+  doi: 10.1016/j.cnsns.2019.03.005
+  grade: "OPENED (PDF, theorem statements, via automated fetch, 2026-12-30; title and DOI rechecked on the abstract page 2027-01-02)"
+  checked: >
+    Computer-assisted proofs in the CR3BP: halo branches bifurcating from the L1, L2, L3 Lyapunov families for
+    mu in [9.5e-4, 0.5] (Thm 18); an L1 halo loop for Earth-Moon and Sun-Jupiter (Thm 20); the L2 halo family
+    for Earth-Moon and Sun-Jupiter, continued up to ydot = 20.5 for Earth-Moon (Thm 22); period-doubling,
+    quadrupling and touch-and-go bifurcations. Their mu values: Earth-Moon 1.2150584460350998e-2, Sun-Jupiter
+    9.5388114032796904e-4. Whether the 9:2 NRHO lies in the proven range is roadmap day 36. Journal from the
+    DOI prefix; volume not checked.
+- id: S-ITN-28
+  cite: "D. Garcia Yarnoz, J. P. Sanchez, C. R. McInnes, Easily retrievable objects among the NEO population, Celest. Mech. Dyn. Astron. 116 (2013)"
+  arxiv: "1304.5082"
+  grade: "OPENED (arXiv PDF, method and results, via automated fetch, 2026-12-30)"
+  checked: >
+    Targets: Sun-Earth L1/L2 planar and vertical Lyapunov and halo orbits (mu = 3.0032080443e-6); transfers:
+    heliocentric Lambert arc with two impulses into the stable manifold, propagated to a section at +-pi/8
+    from the Sun-Earth line; catalogue of 27 Jul 2012; 12 objects below 500 m/s (2006 RH120 best at 58 m/s).
+    Volume 116 from memory.
+- id: S-ITN-29
+  cite: "F. Topputo, On optimal two-impulse Earth-Moon transfers in a four-body model, Celest. Mech. Dyn. Astron. (2013)"
+  grade: "UNVERIFIED (identified as the benchmark on 2026-12-30; title and journal from memory, not opened)"
+  note: "Benchmark for the Earth-Moon transfer track (roadmap day 8 opens it)."
+- id: S-ITN-30
+  cite: "K. Oshima, F. Topputo, T. Yanao, Low-energy transfers to the Moon with long transfer time, Celest. Mech. Dyn. Astron. (2019)"
+  grade: "UNVERIFIED (identified on 2026-12-30; title and journal from memory, not opened)"
+  note: "Reported lower-cost long transfers than the 2013 benchmark; roadmap day 8."
+
 # ===================================================================== N-body / Arnold diffusion
 - id: S-NB-01
   cite: "V. I. Arnold, Instability of dynamical systems with several degrees of freedom, Dokl. Akad. Nauk SSSR (1964)"
@@ -198,6 +228,33 @@
   grade: UNVERIFIED
   note: "Cited from memory as the first numerical discovery of the figure-eight; record not looked up in this session."
 
+- id: S-NB-17
+  cite: "J. Poschel, Nekhoroshev estimates for quasi-convex Hamiltonian systems, Math. Z. 213 (1993)"
+  doi: 10.1007/BF03025718
+  grade: LOCATED
+  note: "Exponents a = b = 1/(2n) for quasi-convex H0 (used in problems/Q02)."
+- id: S-NB-18
+  cite: "M. Guzzo, L. Chierchia, G. Benettin, The steep Nekhoroshev's theorem (arXiv 1403.6776)"
+  grade: LOCATED
+  note: "Nekhoroshev stability for steep (not necessarily convex) H0; smaller exponents (problems/Q02)."
+- id: S-NB-19
+  cite: "V. I. Arnold, Proof of a theorem of A. N. Kolmogorov on the preservation of conditionally periodic motions under a small perturbation of the Hamiltonian, Russian Math. Surveys 18(5) (1963)"
+  grade: "UNVERIFIED (from memory, not looked up)"
+- id: S-NB-20
+  cite: "A. Celletti, L. Chierchia, KAM stability and celestial mechanics, Mem. Amer. Math. Soc. 187 (2007)"
+  grade: "UNVERIFIED (from memory, not looked up)"
+  note: "KAM tori for a realistic Sun-Jupiter-asteroid model (problems/Q01)."
+- id: S-NB-21
+  cite: "N. N. Nekhoroshev, An exponential estimate of the time of stability of nearly-integrable Hamiltonian systems, Russian Math. Surveys 32(6) (1977)"
+  grade: "UNVERIFIED (from memory, not looked up)"
+- id: S-NB-22
+  cite: "P. Lochak, Canonical perturbation theory via simultaneous approximation, Russian Math. Surveys 47(6) (1992)"
+  grade: "UNVERIFIED (from memory, not looked up)"
+- id: S-NB-23
+  cite: "A. Giorgilli, A. Delshams, E. Fontich, L. Galgani, C. Simo, Effective stability for a Hamiltonian system near an elliptic equilibrium point, with an application to the restricted three body problem, J. Differential Equations 77 (1989); A. Giorgilli, Ch. Skokos, On the stability of the Trojan asteroids, Astron. Astrophys. 317 (1997)"
+  grade: "UNVERIFIED (from memory, not looked up)"
+  note: "Effective (Nekhoroshev-type) stability with explicit constants near L4 and for Trojans (problems/Q02)."
+
 # ===================================================================== warp metrics / energy conditions
 - id: S-WP-01
   cite: "M. Alcubierre, The warp drive: hyper-fast travel within general relativity, Class. Quantum Grav. 11, L73 (1994)"
@@ -216,9 +273,14 @@
     (Eq. 29), "roughly ten orders of magnitude greater than the total mass of the entire visible universe".
     The CQG page number 1743 is from memory, not checked.
 - id: S-WP-03
-  cite: "C. Van Den Broeck, A 'warp drive' with more reasonable total energy requirements, Class. Quantum Grav. 16 (1999)"
+  cite: "C. Van Den Broeck, A 'warp drive' with more reasonable total energy requirements, Class. Quantum Grav. 16, 3973 (1999)"
   arxiv: gr-qc/9905084
-  grade: LOCATED
+  grade: "OPENED (published version, copy on a university server, via automated fetch, 2026-12-30)"
+  checked: >
+    Four regions; alpha = 1e17, R~ = Delta~ = 1e-15 m, R = 3e-15 m; pocket of inner diameter 200 m; region IV
+    energy about -6.3e29 v_s kg (E11 reproduces 6.25e29 kg with Delta = 1e2 l_P); region II about +4.9e30 kg and
+    -1.4e30 kg; total "a few solar masses". The first arXiv version claimed a far smaller total with a much
+    larger alpha; quote the published version. Page 3973 as shown on the copy.
 - id: S-WP-04
   cite: "J. Natario, Warp drive with zero expansion, Class. Quantum Grav. 19 (2002)"
   arxiv: gr-qc/0110086
@@ -226,7 +288,9 @@
 - id: S-WP-05
   cite: "F. S. N. Lobo, M. Visser, Fundamental limitations on 'warp drive' spacetimes, Class. Quantum Grav. 21 (2004)"
   arxiv: gr-qc/0406083
-  grade: LOCATED
+  doi: 10.1088/0264-9381/21/24/011
+  grade: "OPENED (abstract page, 2027-01-02)"
+  checked: "Energy-condition violations of the Alcubierre and Natario drives; linearised warp drive; energy estimates for specific constructions only (no bound over all shape functions)."
 - id: S-WP-06
   cite: "E. W. Lentz, Breaking the warp barrier: hyper-fast solitons in Einstein-Maxwell-plasma theory, Class. Quantum Grav. 38, 075015 (2021)"
   arxiv: "2006.07125"
@@ -234,7 +298,14 @@
 - id: S-WP-07
   cite: "A. Bobrick, G. Martire, Introducing physical warp drives, Class. Quantum Grav. 38 (2021)"
   arxiv: "2102.06824"
-  grade: LOCATED
+  grade: "OPENED (PDF: Secs. 1, 2.1, 3.1, 4.2, 4.3, 5.2, 5.3, App. A.3, via automated fetch, 2027-01-02)"
+  checked: >
+    Sec. 3.1: spherically symmetric positive-energy drive, diagonal metric (Eq. 5), no shift; "the time inside
+    the drive can only pass more slowly". Sec. 1 cites Olum 1998 and Visser et al. 2000 for negative energy in
+    any superluminal drive; Sec. 5.2 says a strict general proof is still needed. Sec. 4.2: flattening along the
+    motion by alpha_X gives E -> E/alpha_X (scaling argument). App. A.3: best round profile min(r0/r, 1) from
+    the Euler-Lagrange equation, about 3 times below the tanh profile; "the energy is optimized by an
+    infinitely thin shape" (stated, not proved). Closest prior work to T01.
 - id: S-WP-08
   cite: "S. D. B. Fell, L. Heisenberg, Positive energy warp drive from hidden geometric structures, Class. Quantum Grav. 38 (2021)"
   arxiv: "2104.06488"
@@ -242,8 +313,13 @@
 - id: S-WP-09
   cite: "J. Santiago, S. Schuster, M. Visser, Generic warp drives violate the null energy condition, Phys. Rev. D 105, 064038 (2022)"
   arxiv: "2105.03079"
-  grade: OPENED (abstract, via automated fetch)
-  checked: "Earlier positive-energy claims only checked Eulerian observers; generic warp drives violate the NEC (hence WEC, SEC, DEC) in GR."
+  grade: "OPENED (PDF, Secs. 4 and 7, via automated fetch, 2026-12-30)"
+  checked: >
+    Earlier positive-energy claims only checked Eulerian observers; generic warp drives violate the NEC (hence
+    WEC, SEC, DEC) in GR. Eq. 4.5: 16 pi rho = div(...) - |curl beta|^2/2 for unit lapse and flat slices;
+    Eqs. 7.12, 7.14: zero-vorticity case is a pure divergence, int rho = 0; Eq. 7.17: int rho = -(1/32 pi)
+    int |curl beta|^2 <= 0; Sec. 7.4: NEC violation from the evolution of K along Eulerian worldlines. The PDF
+    says accepted in Phys. Rev. D.
 - id: S-WP-10
   cite: "J. Fuchs, C. Helmerich, A. Bobrick, L. Sellers, B. Melcher, G. Martire, Constant velocity physical warp drive solution, Class. Quantum Grav. 41, 095013 (2024)"
   doi: 10.1088/1361-6382/ad26aa
@@ -304,5 +380,45 @@
   checked: "Accelerating a confined positive-energy shell requires radiating momentum (null dust); subluminal; DEC-satisfying shells for compactness 2m/R < 24/25. Preprint."
 - id: S-WP-24
   cite: "N. Bolivar, I. Vasilev, G. Abellan, Zero expansion is not free: the sharp minimum of Eulerian negative energy in Natario warp drives (arXiv 2609.36211, Sept 2026)"
-  grade: OPENED (abstract, via automated fetch)
+  grade: "OPENED (full PDF, via automated fetch, 2027-01-02)"
+  note: "Divergence-free shifts only; Lobo-Visser functional; lower bound (1/60) v^2 R^4/Delta^3 [(1+Delta/2R)(1+Delta/R)^2]^-1 (Eq. 16), sharp minimum with thin-wall constant 1/4 (Eqs. 28, 33), minimiser tends to (3/2)x^2 - x^3. No capacity argument and no bound for the Alcubierre class (checked for T01)."
   checked: "Sharp lower bound on the Lobo-Visser Eulerian negative-energy integral for divergence-free shifts (thin wall: ~ v^2 R^4 / Delta^3 with constant 1/4). Preprint."
+- id: S-WP-25
+  cite: "W. Celmaster, S. Rubin, Violations of the weak energy condition for Lentz warp drives (arXiv 2511.18251, Nov 2025)"
+  grade: "OPENED (HTML, via automated fetch, 2026-12-30)"
+  checked: "Negative Eulerian energy in Lentz's soliton; a sign error and other derivation errors; the total energy of Lentz's potential diverges (bands at 45 degrees to infinity). Preprint."
+- id: S-WP-26
+  cite: "K. D. Olum, Superluminal travel requires negative energies, Phys. Rev. Lett. 81 (1998)"
+  arxiv: gr-qc/9805003
+  grade: "OPENED (abstract, via automated fetch, 2026-12-30)"
+  checked: "Defines superluminal travel and proves it requires a violation of the weak energy condition (using the null generic condition). Volume from memory."
+- id: S-WP-27
+  cite: "S. Gao, R. M. Wald, Theorems on gravitational time delay and related issues, Class. Quantum Grav. 17 (2000)"
+  arxiv: gr-qc/0007021
+  grade: "OPENED (abstract and Theorem 1, via automated fetch, 2026-12-30)"
+  checked: "With the NEC, the null generic condition and null geodesic completeness, gravity produces time delays, not advances. Journal volume from memory."
+- id: S-WP-28
+  cite: "L. H. Ford, T. A. Roman, Restrictions on negative energy density in flat spacetime, Phys. Rev. D 55 (1997)"
+  arxiv: gr-qc/9607003
+  grade: "OPENED (abstract and Eq. 1, via automated fetch, 2026-12-30)"
+  checked: "Quantum inequality for a massless scalar field: sampled energy density >= -3/(32 pi^2 t0^4) (Eq. 1). Journal details from memory."
+- id: S-WP-29
+  cite: "M. Visser, B. A. Bassett, S. Liberati, Superluminal censorship (arXiv gr-qc/9908023); see also their perturbative paper arXiv gr-qc/9810026"
+  grade: "OPENED (gr-qc/9908023 abstract, 2026-12-30); gr-qc/9810026 LOCATED"
+  checked: "In linearised gravity the NEC implies light cones only narrow (no Shapiro time advance)."
+- id: S-WP-30
+  cite: "R. Schoen, S.-T. Yau, On the proof of the positive mass conjecture in general relativity, Commun. Math. Phys. 65 (1979); E. Witten, A new proof of the positive energy theorem, Commun. Math. Phys. 80 (1981)"
+  grade: "UNVERIFIED (from memory, not looked up)"
+  note: "Both assume the dominant energy condition (used for errata E-01)."
+- id: S-WP-31
+  cite: "K. Jusufi, F. S. N. Lobo, Quantum-gravity-inspired Alcubierre warp-drive geometries (arXiv 2609.05554, 2026)"
+  grade: "OPENED (PDF, via automated fetch, 2027-01-02)"
+  checked: "Minimum of |E| only within a one-parameter profile family (their Sec. IV.C); no bound over all shapes (checked for T01)."
+- id: S-WP-32
+  cite: "O. L. dos Santos Pereira, The Warp Drive: Superluminal Travel within General Relativity, PhD thesis, UFRJ (2025) (arXiv 2508.20348)"
+  grade: "OPENED (first 100,000 of 120,000 characters, 2027-01-02)"
+  checked: "Reviews energy requirements; no lower bound or optimal shape in the part read."
+- id: S-WP-33
+  cite: "G. Abellan, N. Bolivar, I. Vasilev, Influence of anisotropic matter on the Alcubierre metric and other related metrics: revisiting the problem of negative energy (arXiv 2302.13826)"
+  grade: "OPENED (abstract and main results, via automated fetch, 2026-12-30)"
+  checked: "Anisotropic matter sources; no optimal shape or minimum energy (checked for T01). A companion paper, arXiv 2305.03736, treats the spherically symmetric case; same finding."

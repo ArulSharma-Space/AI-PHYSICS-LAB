@@ -1,6 +1,6 @@
 # Research state (read this first at the start of every session)
 
-Last updated: 2026-12-30.
+Last updated: 2027-01-02.
 
 ## Where things stand
 - **ITN track:** E01-E07 done (R01). Lagrange points certified; Earth-Moon Lyapunov (L1/L2/L3) and halo
@@ -12,12 +12,20 @@ Last updated: 2026-12-30.
   compare states at the crossing FAR from that primary; at the near crossing both are ill-conditioned.
 - **N-body track:** figure-eight reproduced (E08); stability INCOMPLETE.
 - **Warp track:** Alcubierre energy density, NEC sampling, total-energy formulas and table (E09, R03).
-- **Open for us:** OQ-01..04 in `open_questions/OPEN_QUESTIONS.md`.
+- **Problem set (2 Jan):** worked solutions Q1-Q10 in `problems/` (E10) and an errata of the first chat
+  answers (PHY-X07..X11).
+- **Theorem T01 (2 Jan): POTENTIALLY NEW, pending expert review.** Shape-independent lower bound on the
+  Eulerian energy of Alcubierre-class bubbles; review packet `papers/T01_alcubierre_energy_bound/` (E11).
+  Arul plans to send it to professors; act on any GitHub issue or forwarded reply first (roadmap day 54).
+- **Four new targets (chosen 31 Dec):** cheaper Earth-Moon transfers (days 8-21), cheap asteroid retrieval
+  (days 22-35), proofs about the Gateway orbit (days 36-45), theorem T-B (days 46-53); see
+  `reports/R04_CANDIDATE_THEOREMS.md`. Caution: Walawska-Wilczak 2019 may already cover the NRHO's existence.
+- **Open for us:** OQ-01..06 and RQ-01..11 in `open_questions/OPEN_QUESTIONS.md`.
 
 ## Next task
-Day 1 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, Thu 31 Dec 2026): far-crossing stability test
-for PHY-C07. Then follow the roadmap one day at a time (block 1: regularisation, Sun-Earth L2 past its
-stall, near-Jupiter connections).
+Day 4 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3, Sun 3 Jan 2027): far-crossing
+stability test for PHY-C07. Days 1 and 2 were missed (the scheduled sessions did not run) and day 3 was the
+problem set and T01. Then follow the roadmap one day at a time.
 
 ## Practical notes for the next session
 - Commit and push to `main` directly (since 30 Dec 2026; the first version came in through PR #1).
@@ -29,3 +37,5 @@ stall, near-Jupiter connections).
 - KLMR / Wilczak-Zgliczynski energies are in THEIR convention: C_theirs = C_ours + mu(1 - mu).
 - JPL lists orbits at either y = 0 crossing; halo north/south refers to the crossing far from the Moon.
 - arXiv PDFs may not download directly; abstract pages and ar5iv HTML can be fetched.
+- Quick experiments E10 (16 s) and E11 (under 5 s) are re-run by `./check.sh --rerun-fast`.
+- For Planck-scale walls, write R2^2 - R1^2 as Delta (2 R1 + Delta) and use high precision (E11 lesson).

@@ -10,7 +10,7 @@ mechanics or general relativity. Corrections are welcome and are credited.
 2. Run the checks:
    ```bash
    pip install -r requirements.txt
-   ./check.sh          # 15 unit tests, then re-checks the stored numbers behind the claims
+   ./check.sh          # 15 unit tests, then re-checks the stored numbers behind the claims (55 checks)
    ```
 3. Pick one claim and try to break it: re-derive it, re-run its experiment (the exact command is in
    `experiments/<name>/command.txt`), or compare it with the cited source in `literature/sources.yaml`.
@@ -19,6 +19,8 @@ mechanics or general relativity. Corrections are welcome and are credited.
 
 | claim | what to check | where |
 |---|---|---|
+| **PHY-T01..T05** | **the one POTENTIALLY NEW result: is the shape-independent warp-energy bound already known, and is the proof (especially the smoothing construction, Lemma 3) airtight?** | [`papers/T01_alcubierre_energy_bound/`](papers/T01_alcubierre_energy_bound/) (start with `ONE_PAGE_SUMMARY.md`) |
+| PHY-X07..X11 | errors found in the first answers to questions Q1-Q10; are the corrections right? | `problems/ERRATA_FIRST_ANSWERS.md`, `problems/Q09`, `problems/Q10` |
 | PHY-C10 | the 9:2 NRHO (Gateway orbit class) and why its perilune depends on the CR3BP units | `reports/R01_ITN_REPRODUCTION.md` §5 |
 | PHY-C09, PHY-X05 | comparing near-Moon halo orbits at the apolune instead of the perilune | R01 §4 |
 | PHY-C11 | Conley's transit criterion on 2000 random states | R01 §6, E07 |
@@ -35,8 +37,8 @@ evidence (a calculation, code, or a reference). A confirmed mistake is never del
 
 ## Notes for AI tools reviewing this repository
 
-- The status labels have strict meanings, defined at the top of `claims/claims.yaml`. Nothing here is
-  claimed as a new result.
+- The status labels have strict meanings, defined at the top of `claims/claims.yaml`. The only claims
+  labelled POTENTIALLY NEW are PHY-T01..T05 (theorem T01); everything else is reproduction or known.
 - Check numbers in the prose against `experiments/*/summary.json`. `scripts/verify_results.py` does this
   automatically for the main claims.
 - Literature grades in `literature/sources.yaml`: OPENED (read through an automated fetch-and-summary

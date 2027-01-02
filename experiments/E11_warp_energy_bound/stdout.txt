@@ -1,0 +1,144 @@
+/home/user/ai-physics-lab/scripts/e11_warp_energy_bound.py:213: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(R2p**2 - x**2)
+symbolic: {
+ "2D_log_profile_harmonic": true,
+ "2D_log_profile_boundary_values": [
+  true,
+  true
+ ],
+ "2D_energy_minus_2pi/ln(b/a)": "0",
+ "3D_capacitor_profile_harmonic": true,
+ "3D_capacitor_boundary_values": [
+  true,
+  true
+ ],
+ "3D_energy_minus_R1R2/(R2-R1)": "0",
+ "h(0)": "0",
+ "h'(u)_minus_u^2/((1+u)(2+u)^2)": "0",
+ "series_1/ln(1+u)": "(u*(6 - u) + 12)/(12*u)",
+ "series_matches_1/u+1/2-u/12": true,
+ "int(R1^2-x^2)_minus_4R1^3/3": "0",
+ "int_sin^2_dOmega": "8*pi/3",
+ "J_rad/lower": "(delta + 1)*(delta + 2)/2",
+ "J_rad/lower_minus_(1+d)(2+d)/2": "0",
+ "PF_linear_minus_(R^2/D + D/12)": "0",
+ "VdB_3R_minus_(2|gradB|^2/B^4 - 4 lapB/B^3)": "0"
+}
+J  D/R1=0.0001  J=6667.33316981084  methods 2.6e-13  J/lower=1.0001499805  (up-J)/R1=1.802e-04  Jrad/J=1.000000024526
+J  D/R1=0.001   J=667.332081762948  methods 2.9e-14  J/lower=1.0014986217  (up-J)/R1=1.418e-03  Jrad/J=1.000001875484
+J  D/R1=0.01    J=67.3246450954268  methods 2.1e-16  J/lower=1.0149190248  (up-J)/R1=1.035e-02  Jrad/J=1.000129049888
+J  D/R1=0.1     J=7.28385638676848  methods 0.0e+00  J/lower=1.1472073809  (up-J)/R1=6.535e-02  Jrad/J=1.006792685624
+J  D/R1=0.5     J=1.86868728926479  methods 3.6e-16  J/lower=1.7518943337  (up-J)/R1=1.980e-01  Jrad/J=1.070270029389
+J  D/R1=1       J=1.15120009223235  methods 1.9e-16  J/lower=2.5902002075  (up-J)/R1=2.932e-01  Jrad/J=1.158211628309
+J  D/R1=2       J=0.762638010718178  methods 2.9e-16  J/lower=4.5758280643  (up-J)/R1=4.040e-01  Jrad/J=1.311238078808
+J  D/R1=5       J=0.491388248097539  methods 1.1e-16  J/lower=12.8989415126  (up-J)/R1=5.467e-01  Jrad/J=1.628040562828
+J  D/R1=10      J=0.376733758464927  methods 2.9e-16  J/lower=33.9060382618  (up-J)/R1=6.344e-01  Jrad/J=1.946555934678
+J  D/R1=100     J=0.204421718496198  methods 5.4e-16  J/lower=1563.8261464959  (up-J)/R1=7.957e-01  Jrad/J=3.293844403064
+trial round                      linear           D/(4piJ)=1.129729  conv 2.1e-14
+trial round                      smoothstep       D/(4piJ)=1.345482  conv 4.3e-14
+trial round                      capacitor_radial D/(4piJ)=1.070270  conv 2.0e-14
+trial thin_at_poles_a0.3         linear           D/(4piJ)=1.114106  conv 2.1e-14
+trial thin_at_poles_a0.3         smoothstep       D/(4piJ)=1.329413  conv 4.3e-14
+trial thin_at_equator_a0.3       linear           D/(4piJ)=1.415349  conv 2.1e-14
+trial thin_at_equator_a0.3       smoothstep       D/(4piJ)=1.687861  conv 4.3e-14
+trial rippled_k3_a0.3            linear           D/(4piJ)=1.264236  conv 2.1e-14
+trial rippled_k3_a0.3            smoothstep       D/(4piJ)=1.506232  conv 4.2e-14
+trial front_back_asym_a0.3       linear           D/(4piJ)=1.250091  conv 2.1e-14
+trial front_back_asym_a0.3       smoothstep       D/(4piJ)=1.491390  conv 4.3e-14
+trial thin_at_poles_a0.6         linear           D/(4piJ)=1.105484  conv 2.1e-14
+trial thin_at_poles_a0.6         smoothstep       D/(4piJ)=1.320544  conv 4.3e-14
+trial thin_at_equator_a0.6       linear           D/(4piJ)=2.005595  conv 2.1e-14
+trial thin_at_equator_a0.6       smoothstep       D/(4piJ)=2.394748  conv 4.3e-14
+trial rippled_k3_a0.6            linear           D/(4piJ)=1.575238  conv 2.0e-14
+trial rippled_k3_a0.6            smoothstep       D/(4piJ)=1.870900  conv 4.2e-14
+trial front_back_asym_a0.6       linear           D/(4piJ)=1.445822  conv 2.1e-14
+trial front_back_asym_a0.6       smoothstep       D/(4piJ)=1.727567  conv 4.3e-14
+trial thin_at_poles_a0.9         linear           D/(4piJ)=1.115982  conv 2.1e-14
+trial thin_at_poles_a0.9         smoothstep       D/(4piJ)=1.331342  conv 4.3e-14
+trial thin_at_equator_a0.9       linear           D/(4piJ)=4.547081  conv 2.1e-14
+trial thin_at_equator_a0.9       smoothstep       D/(4piJ)=5.440892  conv 4.3e-14
+trial rippled_k3_a0.9            linear           D/(4piJ)=2.844764  conv 9.4e-13
+trial rippled_k3_a0.9            smoothstep       D/(4piJ)=3.363324  conv 9.8e-13
+trial front_back_asym_a0.9       linear           D/(4piJ)=1.879866  conv 2.1e-14
+trial front_back_asym_a0.9       smoothstep       D/(4piJ)=2.249120  conv 4.3e-14
+sharp eps=0.05    D/(4piJ)=1.29709945
+sharp eps=0.02    D/(4piJ)=1.10377134
+sharp eps=0.01    D/(4piJ)=1.04976230
+sharp eps=0.005   D/(4piJ)=1.02437379
+sharp eps=0.002   D/(4piJ)=1.00962775
+sharp eps=0.001   D/(4piJ)=1.00479269
+sharp eps=0.0001  D/(4piJ)=1.00047700
+sharp eps=1e-05   D/(4piJ)=1.00004765
+sharp grid check: {'eps': 0.02, 'D_perp_formula': 25.919439655836765, 'D_perp_finite_difference_3001x3001': 25.91074333944053, 'rel_diff': 0.0003355132870041657} {'n_inside_B(R1)': 1787, 'f=1_inside': True, 'n_outside_B(R2)': 13849, 'f=0_outside': True, 'min_f': 0.0, 'max_f': 1.0}
+large R2/R1=2        J=1.151200 upper=1.820478 asym=1.442695 J/Jrad=0.8634
+large R2/R1=10       J=0.391015 upper=0.435244 asym=0.434294 J/Jrad=0.5279
+large R2/R1=100      J=0.204841 upper=0.217150 asym=0.217147 J/Jrad=0.3042
+large R2/R1=1000     J=0.139024 upper=0.144765 asym=0.144765 J/Jrad=0.2083
+large R2/R1=1e+06    J=0.070868 upper=0.072382 asym=0.072382 J/Jrad=0.1063
+large R2/R1=1e+12    J=0.035802 upper=0.036191 asym=0.036191 J/Jrad=0.0537
+cylinder: {
+ "a": 1.0,
+ "w": 0.01,
+ "D_ball_inf": 846.0264417493316,
+ "rows": [
+  {
+   "h/a": 2.0,
+   "D_cylinder": 1262.9098267981872,
+   "D_cylinder/D_ball": 1.492754557631632,
+   "3h/(4a)": 1.5
+  },
+  {
+   "h/a": 0.5,
+   "D_cylinder": 315.7274566995468,
+   "D_cylinder/D_ball": 0.373188639407908,
+   "3h/(4a)": 0.375
+  },
+  {
+   "h/a": 0.1,
+   "D_cylinder": 63.145491339909356,
+   "D_cylinder/D_ball": 0.07463772788158159,
+   "3h/(4a)": 0.07500000000000001
+  },
+  {
+   "h/a": 0.02,
+   "D_cylinder": 12.629098267981872,
+   "D_cylinder/D_ball": 0.01492754557631632,
+   "3h/(4a)": 0.015
+  },
+  {
+   "h/a": 0.01,
+   "D_cylinder": 6.314549133990936,
+   "D_cylinder/D_ball": 0.00746377278815816,
+   "3h/(4a)": 0.0075
+  }
+ ]
+}
+physical: {
+ "R1=100m_Delta=1e2_lP": {
+  "R1_m": 100.0,
+  "Delta_m": 1.61625502392855e-33,
+  "universal_lower_bound_kg": 6.942958163387576e+62,
+  "radial_optimum_kg": 6.942958163387576e+62,
+  "pfenning_ford_linear_kg": 6.942958163387576e+62,
+  "in_solar_masses_lower": 3.4916082029839906e+32,
+  "pf/lower_minus_1": 2.424382535892825e-35,
+  "radial/lower_minus_1": 2.424382535892825e-35,
+  "1.5*Delta/R1": 2.424382535892825e-35
+ },
+ "vdb_region_IV_R=3e-15m_Delta=1e2_lP": {
+  "R1_m": 3e-15,
+  "Delta_m": 1.61625502392855e-33,
+  "universal_lower_bound_kg": 6.2486623470488184e+29,
+  "radial_optimum_kg": 6.2486623470488184e+29,
+  "pfenning_ford_linear_kg": 6.2486623470488184e+29,
+  "in_solar_masses_lower": 0.31424473826855914,
+  "pf/lower_minus_1": 8.08127511964275e-19,
+  "radial/lower_minus_1": 8.08127511964275e-19,
+  "1.5*Delta/R1": 8.08127511964275e-19
+ }
+}
+done in 1.7 s
+
+real	0m2.885s
+user	0m5.100s
+sys	0m0.453s

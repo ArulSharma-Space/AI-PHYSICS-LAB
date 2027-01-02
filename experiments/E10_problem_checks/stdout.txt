@@ -1,0 +1,305 @@
+{
+ "Q1": {
+  "dimensions": {
+   "2": {
+    "phase_space": 4,
+    "energy_surface": 3,
+    "torus": 2,
+    "codimension_in_energy_surface": 1
+   },
+   "3": {
+    "phase_space": 6,
+    "energy_surface": 5,
+    "torus": 3,
+    "codimension_in_energy_surface": 2
+   },
+   "4": {
+    "phase_space": 8,
+    "energy_surface": 7,
+    "torus": 4,
+    "codimension_in_energy_surface": 3
+   }
+  },
+  "isoenergetic_det_planar_rotating_Kepler(-1/2L^2 - G)": "3/L**4",
+  "hessian_det_planar_rotating_Kepler": "0",
+  "isoenergetic_det_planar_inertial_Kepler(-1/2L^2)": "0",
+  "isoenergetic_det_spatial_rotating_Kepler(-1/2L^2 - H)": "0",
+  "planar_rotating_det_equals_3/L^4": true
+ },
+ "Q2": [
+  {
+   "N": 2,
+   "eps": 0.001,
+   "a=b": 0.25,
+   "eps^-a": 5.623413251903491,
+   "T/T0=exp(eps^-a)": 276.8326721227589,
+   "log10(T/T0)": 2.442217344763307,
+   "drift_bound_eps^b": 0.1778279410038923
+  },
+  {
+   "N": 2,
+   "eps": 1e-06,
+   "a=b": 0.25,
+   "eps^-a": 31.622776601683793,
+   "T/T0=exp(eps^-a)": 54149865291659.01,
+   "log10(T/T0)": 13.733597380570536,
+   "drift_bound_eps^b": 0.03162277660168379
+  },
+  {
+   "N": 2,
+   "eps": 1e-12,
+   "a=b": 0.25,
+   "eps^-a": 1000.0,
+   "T/T0=exp(eps^-a)": null,
+   "log10(T/T0)": 434.2944819032518,
+   "drift_bound_eps^b": 0.001
+  },
+  {
+   "N": 3,
+   "eps": 0.001,
+   "a=b": 0.16666666666666666,
+   "eps^-a": 3.162277660168379,
+   "T/T0=exp(eps^-a)": 23.624342922017796,
+   "log10(T/T0)": 1.3733597380570535,
+   "drift_bound_eps^b": 0.31622776601683794
+  },
+  {
+   "N": 3,
+   "eps": 1e-06,
+   "a=b": 0.16666666666666666,
+   "eps^-a": 9.999999999999998,
+   "T/T0=exp(eps^-a)": 22026.465794806678,
+   "log10(T/T0)": 4.3429448190325175,
+   "drift_bound_eps^b": 0.1
+  },
+  {
+   "N": 3,
+   "eps": 1e-12,
+   "a=b": 0.16666666666666666,
+   "eps^-a": 99.99999999999997,
+   "T/T0=exp(eps^-a)": 2.688117141816059e+43,
+   "log10(T/T0)": 43.42944819032517,
+   "drift_bound_eps^b": 0.010000000000000002
+  }
+ ],
+ "Q3": {
+  "mu": 0.01215058560962404,
+  "C": {
+   "L1": 3.18834111774924,
+   "L2": 3.1721604609685277,
+   "L3": 3.012147150680504
+  },
+  "grid": 2401,
+  "spacing": 0.0013333333333333335,
+  "cases": {
+   "C_L1 + d/4": {
+    "C": 3.192386281944418,
+    "n_components": 3,
+    "probe_components": {
+     "earth_realm": 2,
+     "moon_realm": 3,
+     "exterior": 1
+    },
+    "earth_and_moon_connected": false,
+    "exterior_connected_to_earth": false,
+    "all_probes_allowed": true
+   },
+   "(C_L1 + C_L2)/2": {
+    "C": 3.180250789358884,
+    "n_components": 2,
+    "probe_components": {
+     "earth_realm": 2,
+     "moon_realm": 2,
+     "exterior": 1
+    },
+    "earth_and_moon_connected": true,
+    "exterior_connected_to_earth": false,
+    "all_probes_allowed": true
+   },
+   "C_L2 - d/4": {
+    "C": 3.1681152967733497,
+    "n_components": 1,
+    "probe_components": {
+     "earth_realm": 1,
+     "moon_realm": 1,
+     "exterior": 1
+    },
+    "earth_and_moon_connected": true,
+    "exterior_connected_to_earth": true,
+    "all_probes_allowed": true
+   }
+  }
+ },
+ "Q4": {
+  "mu": 3.0542e-06,
+  "x0": 0.9898709220581562,
+  "vy0": 0.0006798486701554872,
+  "period": 3.011639222338545,
+  "closure": 5.353224043856534e-14,
+  "eigenvalues": [
+   [
+    2051.0513621656414,
+    0.0
+   ],
+   [
+    0.9771979434772284,
+    0.2123303540803065
+   ],
+   [
+    0.9771979434772284,
+    -0.2123303540803065
+   ],
+   [
+    0.999999999999883,
+    6.104858078129618e-08
+   ],
+   [
+    0.999999999999883,
+    -6.104858078129618e-08
+   ],
+   [
+    0.0004875548309061954,
+    0.0
+   ]
+  ],
+  "lambda_u": 2051.0513621656414,
+  "lambda_u_imag": 0.0,
+  "product_of_largest_and_smallest_modulus": 1.000000000060591,
+  "two_closest_to_1": [
+   [
+    0.999999999999883,
+    6.104858078129618e-08
+   ],
+   [
+    0.999999999999883,
+    -6.104858078129618e-08
+   ]
+  ],
+  "vertical_pair_on_unit_circle": [
+   [
+    0.9771979434772284,
+    0.2123303540803065
+   ],
+   [
+    0.9771979434772284,
+    -0.2123303540803065
+   ]
+  ],
+  "symplecticity_max_abs(Mp^T J Mp - J)": 3.635797984106757e-10,
+  "linear_at_L1": {
+   "saddle_rate_lambda": 2.53269623178374,
+   "planar_frequency_nu": 2.086476183781046,
+   "vertical_frequency": 2.0152338169567416,
+   "exp(lambda*T)": 2054.047077029075
+  }
+ },
+ "Q5": {
+  "profile": {
+   "R": 1.0,
+   "sigma": 4.0,
+   "v": 1.0
+  },
+  "n_points": 600,
+  "seed": 7,
+  "min_3rho+trS": -0.39131433314683256,
+  "max_3rho+trS": 0.2959976761064916,
+  "n_negative": 471,
+  "argmin": {
+   "point": [
+    -0.9344466030115858,
+    -0.0822459647080347,
+    -0.044630080844073494
+   ],
+   "rho": -0.0003517305593706882,
+   "trS": -0.3902591414687205
+  },
+  "on_axis": [
+   {
+    "x": 0.4,
+    "rho": -2.0181834251723625e-19,
+    "3rho+trS": -0.0006384853267198959
+   },
+   {
+    "x": 0.6000000000000001,
+    "rho": -5.785039847721358e-19,
+    "3rho+trS": -0.014031103210051165
+   },
+   {
+    "x": 0.8,
+    "rho": -4.192169341334071e-18,
+    "3rho+trS": -0.17880778750462728
+   },
+   {
+    "x": 1.0,
+    "rho": 3.928492743379941e-18,
+    "3rho+trS": -0.3187372967952973
+   },
+   {
+    "x": 1.2000000000000002,
+    "rho": 3.081312006532339e-19,
+    "3rho+trS": 0.2938606664899517
+   },
+   {
+    "x": 1.4000000000000004,
+    "rho": -1.1451157573386082e-20,
+    "3rho+trS": 0.16261302168071914
+   },
+   {
+    "x": 1.6,
+    "rho": -5.207598542096572e-22,
+    "3rho+trS": 0.039920621295740207
+   }
+  ]
+ },
+ "Q6": {
+  "planck_length_m": 1.61625502392855e-35,
+  "C_FordRoman=3/(32pi^2)": 0.009498860966469166,
+  "sqrt(C)": 0.09746210015420952,
+  "Delta_max_as_posed(sqrt(C) lP)_m": 1.5752360901686865e-36,
+  "Delta_max_with_alcubierre_prefactor(sqrt(32 pi C) lP)_m": 1.579412529134407e-35,
+  "sqrt(32 pi C)": 0.9772050238058398,
+  "Pfenning_Ford_bound_~1e2_lP_m": 1.61625502392855e-33
+ },
+ "Q7": {
+  "c^2/G_kg_per_m": 1.346590921500109e+27,
+  "R_m": 100.0,
+  "Delta_m": 1e-33,
+  "|E|/c^2_question_formula_kg": 1.346590921500109e+64,
+  "ratio_to_1e53kg": 134659092150.0109,
+  "|E|/c^2_exact_piecewise_linear_(1/12)(R^2/D + D/12)_kg": 1.1221591012500907e+63,
+  "ratio_exact_to_1e53kg": 11221591012.500908,
+  "|E|/c^2_with_Delta=1e2_lP_and_1/12_kg": 6.942958163387576e+62
+ },
+ "Q8": {
+  "inner_proper_radius_B*R_m": 100.00000000000001,
+  "wall_energy_question_formula_kg": 1.346590921500109e+30,
+  "wall_energy_in_solar_masses": 0.6771995159595614,
+  "with_exact_1/12_prefactor_kg": 1.122159101250091e+29,
+  "with_1/12_in_solar_masses": 0.05643329299663012,
+  "reduction_factor_vs_Q7": 9.999999999999998e+33
+ },
+ "Q9": {
+  "3R_of_dr^2/(1-2m/r)+r^2dOmega^2": "4*Derivative(m(r), r)/r**2",
+  "3R_minus_4m'/r^2": "0",
+  "constant_shift_K_ij_all_zero": true
+ },
+ "Q10": {
+  "identities": {
+   "K2-KK_equals_sum_i!=j": true,
+   "K2-KK_equals_2sigma2": true,
+   "2sigma2_is_divergence_of(phi_i lap - phi_j phi_ij)": true,
+   "general_shift_K2-KK_equals_-|curl|^2/2+div": true
+  },
+  "example": {
+   "phi": "(7*x*y/10 + x + 2*z**2/5)*exp(-x**2 - y**2 - z**2)",
+   "grid": "241^3 on [-6,6]^3",
+   "integral_rho": 1.443289932012688e-17,
+   "integral_positive_part": 0.19216909138489355,
+   "integral_negative_part": -0.19216909138489355,
+   "relative_total": 3.755260332479632e-17,
+   "min_rho": -0.05325805982634254,
+   "max_rho": 0.2749664549140299
+  }
+ },
+ "runtime_s": 16.4
+}

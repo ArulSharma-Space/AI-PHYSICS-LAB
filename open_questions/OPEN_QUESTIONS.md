@@ -1,4 +1,4 @@
-# Open questions (as of 2026-12-30)
+# Open questions (as of 2027-01-02)
 
 Two kinds of questions live here: questions about **our own results** (what we have not settled), and
 **research questions** from the literature that the roadmap works on. None of them is claimed to be new;
@@ -24,3 +24,15 @@ in the literature.
 | RQ-04 | Does the Fuchs et al. (2024) shell satisfy every energy condition for *all* observers, including at the boundary of the matter shell, when recomputed independently? | S-WP-10, S-WP-11, S-WP-22 |
 | RQ-05 | How close can explicit Natario-type profiles get to the Bolivar-Vasilev-Abellan lower bound? | S-WP-04, S-WP-24 |
 | RQ-06 | What does accelerating a positive-energy shell cost (momentum radiation, boundary terms)? | S-WP-23, S-WP-17 |
+
+## Added 2027-01-02 (from the problem set and the four new targets)
+
+| ID | question | status | plan |
+|---|---|---|---|
+| OQ-05 | Is theorem T01 (shape-independent Alcubierre energy bound) already in the literature, perhaps in the mathematics of anisotropic capacities? | POTENTIALLY NEW, pending review | expert review; `papers/T01_alcubierre_energy_bound/` |
+| OQ-06 | Prove Remark 7 of T01 (round optimum within (δ²/4) ln(1/δ) of the infimum) with an error bound. | EXPERIMENTALLY TESTED | roadmap day 55 |
+| RQ-07 | Theorem candidate T-B: a computer-assisted proof of an L1-L2 heteroclinic connection in the Earth-Moon planar CR3BP. | not started | roadmap days 46-53 (S-ITN-08, S-ITN-09, S-ITN-10, S-ITN-16) |
+| RQ-08 | Theorem candidate T-C: a positive lower bound on the negative part of ρ for gradient (Lentz-type) shifts with a passenger ball. | not started | roadmap days 74-75 (S-WP-09, S-WP-25) |
+| RQ-09 | Under the same model and constraints as the published benchmarks, are there two-impulse Earth-Moon transfers with lower total Δv? | not started | roadmap days 8-21 (S-ITN-29, S-ITN-30) |
+| RQ-10 | Which near-Earth asteroids in the 2026 catalogue can be brought to Sun-Earth L1/L2 orbits for under 500 m/s? | not started | roadmap days 22-35 (S-ITN-28) |
+| RQ-11 | Is the 9:2 NRHO inside the range proved by Walawska-Wilczak 2019, and can its stability be enclosed rigorously? | not started | roadmap days 36-45 (S-ITN-27) |
