@@ -40,6 +40,11 @@ Last updated: 2027-01-02.
   1.2e-9), an independent non-rotating formulation (6.8e-10), the energy balance (5.9e-12), 40-digit
   derivatives and the exact tidal field (PHY-C36). The Sun changes C by a median 0.040 in 100 days on free
   trajectories (PHY-C37). Its C = ours + mu(1-mu), and its mu is not JPL's.
+- **Two-impulse solver (2 Jan, day 10, started early at Arul's "Go"):** `cr3bp/transfer2.py`, 4 unit tests, E18.
+  Fastest (Hohmann-like) transfers: 3946.918 m/s (4.575 d) without the Sun, 3944.821 m/s (4.602 d, Sun at
+  95.57 deg) with it; 11.65 m/s below patched conics, which they approach as mu -> 0 (PHY-C39..C41). Five
+  published values reproduced to 0.022 m/s in l/t units (PHY-C42), so OQ-07 is very probably l/t. The
+  'Hohmann' 3954 m/s is still unexplained.
 - **Problem set (2 Jan):** worked solutions Q1-Q10 in `problems/` (E10) and an errata of the first chat
   answers (PHY-X07..X11).
 - **Theorem T01 (2 Jan): POTENTIALLY NEW, pending expert review.** Shape-independent lower bound on the
@@ -51,13 +56,13 @@ Last updated: 2027-01-02.
 - **Open for us:** OQ-01..06 and RQ-01..11 in `open_questions/OPEN_QUESTIONS.md`.
 
 ## Next task
-Day 10 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): a two-impulse transfer solver from the
-167 km circular Earth orbit to the 100 km circular Moon orbit in the bicircular model, using
-`bcr4bp.leo_state`, `dv_departure`, `dv_arrival`, `psi_departure` and `psi_arrival` (Oshima et al. 2019, eqs.
-10-14). Test: a Hohmann-like transfer against patched conics (PHY-C32); compare first with the Sun's mass set to
-zero, then with the Sun, and report Δv in both velocity units (OQ-07). Days 4-9 were done on 2 Jan, days 4-7
-early at Arul's request (report R05). Days 1 and 2 were missed (the scheduled sessions did not run). Then follow
-the roadmap one day at a time.
+Day 11 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): reproduce 3 to 5 published benchmark
+transfers. E18 already reproduces the five published fast (4-5 day) values (PHY-C42), so day 11 should take
+the longer published transfers instead, for example Oshima et al. 2019's samples without a lunar gravity assist
+(70.0 days, 3908.0 m/s; 80.1 days, 3856.4 m/s) or with one (82.7 days, 3769.4 m/s). These need multiple
+shooting and a search over the Sun's phase, or a reason why not; also try once more to explain the 3954 m/s
+"Hohmann" value. Days 4-10 were done on 2 Jan (4-7 and 10 early at Arul's request). Days 1 and 2 were missed.
+Then follow the roadmap one day at a time.
 
 ## Practical notes for the next session
 - Commit and push to `main` directly (since 30 Dec 2026; the first version came in through PR #1).

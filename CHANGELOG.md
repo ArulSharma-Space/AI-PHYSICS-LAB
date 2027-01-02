@@ -1,5 +1,18 @@
 # Changelog
 
+## 2027-01-02 (v0.2.7, roadmap day 10)
+- `cr3bp/transfer2.py`: two-impulse Earth-Moon transfer solver for the benchmark problem (tangential burns,
+  167 km Earth orbit to 100 km Moon orbit): Newton's method at fixed flight time and Sun phase, continuation in
+  the flight time with a tangent predictor, minimisation over the flight time, first solutions from a
+  periselene condition, patched conics in the same units. 4 unit tests (`tests/test_transfer2.py`).
+- E18 (`scripts/e18_two_impulse_hohmann.py`, 11 min): the fastest (Hohmann-like) transfers. Without the Sun
+  3946.918 m/s in 4.575 days (counter-clockwise arrival) and 3951.996 m/s (clockwise), 11.65 and 6.57 m/s below
+  patched conics (PHY-C39); patched conics recovered as the Moon's mass goes to zero (PHY-C40); with the Sun
+  3944.821 m/s at the best Sun phase (PHY-C41); five published values reproduced to 0.022 m/s in l/t units,
+  which very probably settles the velocity unit of open question OQ-07 (PHY-C42); independent rechecks
+  (PHY-C38). Figure `hohmann_like_transfers.png`.
+- Claim register 72 -> 77 entries; `verify_results.py` 80 -> 85 checks; 31 -> 35 unit tests.
+
 ## 2027-01-02 (v0.2.6, roadmap day 9)
 - `cr3bp/bcr4bp.py`: the planar bicircular restricted four-body problem (Sun, Earth, Moon) with the benchmark
   constants: equations of motion, state-transition matrix, the benchmark's departure and arrival conditions

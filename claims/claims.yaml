@@ -180,7 +180,7 @@
   evidence: [{type: computation, path: experiments/E16_transfer_benchmark_checks/summary.json, part: A_hohmann}]
   status: EXPERIMENTALLY TESTED
   status_note: "closed-form arithmetic. The quoted value (S-ITN-30 Table 1 and S-ITN-34, both citing S-ITN-29) is reproduced only to 0.25 %; how it was computed has not been seen (S-ITN-29 is paywalled). Roadmap day 10 compares the Hohmann-like transfer in the four-body model."
-  history: ["2027-01-02: EXPERIMENTALLY TESTED (E16, roadmap day 8)"]
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E16, roadmap day 8)", "2027-01-02 (day 10): with the bicircular model's own constants (GM = 1 - mu, Moon speed 1, l/t units) patched conics give 3958.57 m/s in 4.98 days (E18 part B, PHY-C39), still 4.6 m/s above the quoted 3954 m/s"]
 
 - id: PHY-C33
   statement: "Koon et al. 2001 (Sec. 3.6) say that from a 200 km circular Earth orbit about 3150 m/s reaches the Earth-Moon L1 and L2, and another 50 m/s the Sun-Earth L1 and L2. As two-body burns that raise the apogee to the distance of each point we get 3115.1 m/s (Earth-Moon L1), 3144.6 m/s (Earth-Moon L2) and 3200.2 m/s (Sun-Earth L1), 55.6 m/s more, which matches. As burns that lower the Jacobi constant to that of each point (best point of the orbit) we get 3090.0 and 3090.8 m/s (Earth-Moon L1, L2) and 3189.3 m/s (Sun-Earth L1, Earth's own mass), 99 m/s more."
@@ -216,6 +216,41 @@
   status: EXPERIMENTALLY TESTED
   status_note: "a random sample, not representative of transfer trajectories. That the Sun's perturbation changes the three-body energy, and that low-energy transfers use it, is KNOWN (Belbruno and Miller 1993, S-ITN-14; Koon et al. 2001, S-ITN-15); the numbers here only size the effect in this model."
   history: ["2027-01-02: EXPERIMENTALLY TESTED (E17)"]
+
+- id: PHY-C38
+  statement: "cr3bp/transfer2.py solves the benchmark's two-impulse problem (tangential burns, 167 km circular Earth orbit to 100 km circular Moon orbit; Oshima et al. 2019, eqs. 9-14) in the bicircular model. For the four optimal transfers of E18 (with and without the Sun, both arrival senses) the arrival distance is met to 9.8e-14 l (0.04 mm) and the radial velocity to 9.0e-11 l/t; the closest approach to the Moon is the arrival (1,838 km, to the 4 mm accuracy of the interpolant) and to the Earth the departure (6,545 km). The arrival state agrees with the independent non-rotating formulation to 7.4e-9 and with a second integrator (Radau) to 3.1e-10; both burns recomputed from inertial velocities agree with eqs. 10 and 11 to 2.7e-15; the total changes by at most 7.3e-8 m/s over integration tolerances 1e-10 to 1e-13."
+  evidence: [{type: computation, path: experiments/E18_two_impulse_hohmann/summary.json, part: E}, {type: code, path: tests/test_transfer2.py}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "single shooting from the Earth orbit; fine for direct transfers of a few days, not for long ones (block 3 needs multiple shooting)."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E18)"]
+
+- id: PHY-C39
+  statement: "Without the Sun (CR3BP with the benchmark's mu), the least-Delta-v direct transfer arriving counter-clockwise (prograde) about the Moon costs 3.8573025 l/t, 3946.918 m/s with l/t = 1.0232328 km/s, in 4.575 days; arriving clockwise it costs 3.8622649 l/t, 3951.996 m/s, in 4.768 days. Patched conics with the same mu and units gives 3.8686903 l/t, 3958.571 m/s, in 4.984 days: 11.65 m/s more than the counter-clockwise optimum (1.13 m/s in the first burn, 10.53 m/s in the insertion burn) and 6.57 m/s more than the clockwise one."
+  evidence: [{type: computation, path: experiments/E18_two_impulse_hohmann/summary.json, part: A_B}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "optimum over the flight time along each family (figure hohmann_like_transfers.png); the families were traced from 3.5 to 7 days. In the other velocity unit (OQ-07) every m/s value is 0.128 % larger."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E18)"]
+
+- id: PHY-C40
+  statement: "Patched conics is the limit of these optimal transfers as the Moon's mass ratio goes to zero (Sun off, r_f fixed), once the fixed arrival radius is allowed for. With mu scaled by 1, 0.5, 0.25, 0.1, 0.05, 0.025 and 0.01, the average of the two arrival senses minus patched conics falls monotonically from -9.11 to -0.27 m/s (log-log slope 0.77), and half their difference divided by the geometric offset g = [pc(apogee 1 + r_f) - pc(apogee 1 - r_f)]/2 falls monotonically from 3.44 to 1.04."
+  evidence: [{type: computation, path: experiments/E18_two_impulse_hohmann/summary.json, part: C}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "seven values of mu, not a proof of the limit. The offset g exists because a spacecraft that passes r_f from the Moon's centre has its apogee at 1 - r_f (counter-clockwise arrival) or 1 + r_f (clockwise), and r_f does not shrink with mu."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E18)"]
+
+- id: PHY-C41
+  statement: "With the Sun, the least Delta-v over the flight time depends on the Sun's angle at departure theta_i, with two nearly equal minima about 180 degrees apart: counter-clockwise 3944.821 m/s at theta_i = 95.57 deg (4.602 days) and 3944.832 m/s at 275.69 deg; clockwise 3949.724 m/s at 97.10 deg (4.802 days) and 3949.736 m/s at 277.24 deg (l/t units). The Sun lowers the best transfers by 2.10 m/s (counter-clockwise) and 2.27 m/s (clockwise); over theta_i the least Delta-v varies by 3.94 and 4.24 m/s."
+  evidence: [{type: computation, path: experiments/E18_two_impulse_hohmann/summary.json, part: D}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "10-degree grid in theta_i, minima refined to 1e-4 degrees; no optimum at the edge of its flight-time window. Only direct transfers of about 4-6 days; longer transfers, which use the Sun much more (PHY-C37), are block 3."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E18)"]
+
+- id: PHY-C42
+  statement: "The values of PHY-C39 and PHY-C41 reproduce the published fast two-impulse transfers when converted with l/t = 1.0232328 km/s: de Almeida Junior et al. 2021 (no Sun 3946.93 and 3952.01 m/s; with the Sun 3944.83 and 3949.73 m/s) and Topputo 2013 as quoted there (3944.8 m/s, 4.6 days), all within 0.022 m/s. Re-solved at the published flight times and Sun phases (4.625 days at 95.7 deg; 4.81961 days at 97.3 deg; 4.5625 days without the Sun) ours are 3944.8295, 3949.7279 and 3946.9211 m/s. With the other unit, sqrt(G(m_E + m_M)/l), every value would be 5.02-5.06 m/s higher."
+  evidence: [{type: computation, path: experiments/E18_two_impulse_hohmann/summary.json, part: F}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "de Almeida Junior et al. work in SI units with constants that satisfy Kepler's law (S-ITN-34, Table 1), so their m/s are l/t units; that Topputo 2013's Delta-v values are too is an inference from the quoted 3944.8 m/s (Table 3 not seen; OQ-07). Their Sun phases read in our convention give their values to within rounding, so the two conventions agree. Their burns need not be tangential; ours are, and ours are not higher. Topputo's 'Hohmann' 3954 m/s remains unexplained: patched conics with the model's own constants gives 3958.57 m/s (E18 part B)."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E18)"]
 
 # ------------------------------------------------------------------ N-body
 - id: PHY-C14

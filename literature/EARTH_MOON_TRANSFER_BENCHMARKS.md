@@ -1,4 +1,4 @@
-# Earth-Moon transfer benchmarks (roadmap days 8 and 9)
+# Earth-Moon transfer benchmarks (roadmap days 8 to 10)
 
 Date: 2027-01-02. Blocks 2 and 3 of the roadmap try to find two-impulse Earth-Moon transfers that are cheaper
 than the published ones. This note records, for the four benchmark papers, what each one computed: the
@@ -124,3 +124,37 @@ One weakness found and fixed before publishing: the first version of ∂Ω4/∂t
 to cancellation (two terms near 2 leave about 0.01, and the naive form also cancels a_s^2 terms). It is now
 evaluated without cancellation (see the function's comment); this matters only for the energy-balance
 test, not for the equations of motion.
+
+## 6. Hohmann-like two-impulse transfers (day 10, E18)
+
+`cr3bp/transfer2.py` solves the benchmark problem for direct transfers: for a fixed flight time T and Sun
+phase θ_i, Newton's method on the departure angle α and speed factor β meets the two arrival conditions
+(distance r_f from the Moon, zero radial velocity); the family is continued in T with a tangent predictor
+and the total Δv minimised over T. E18 (`scripts/e18_two_impulse_hohmann.py`, 11 min) gives, in the velocity
+unit l/t = 1.0232328 km/s:
+
+| case | our least Δv | flight time | published |
+|---|---|---|---|
+| no Sun, arrival counter-clockwise (prograde) | 3946.918 m/s | 4.575 days | 3946.93 m/s, 4.5625 days (de Almeida Junior et al. 2021) |
+| no Sun, arrival clockwise | 3951.996 m/s | 4.768 days | 3952.01 m/s (same) |
+| Sun, counter-clockwise, best Sun phase 95.57° | 3944.821 m/s | 4.602 days | 3944.83 m/s, 4.625 days, 95.7° (same); 3944.8 m/s, 4.6 days (Topputo 2013, quoted there) |
+| Sun, clockwise, best Sun phase 97.10° | 3949.724 m/s | 4.802 days | 3949.73 m/s, 4.81961 days, 97.3° (same) |
+| patched conics, same μ and units | 3958.571 m/s | 4.984 days | "Hohmann" 3954 m/s, 5 days (Topputo 2013, quoted twice) |
+
+- **All five published fast-transfer values are reproduced to 0.022 m/s** (PHY-C42). Re-solved at the published
+  flight times and Sun phases, ours are 3946.921, 3944.830 and 3949.728 m/s. With the other velocity unit
+  every value would be 5.02-5.06 m/s too high, so these m/s values are in l/t units. For de Almeida Junior et
+  al. this follows from their SI constants; for Topputo 2013 it is an inference (OQ-07). Their Sun phases
+  used in our convention give their values to within rounding, so the two conventions agree.
+- **Against patched conics** (PHY-C39, PHY-C40): the three-body optimum is 11.65 m/s cheaper (counter-clockwise)
+  and 6.57 m/s cheaper (clockwise), and 0.2-0.4 days faster. As the Moon's mass ratio is scaled down by 100, the
+  average of the two senses converges to patched conics (-9.11 to -0.27 m/s), and half their difference to
+  the offset of passing r_f from the Moon's centre (ratio 3.44 to 1.04).
+- **The Sun** (PHY-C41): two nearly equal minima about 180° apart in the Sun's phase, as a tidal (quadrupole)
+  effect should give; it saves 2.10 m/s (counter-clockwise) at best and costs up to 1.9 m/s at worst (on a 10° grid).
+- **Rechecks** (PHY-C38): an independent non-rotating formulation (7.4e-9), a second integrator (3.1e-10),
+  both burns from inertial velocities (2.7e-15), a tolerance sweep (7.3e-8 m/s).
+- **Still unexplained:** the "Hohmann" 3954 m/s. Patched conics with the model's own constants gives 3958.57 m/s,
+  and with the standard gravitational parameters 3961.5-3963.6 m/s (E16).
+
+![Hohmann-like transfers](../experiments/E18_two_impulse_hohmann/hohmann_like_transfers.png)

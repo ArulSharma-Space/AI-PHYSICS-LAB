@@ -10,7 +10,7 @@ mechanics or general relativity. Corrections are welcome and are credited.
 2. Run the checks:
    ```bash
    pip install -r requirements.txt
-   ./check.sh          # 31 unit tests, then re-checks the stored numbers behind the claims (80 checks)
+   ./check.sh          # 35 unit tests, then re-checks the stored numbers behind the claims (85 checks)
    ```
 3. Pick one claim and try to break it: re-derive it, re-run its experiment (the exact command is in
    `experiments/<name>/command.txt`), or compare it with the cited source in `literature/sources.yaml`.

@@ -5,6 +5,7 @@ the claim.  It does not re-run anything (check.sh --rerun-fast does that for the
 Exit code 1 if any check fails.  Usage: python3 -I scripts/verify_results.py
 """
 import json
+import math
 import os
 import sys
 
@@ -357,6 +358,63 @@ def main():
           and jc["without_sun_max_abs"] <= 1.9e-10 and jc["rotating_vs_inertial_max_abs_diff"] <= 4.9e-9
           and abs(tid1 - 3.06e-5) < 5e-8 and abs(tid1 / ((1 - c["mu"]) * acc) - 0.0114) < 5e-5
           and abs((1 - c["mu"]) * acc - 2.69e-3) < 5e-6)
+
+    # ---------------------------------------------------------------- two-impulse Hohmann-like transfers (E18)
+    s = load("E18_two_impulse_hohmann", "summary.json")
+    A, B, Cl, D, E, F, F2 = (s["A"], s["B"], s["C"]["limit"], s["D"], s["E"], s["F"], s["F_at_published_T_and_phase"])
+    u = s["units_ms_per_l_over_t"]
+    opts = [A["ccw"]["optimum"], A["cw"]["optimum"], D["ccw"]["minima"][0], D["cw"]["minima"][0]]
+    check("PHY-C38", "solver: arrival to 9.8e-14 / 9.0e-11; inertial 7.4e-9, Radau 3.1e-10; burns vs inertial 2.7e-15; tolerances 7.3e-8 m/s",
+          all(abs(o["residual"][0]) <= 9.8e-14 and abs(o["residual"][1]) <= 9.0e-11 for o in opts)
+          and all(abs(o["min_dist_moon_km"] - 1838.0) < 0.005 and abs(o["min_dist_earth_km"] - 6545.0) < 1e-6 for o in opts)
+          and all(abs(o["t_min_dist_moon_days"] - o["T_days"]) < 1e-6 for o in opts)
+          and max(e["inertial_state_diff"] for e in E.values()) <= 7.4e-9
+          and max(e["radau_state_diff"] for e in E.values()) <= 3.1e-10
+          and max(max(abs(e["dv_i_inertial_minus_eq10"]), abs(e["dv_f_inertial_formula_same_state_minus_eq11"])) for e in E.values()) <= 2.7e-15
+          and max(e["tolerance_sweep_max_dev_ms"] for e in E.values()) <= 7.3e-8)
+    pc, cmp_ = B["patched_conics"], B["optimum_minus_patched_conics"]
+    # independent recomputation of patched conics in model units from mu and the radii
+    mu, (ri, rf) = 0.0121506683, s["radii"]
+    a = (ri + 1) / 2
+    tli = math.sqrt((1 - mu) * (2 / ri - 1 / a)) - math.sqrt((1 - mu) / ri)
+    vinf = 1 - math.sqrt((1 - mu) * (2 - 1 / a))
+    pc_dv = tli + math.sqrt(vinf ** 2 + 2 * mu / rf) - math.sqrt(mu / rf)
+    check("PHY-C39", "no Sun: 3.8573025 (3946.918 m/s, 4.575 d) / 3.8622649 (3951.996, 4.768 d); patched conics 3.8686903 (3958.571, 4.984 d); +11.65 / +6.57",
+          abs(A["ccw"]["optimum"]["dv"] - 3.8573025) < 5e-8 and abs(A["cw"]["optimum"]["dv"] - 3.8622649) < 5e-8
+          and abs(A["ccw"]["optimum"]["dv_ms"]["l_over_t"] - 3946.918) < 5e-4 and abs(A["cw"]["optimum"]["dv_ms"]["l_over_t"] - 3951.996) < 5e-4
+          and abs(A["ccw"]["optimum"]["T_days"] - 4.575) < 5e-4 and abs(A["cw"]["optimum"]["T_days"] - 4.768) < 5e-4
+          and abs(pc["dv"] - 3.8686903) < 5e-8 and abs(pc_dv - pc["dv"]) < 1e-14 and abs(pc["dv_ms"]["l_over_t"] - 3958.571) < 5e-4
+          and abs(pc["tof_days"] - 4.984) < 5e-4 and abs(cmp_["ccw"]["total_minus_pc_ms"]["l_over_t"] + 11.65) < 5e-3
+          and abs(cmp_["ccw"]["dv_i_minus_tli_ms"]["l_over_t"] + 1.13) < 5e-3 and abs(cmp_["ccw"]["dv_f_minus_loi_ms"]["l_over_t"] + 10.53) < 5e-3
+          and abs(cmp_["cw"]["total_minus_pc_ms"]["l_over_t"] + 6.57) < 5e-3 and abs(u["l_over_t"] - 1023.2328) < 5e-5)
+    rows = Cl["rows"]
+    check("PHY-C40", "mu -> 0: average - pc from -9.11 to -0.27 m/s, monotone (slope 0.77); half-difference / g from 3.44 to 1.04, monotone",
+          [r["factor"] for r in rows] == [1.0, 0.5, 0.25, 0.1, 0.05, 0.025, 0.01]
+          and abs(rows[0]["average_minus_pc_ms"] + 9.11) < 5e-3 and abs(rows[-1]["average_minus_pc_ms"] + 0.27) < 5e-3
+          and all(abs(rows[i + 1]["average_minus_pc"]) < abs(rows[i]["average_minus_pc"]) for i in range(len(rows) - 1))
+          and abs(rows[0]["half_difference_over_g"] - 3.44) < 5e-3 and abs(rows[-1]["half_difference_over_g"] - 1.04) < 5e-3
+          and all(abs(rows[i + 1]["half_difference_over_g"] - 1) < abs(rows[i]["half_difference_over_g"] - 1) for i in range(len(rows) - 1))
+          and abs(Cl["slope_log_average_vs_log_mu"] - 0.77) < 5e-3)
+    mc, mw = D["ccw"]["minima"], D["cw"]["minima"]
+    check("PHY-C41", "Sun: ccw 3944.821 at 95.57 deg (4.602 d), 3944.832 at 275.69; cw 3949.724 at 97.10 (4.802 d), 3949.736 at 277.24; Sun lowers by 2.10 / 2.27; ranges 3.94 / 4.24",
+          len(mc) == 2 and len(mw) == 2
+          and abs(mc[0]["dv_ms"]["l_over_t"] - 3944.821) < 5e-4 and abs(mc[0]["th0_deg"] - 95.57) < 5e-3 and abs(mc[0]["T_days"] - 4.602) < 5e-4
+          and abs(mc[1]["dv_ms"]["l_over_t"] - 3944.832) < 5e-4 and abs(mc[1]["th0_deg"] - 275.69) < 5e-3
+          and abs(mw[0]["dv_ms"]["l_over_t"] - 3949.724) < 5e-4 and abs(mw[0]["th0_deg"] - 97.10) < 5e-3 and abs(mw[0]["T_days"] - 4.802) < 5e-4
+          and abs(mw[1]["dv_ms"]["l_over_t"] - 3949.736) < 5e-4 and abs(mw[1]["th0_deg"] - 277.24) < 5e-3
+          and abs(A["ccw"]["optimum"]["dv_ms"]["l_over_t"] - mc[0]["dv_ms"]["l_over_t"] - 2.10) < 5e-3
+          and abs(A["cw"]["optimum"]["dv_ms"]["l_over_t"] - mw[0]["dv_ms"]["l_over_t"] - 2.27) < 5e-3
+          and abs(D["ccw"]["grid_range_ms"]["l_over_t"] - 3.94) < 5e-3 and abs(D["cw"]["grid_range_ms"]["l_over_t"] - 4.24) < 5e-3
+          and D["ccw"]["n_at_T_bound"] == 0 and D["cw"]["n_at_T_bound"] == 0 and not any(m["at_bound"] for m in mc + mw))
+    pub = {(r["source"][:22], r["dv_ms"]): r for r in F}
+    five = [r for r in F if r["dv_ms"] != 3954.0]
+    check("PHY-C42", "published fast transfers reproduced in l/t units within 0.022 m/s (5 values); at their T and phase 3944.8295, 3949.7279, 3946.9211; other unit +5.02..5.06",
+          len(five) == 5 and all(abs(r["diff_ms"]["l_over_t"]) <= 0.022 for r in five)
+          and all(5.02 <= r["diff_ms"]["sqrt_gm"] <= 5.06 for r in five)
+          and all(x["ok"] for x in F2)
+          and abs(F2[0]["dv_ms"]["l_over_t"] - 3946.9211) < 5e-5 and abs(F2[1]["dv_ms"]["l_over_t"] - 3944.8295) < 5e-5
+          and abs(F2[2]["dv_ms"]["l_over_t"] - 3949.7279) < 5e-5
+          and abs(F2[1]["dv_ms"]["l_over_t"] - 3944.83) <= 0.005 and abs(F2[2]["dv_ms"]["l_over_t"] - 3949.73) <= 0.005)
 
     width = max(len(c[1]) for c in checks)
     for claim, desc, ok in checks:

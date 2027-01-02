@@ -19,6 +19,7 @@ script for experiment Enn is `scripts/enn_*.py`; `scripts/verify_results.py` re-
 | E09_alcubierre_energy | Alcubierre energy density, NEC sampling, total energy | 1.5 s |
 | E10_problem_checks | numerical and symbolic checks for the worked problems Q1-Q10 | 16 s |
 | E11_warp_energy_bound | theorem T01: symbolic steps, quadratures, trial shapes, sharpness | 2 s |
+| E18_two_impulse_hohmann | Hohmann-like two-impulse Earth-Moon transfers in the benchmark model: both families without the Sun, patched conics and its limit as the Moon's mass goes to zero, the Sun's phase, independent rechecks, published values; figure (PHY-C38..C42) | 11 min |
 | E17_bcr4bp_validation | validation of the bicircular four-body model `cr3bp/bcr4bp.py`: Sun-less limit against the CR3BP, an independent non-rotating formulation, energy balance, derivatives against 40 digits, tidal field; how much the Sun changes the Jacobi energy (PHY-C36, C37) | 18 s |
 | E16_transfer_benchmark_checks | our own checks of numbers quoted by the Earth-Moon transfer benchmarks: patched-conic Hohmann, Koon et al.'s energy statement, bicircular constants, quoted savings (PHY-C32..C35) | 1 s |
 | E15b_closest_approach_audit | E04's sampled closest approaches against refined ones, all four E04 comparison sets, 800 orbits (PHY-X13) | 11 s |
