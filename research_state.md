@@ -29,6 +29,12 @@ Last updated: 2027-01-02.
   crossing y(tau) and vx(tau) both measure the arrival time (singular values 2.29e5 / 1.58e-2; with G
   2.24e3 / 1.62; PHY-C30). JPL's family ends 464 km above the Earth's radius (PHY-C31). Own error PHY-X13:
   E04's closest approaches for Sun-Earth L2 were sampled too coarsely (E15b). Block 1 report: R05.
+- **Earth-Moon transfer benchmarks (2 Jan, day 8):** `literature/EARTH_MOON_TRANSFER_BENCHMARKS.md`. Model:
+  planar bicircular four-body problem, 167 km circular Earth orbit to 100 km circular Moon orbit, two
+  tangential burns. Record to beat: 3753.2 m/s in 182.9 days (Oshima 2019). Constants (PHY-C34): mu =
+  0.0121506683 (NOT JPL's), m_s = 328900.541, a_s = 388.811143, omega_s = -0.925195985, l = 384,405 km,
+  t = 4.34811305 d; velocity unit l/t or sqrt(GM/l) differ by 5 m/s per transfer (OQ-07; Topputo 2013
+  Table 3 not seen, paywalled). Our Hohmann check is 8-10 m/s above the quoted 3954 m/s (PHY-C32).
 - **Problem set (2 Jan):** worked solutions Q1-Q10 in `problems/` (E10) and an errata of the first chat
   answers (PHY-X07..X11).
 - **Theorem T01 (2 Jan): POTENTIALLY NEW, pending expert review.** Shape-independent lower bound on the
@@ -40,10 +46,10 @@ Last updated: 2027-01-02.
 - **Open for us:** OQ-01..06 and RQ-01..11 in `open_questions/OPEN_QUESTIONS.md`.
 
 ## Next task
-Day 8 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): block 2, cheaper Earth-Moon transfers.
-Open Topputo 2013, Oshima-Topputo-Yanao 2019, Belbruno-Miller 1993 and Koon et al. 2001 and record each
-one's model, constants, orbits, cost function and best published dv and flight time. Days 4-7 (block 1)
-were done on 2 Jan, early, at Arul's request (report R05). Days 1 and 2 were missed (the scheduled
+Day 9 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): the planar bicircular four-body model
+in `cr3bp/bcr4bp.py` with the constants of PHY-C34 (keep both velocity units selectable, OQ-07); tests: it
+reduces to the CR3BP when the Sun's mass goes to zero, and the drift of the Jacobi-like quantity. Days 4-8
+were done on 2 Jan, days 4-7 early at Arul's request (report R05). Days 1 and 2 were missed (the scheduled
 sessions did not run). Then follow the roadmap one day at a time.
 
 ## Practical notes for the next session

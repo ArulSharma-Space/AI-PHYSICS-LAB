@@ -174,6 +174,35 @@
   status_note: "an observation only: we have not seen JPL's stopping rule documented, so the 464 km margin is not offered as its reason. The closest approach is at the near y = 0 crossing; the refined minimum along the whole orbit agrees (E15b: 6,841.7 km)."
   history: ["2027-01-02: EXPERIMENTALLY TESTED (E15)"]
 
+# ------------------------------------------------------------------ Earth-Moon transfer benchmarks (block 2)
+- id: PHY-C32
+  statement: "Patched conics from a 167 km circular Earth orbit to a 100 km circular Moon orbit, with the gravitational parameters of Topputo 2013's footnote (398,600 and 4,902 km^3/s^2), radii 6,378 and 1,738 km and an Earth-Moon distance of 384,405 km: departure burn 3139.7 m/s, insertion burn 821.7 to 823.9 m/s (three conventions for the Moon's speed), total 3961.5 to 3963.6 m/s, flight time 4.98 days. The benchmark's quoted Hohmann value is 3954 m/s and 5 days, 7.5 to 9.6 m/s less."
+  evidence: [{type: computation, path: experiments/E16_transfer_benchmark_checks/summary.json, part: A_hohmann}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "closed-form arithmetic. The quoted value (S-ITN-30 Table 1 and S-ITN-34, both citing S-ITN-29) is reproduced only to 0.25 %; how it was computed has not been seen (S-ITN-29 is paywalled). Roadmap day 10 compares the Hohmann-like transfer in the four-body model."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E16, roadmap day 8)"]
+
+- id: PHY-C33
+  statement: "Koon et al. 2001 (Sec. 3.6) say that from a 200 km circular Earth orbit about 3150 m/s reaches the Earth-Moon L1 and L2, and another 50 m/s the Sun-Earth L1 and L2. As two-body burns that raise the apogee to the distance of each point we get 3115.1 m/s (Earth-Moon L1), 3144.6 m/s (Earth-Moon L2) and 3200.2 m/s (Sun-Earth L1), 55.6 m/s more, which matches. As burns that lower the Jacobi constant to that of each point (best point of the orbit) we get 3090.0 and 3090.8 m/s (Earth-Moon L1, L2) and 3189.3 m/s (Sun-Earth L1, Earth's own mass), 99 m/s more."
+  evidence: [{type: computation, path: experiments/E16_transfer_benchmark_checks/summary.json, part: B_koon_energy_statement}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "with the Moon's mass lumped into the Earth (JPL's Sun-Earth mass ratio) the Sun-Earth value is 3216.3 m/s (126 m/s more). Their qualitative point, that both need roughly the same energy, holds in either reading."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E16)"]
+
+- id: PHY-C34
+  statement: "The bicircular-model constants tabulated by de Almeida Junior et al. 2021 (attributed to Simo et al. 1995) give mu = 0.0121506683, m_s = 328,900.541, a_s = 388.811143, omega_s = -0.925195985 and a time unit of 4.34811305 days; they are consistent with Kepler's third law to 1.5e-10 (Earth-Moon) and 1.6e-9 (Sun). Two velocity units are in use, l/t = 1.0232328 km/s and sqrt(G(m_E + m_M)/l) = 1.0245386 km/s with the standard gravitational parameters; they differ by 0.128 %, 5.0 m/s on a 3,900 m/s transfer."
+  evidence: [{type: computation, path: experiments/E16_transfer_benchmark_checks/summary.json, part: C_bicircular_constants}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "that these are exactly the constants of Topputo 2013's Table 3 is very likely (S-ITN-30 says it uses that table; S-ITN-34 and S-ITN-36 attribute theirs to Simo et al.) but not confirmed; which velocity unit the benchmark's m/s values carry is open (OQ-07). This mu is 6.8e-6 larger (relative) than JPL's Earth-Moon value used in E01-E15."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E16)"]
+
+- id: PHY-C35
+  statement: "Belbruno and Miller's 'about 18 percent less Delta-V than a Hohmann transfer to enter lunar circular orbit' refers to the lunar-orbit insertion burn, not to the total Delta-V from the Earth."
+  evidence: [{type: computation, path: experiments/E16_transfer_benchmark_checks/summary.json, part: D_quoted_arithmetic}]
+  status: CONJECTURE
+  status_note: "our reading of the abstract (S-ITN-14; full text not seen). For it: 82 percent of the 3954 m/s Hohmann total would be 3242 m/s, far below every published two-impulse value (lowest 3753.2 m/s) and below Sweetser's three-body estimate (3726 m/s); 82 percent of our Hohmann insertion burn (PHY-C32) is 674-676 m/s, the 676 m/s that Oshima et al. 2019 add to circularise ballistic-capture arrivals at 100 km."
+  history: ["2027-01-02: CONJECTURE"]
+
 # ------------------------------------------------------------------ N-body
 - id: PHY-C14
   statement: "The equal-mass figure-eight choreography (G = m = 1, x1 = (0.97000436, -0.24308753)) has v2 = (-0.9324073681390599, -0.8647314618352135) and period T = 6.325914009781168, to about 1e-12 (periodicity residual 4.8e-13, energy drift 2.0e-12, choreography error 2.4e-12)."

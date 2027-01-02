@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-02 (v0.2.5, roadmap day 8: block 2 starts)
+- `literature/EARTH_MOON_TRANSFER_BENCHMARKS.md`: the four Earth-Moon transfer benchmarks (Topputo 2013,
+  Oshima-Topputo-Yanao 2019, Belbruno-Miller 1993, Koon et al. 2001): model, constants, orbits, cost, best
+  published Delta-v and flight time. Oshima 2019 and Koon 2001 OPENED; Topputo 2013 and Belbruno-Miller 1993
+  only LOCATED (paywalled). The two-impulse record to beat in this model: 3753.2 m/s in 182.9 days.
+- E16 (`scripts/e16_transfer_benchmark_checks.py`, 1 s): our own checks of the quoted numbers (PHY-C32..C35):
+  the Hohmann reference (ours 7.5-9.6 m/s above the quoted 3954 m/s, unexplained), Koon et al.'s energy
+  statement (matches two-body apogee raising, not the Jacobi threshold), the bicircular constants
+  (consistent; but two velocity units 0.128 % apart are in use), and the quoted savings.
+- Sources 89 -> 93 (S-ITN-34..37; S-ITN-14, 15, 29, 30 regraded). Open question OQ-07.
+- Claim register 66 -> 70 entries; `verify_results.py` 74 -> 78 checks.
+
 ## 2027-01-02 (v0.2.4, roadmap day 7: end of block 1)
 - E15 (`scripts/e15_sun_earth_L2_past_stall.py`, 5 min): the Sun-Earth L2 Lyapunov family continued past
   E04's stall, from its crossing far from the Earth, with the regularised integrator and rewritten

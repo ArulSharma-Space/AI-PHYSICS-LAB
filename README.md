@@ -42,6 +42,7 @@ complexity). Same conventions.
 | PHY-C31 | JPL's family ends with an orbit that passes 464 km above the Earth's radius; ours reaches the radius at C = 2.998383 | EXPERIMENTALLY TESTED | E15 |
 | PHY-X12 | Our first write-up gave the closest approaches of those orbits as 820-880 km; the data say 824-1721 km | INCORRECT (kept on record) | `claims/claims.yaml` |
 | PHY-X13 | E04's closest approaches for the Sun-Earth L2 orbits were sampled too coarsely and are up to 54% too large; no claim used them | INCORRECT (kept on record) | E15b |
+| PHY-C32..C35 | Earth-Moon transfer benchmarks (day 8): our patched-conic Hohmann value is 8-10 m/s above the quoted 3954 m/s; Koon et al.'s "3150 m/s, plus 50 m/s" matches two-body apogee raising; the model constants check out, but two velocity units differing by 5 m/s are in use; Belbruno and Miller's "18 %" most likely refers to the insertion burn (CONJECTURE) | EXPERIMENTALLY TESTED / CONJECTURE | E16, [`literature/EARTH_MOON_TRANSFER_BENCHMARKS.md`](literature/EARTH_MOON_TRANSFER_BENCHMARKS.md) |
 
 Block 1 of the roadmap (days 4-7: orbits that pass close to the Moon or the Earth) is written up in
 [`reports/R05_BLOCK1_NEAR_PRIMARY_ORBITS.md`](reports/R05_BLOCK1_NEAR_PRIMARY_ORBITS.md).
@@ -88,7 +89,7 @@ through GitHub issues (template "Correction").
 | report | content |
 |---|---|
 | `reports/R01_ITN_REPRODUCTION.md` | Lagrange points, Hill's regions, Lyapunov and halo families vs JPL, the 9:2 NRHO, the transit test, heteroclinic connections |
-| `reports/R02_LITERATURE_REVIEW.md` | ITN, Arnold diffusion and N-body, warp energy conditions, lowering warp energy, positive-energy subluminal shells (66 graded sources at the time; 86 in `literature/sources.yaml` now) |
+| `reports/R02_LITERATURE_REVIEW.md` | ITN, Arnold diffusion and N-body, warp energy conditions, lowering warp energy, positive-energy subluminal shells (66 graded sources at the time; 93 in `literature/sources.yaml` now) |
 | `reports/R03_NBODY_AND_WARP_FIRST_CHECKS.md` | figure-eight choreography; Alcubierre energy density, NEC, total energy |
 | `reports/R04_CANDIDATE_THEOREMS.md` | where new results are realistic: theorem candidates T-A (done, T01), T-B, T-C, and the four new targets |
 | `reports/R05_BLOCK1_NEAR_PRIMARY_ORBITS.md` | roadmap block 1: stability of orbits that pass inside the Moon, the regularised integrator, the Sun-Earth L2 family past its stall, and what went wrong on the way |
@@ -103,7 +104,7 @@ through GitHub issues (template "Correction").
 ├── README.md, REVIEW_GUIDE.md, CHANGELOG.md, CITATION.cff, research_state.md, requirements.txt, check.sh
 ├── cr3bp/            library: core (EOM, STM, Lagrange points), certified (interval enclosures),
 │                     periodic (correction, continuation, bifurcations), manifolds (tubes, Poincaré cuts)
-├── scripts/          one driver per experiment (e01..e15b), fetch_jpl.py, verify_results.py, common.py
+├── scripts/          one driver per experiment (e01..e16), fetch_jpl.py, verify_results.py, common.py
 ├── experiments/      one folder per run: outputs, stdout, command.txt, environment.txt
 ├── data/jpl/         NASA/JPL periodic-orbit data as downloaded, with MANIFEST.json (URLs, SHA-256)
 ├── proofs/           hand proofs (collinear points; Alcubierre energy)
@@ -111,7 +112,7 @@ through GitHub issues (template "Correction").
 ├── problems/         worked solutions Q1-Q10, errata of the first answers
 ├── papers/           review packets for POTENTIALLY NEW results (T01)
 ├── claims/           claims.yaml (the register)
-├── literature/       sources.yaml (graded: OPENED / LOCATED / UNVERIFIED)
+├── literature/       sources.yaml (graded: OPENED / LOCATED / UNVERIFIED); EARTH_MOON_TRANSFER_BENCHMARKS.md
 ├── roadmap/, open_questions/, contribution_log/
 └── tests/            unit tests (pytest)
 ```

@@ -31,6 +31,7 @@ in the literature.
 |---|---|---|---|
 | OQ-05 | Is theorem T01 (shape-independent Alcubierre energy bound) already in the literature, perhaps in the mathematics of anisotropic capacities? | POTENTIALLY NEW, pending review | expert review; `papers/T01_alcubierre_energy_bound/` |
 | OQ-06 | Prove Remark 7 of T01 (round optimum within (δ²/4) ln(1/δ) of the infimum) with an error bound. | EXPERIMENTALLY TESTED | roadmap day 55 |
+| OQ-07 | Which constants and which velocity unit does Topputo 2013 (Table 3) use? The constants tabulated by later papers give mu = 0.0121506683, but l/t and sqrt(G(m_E + m_M)/l) differ by 0.128 %, 5 m/s on a transfer (PHY-C34). Also: how was the quoted Hohmann value of 3954 m/s computed? Our patched conics give 3961.5-3963.6 m/s (PHY-C32). | open | open Topputo 2013 itself (paywalled); meanwhile day 10 compares in the four-body model |
 | RQ-07 | Theorem candidate T-B: a computer-assisted proof of an L1-L2 heteroclinic connection in the Earth-Moon planar CR3BP. | not started | roadmap days 46-53 (S-ITN-08, S-ITN-09, S-ITN-10, S-ITN-16) |
 | RQ-08 | Theorem candidate T-C: a positive lower bound on the negative part of ρ for gradient (Lentz-type) shifts with a passenger ball. | not started | roadmap days 74-75 (S-WP-09, S-WP-25) |
 | RQ-09 | Under the same model and constraints as the published benchmarks, are there two-impulse Earth-Moon transfers with lower total Δv? | not started | roadmap days 8-21 (S-ITN-29, S-ITN-30) |

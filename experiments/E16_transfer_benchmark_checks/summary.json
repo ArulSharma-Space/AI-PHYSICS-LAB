@@ -1,0 +1,145 @@
+{
+ "A_hohmann": {
+  "v_moon=sqrt((GM_E+GM_M)/D)": {
+   "dv_tli_ms": 3139.725147140405,
+   "dv_loi_ms": 823.8557018512412,
+   "dv_total_ms": 3963.5808489916462,
+   "tof_days": 4.977420311906655,
+   "v_inf_kms": 0.8382083735977129,
+   "v_moon_kms": 1.0245386154840217
+  },
+  "v_moon=sqrt(GM_E/D)": {
+   "dv_tli_ms": 3139.725147140405,
+   "dv_loi_ms": 821.7330811000263,
+   "dv_total_ms": 3961.4582282404313,
+   "tof_days": 4.977420311906655,
+   "v_inf_kms": 0.8319659818020394,
+   "v_moon_kms": 1.0182962236883482
+  },
+  "v_moon=omega*D (Simo omega)": {
+   "dv_tli_ms": 3139.725147140405,
+   "dv_loi_ms": 823.4105249763321,
+   "dv_total_ms": 3963.1356721167376,
+   "tof_days": 4.977420311906655,
+   "v_inf_kms": 0.8369025703604412,
+   "v_moon_kms": 1.02323281224675
+  },
+  "quoted": {
+   "dv_total_ms": 3954,
+   "tof_days": 5,
+   "source": "Topputo 2013 via Oshima et al. 2019 Table 1 and de Almeida Junior et al. 2021"
+  },
+  "range_total_ms": [
+   3961.4582282404313,
+   3963.5808489916462
+  ],
+  "gap_to_quoted_ms": [
+   7.458228240431254,
+   9.580848991646235
+  ]
+ },
+ "B_koon_energy_statement": {
+  "earth-moon": {
+   "mu": 0.01215058560962404,
+   "v_unit_kms": 1.0245452786947649,
+   "L1": {
+    "C": 3.18834111774924,
+    "dv_min_ms": 3090.0258993128036,
+    "dv_max_over_angle_ms": 3090.0264213247087,
+    "best_angle_deg": 89.50975306104667
+   },
+   "L2": {
+    "C": 3.1721604609685277,
+    "dv_min_ms": 3090.8080847064903,
+    "dv_max_over_angle_ms": 3090.808606680789,
+    "best_angle_deg": 89.50975306104667
+   }
+  },
+  "sun-earth (Earth only)": {
+   "mu": 3.0034773135049e-06,
+   "v_unit_kms": 29.784736560620665,
+   "L1": {
+    "C": 3.000890693180846,
+    "dv_min_ms": 3189.2559244968184,
+    "dv_max_over_angle_ms": 3189.256158988166,
+    "best_angle_deg": 90.00327948642148
+   },
+   "L2": {
+    "C": 3.000886688503909,
+    "dv_min_ms": 3189.417816256558,
+    "dv_max_over_angle_ms": 3189.4180507444453,
+    "best_angle_deg": 90.00327948642148
+   },
+   "extra_over_earth_moon_L1_ms": 99.23002518401472,
+   "extra_over_earth_moon_L2_ms": 98.60973155006786
+  },
+  "sun-earth (JPL mu, Earth+Moon)": {
+   "mu": 3.0542e-06,
+   "v_unit_kms": 29.784737110698483,
+   "L1": {
+    "C": 3.0009006366057274,
+    "dv_min_ms": 3216.2666743150403,
+    "dv_max_over_angle_ms": 3216.266906846731,
+    "best_angle_deg": 90.00304997922332
+   },
+   "L2": {
+    "C": 3.0008965642974172,
+    "dv_min_ms": 3216.4299243694536,
+    "dv_max_over_angle_ms": 3216.430156897714,
+    "best_angle_deg": 90.00304997922332
+   },
+   "extra_over_earth_moon_L1_ms": 126.24077500223666,
+   "extra_over_earth_moon_L2_ms": 125.62183966296334
+  },
+  "two_body_apogee_reading": {
+   "earth-moon L1": {
+    "distance_km": 326380.85945523356,
+    "dv_ms": 3115.0909312436747
+   },
+   "earth-moon L2": {
+    "distance_km": 448914.9095053529,
+    "dv_ms": 3144.5983113036905
+   },
+   "sun-earth L1": {
+    "distance_km": 1491550.4649592107,
+    "dv_ms": 3200.183388715244
+   },
+   "sun-earth L2": {
+    "distance_km": 1501531.2168502496,
+    "dv_ms": 3200.3436890306107
+   },
+   "sun-earth L1 minus earth-moon L2": 55.58507741155336
+  }
+ },
+ "C_bicircular_constants": {
+  "mu": 0.012150668299999999,
+  "m_s": 328900.541,
+  "a_s": 388.811143,
+  "omega_s": -0.9251959850678229,
+  "kepler_EM_rel": -1.466132770744366e-10,
+  "sun_relative_rate_from_kepler": -0.9251959865295285,
+  "sun_relative_rate_tabulated": -0.9251959850678229,
+  "t_unit_days": 4.348113050318745,
+  "t_unit_s": 375676.9675475396,
+  "v_unit_l_over_t_kms": 1.02323281224675,
+  "v_unit_sqrt_GM_over_l_kms_standard_GM": 1.0245386154840217,
+  "gm_total_table_km3s2": 402474.1062555945,
+  "gm_total_standard_km3s2": 403502.0,
+  "sun_period_days_in_rotating_frame": 29.52887871613042,
+  "v_units_rel_difference": 0.0012761545775730188
+ },
+ "D_quoted_arithmetic": {
+  "oshima_gain_ms": 200.80000000000018,
+  "total_if_18pct_of_hohmann_total_ms": 3242.2799999999997,
+  "sweetser_lower_bound_ms": 3726,
+  "loi_if_18pct_less_ms": [
+   673.8211265020216,
+   675.5616755180178
+  ],
+  "loi_if_20pct_less_ms": [
+   657.3864648800211,
+   659.084561480993
+  ],
+  "oshima_table1_circularisation_ms": 676
+ }
+}

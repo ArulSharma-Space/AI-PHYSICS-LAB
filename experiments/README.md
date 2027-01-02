@@ -19,6 +19,7 @@ script for experiment Enn is `scripts/enn_*.py`; `scripts/verify_results.py` re-
 | E09_alcubierre_energy | Alcubierre energy density, NEC sampling, total energy | 1.5 s |
 | E10_problem_checks | numerical and symbolic checks for the worked problems Q1-Q10 | 16 s |
 | E11_warp_energy_bound | theorem T01: symbolic steps, quadratures, trial shapes, sharpness | 2 s |
+| E16_transfer_benchmark_checks | our own checks of numbers quoted by the Earth-Moon transfer benchmarks: patched-conic Hohmann, Koon et al.'s energy statement, bicircular constants, quoted savings (PHY-C32..C35) | 1 s |
 | E15b_closest_approach_audit | E04's sampled closest approaches against refined ones, all four E04 comparison sets, 800 orbits (PHY-X13) | 11 s |
 | E15_sun_earth_L2_past_stall | the Sun-Earth L2 Lyapunov family past E04's stall, against all 332 JPL orbits with C < 2.99975; why E04 stalled; figure (PHY-C29..C31) | 5 min |
 | E14_regularized_stability | the 52 near-Moon L2 Lyapunov stability indices with the regularised integrator alone (third method), and why the near-Moon crossing cannot give them (PHY-C27, C28) | 40 s |

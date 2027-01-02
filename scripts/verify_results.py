@@ -298,6 +298,35 @@ def main():
               "E04_lyapunov_sun-earth_L2", "E04_lyapunov_L1", "E04_lyapunov_L2", "E04_lyapunov_sun-earth_L1"))
           and em2["n_inside_radius_refined"] == 52 and s["E12_bin_changes"] == 0)
 
+    # ---------------------------------------------------------------- Earth-Moon transfer benchmarks (E16)
+    s = load("E16_transfer_benchmark_checks", "summary.json")
+    A, B, Cc, Dq = s["A_hohmann"], s["B_koon_energy_statement"], s["C_bicircular_constants"], s["D_quoted_arithmetic"]
+    hs = [v for k, v in A.items() if k.startswith("v_moon")]
+    check("PHY-C32", "patched-conic Hohmann: 3139.7 + 821.7..823.9 = 3961.5..3963.6 m/s, 4.98 days; 7.5..9.6 m/s above 3954",
+          all(abs(h["dv_tli_ms"] - 3139.7) < 0.05 and abs(h["tof_days"] - 4.98) < 0.005 for h in hs)
+          and abs(min(h["dv_loi_ms"] for h in hs) - 821.7) < 0.05 and abs(max(h["dv_loi_ms"] for h in hs) - 823.9) < 0.05
+          and abs(A["range_total_ms"][0] - 3961.5) < 0.05 and abs(A["range_total_ms"][1] - 3963.6) < 0.05
+          and abs(A["gap_to_quoted_ms"][0] - 7.5) < 0.05 and abs(A["gap_to_quoted_ms"][1] - 9.6) < 0.05)
+    em, se, tb = B["earth-moon"], B["sun-earth (Earth only)"], B["two_body_apogee_reading"]
+    check("PHY-C33", "Koon's 3150 m/s / +50 m/s: two-body 3115.1, 3144.6, 3200.2 (+55.6); Jacobi 3090.0, 3090.8, 3189.3 (+99)",
+          abs(tb["earth-moon L1"]["dv_ms"] - 3115.1) < 0.05 and abs(tb["earth-moon L2"]["dv_ms"] - 3144.6) < 0.05
+          and abs(tb["sun-earth L1"]["dv_ms"] - 3200.2) < 0.05 and abs(tb["sun-earth L1 minus earth-moon L2"] - 55.6) < 0.05
+          and abs(em["L1"]["dv_min_ms"] - 3090.0) < 0.05 and abs(em["L2"]["dv_min_ms"] - 3090.8) < 0.05
+          and abs(se["L1"]["dv_min_ms"] - 3189.3) < 0.05 and abs(se["extra_over_earth_moon_L1_ms"] - 99) < 0.5
+          and abs(B["sun-earth (JPL mu, Earth+Moon)"]["L1"]["dv_min_ms"] - 3216.3) < 0.05
+          and abs(B["sun-earth (JPL mu, Earth+Moon)"]["extra_over_earth_moon_L1_ms"] - 126) < 0.5)
+    check("PHY-C34", "bicircular constants: mu 0.0121506683, m_s 328900.541, a_s 388.811143, omega_s -0.925195985; Kepler 1.5e-10 / 1.6e-9; units differ 0.128 %",
+          abs(Cc["mu"] - 0.0121506683) < 5e-11 and abs(Cc["m_s"] - 328900.541) < 5e-4 and abs(Cc["a_s"] - 388.811143) < 5e-7
+          and abs(Cc["omega_s"] + 0.925195985) < 5e-10 and abs(Cc["t_unit_days"] - 4.34811305) < 5e-9
+          and abs(Cc["kepler_EM_rel"]) <= 1.5e-10
+          and abs(Cc["sun_relative_rate_from_kepler"] - Cc["sun_relative_rate_tabulated"]) / abs(Cc["omega_s"]) <= 1.6e-9
+          and abs(Cc["v_units_rel_difference"] - 0.00128) < 5e-6 and abs(3900 * Cc["v_units_rel_difference"] - 5.0) < 0.05
+          and abs(Cc["v_unit_l_over_t_kms"] - 1.0232328) < 5e-8 and abs(Cc["v_unit_sqrt_GM_over_l_kms_standard_GM"] - 1.0245386) < 5e-8)
+    check("PHY-C35", "18 % of the total would be 3242 m/s (< 3726); 18 % off the insertion burn gives 674..676 m/s (Oshima: 676)",
+          abs(Dq["total_if_18pct_of_hohmann_total_ms"] - 3242.3) < 0.05 and Dq["total_if_18pct_of_hohmann_total_ms"] < 3726
+          and abs(Dq["loi_if_18pct_less_ms"][0] - 674) < 0.5 and abs(Dq["loi_if_18pct_less_ms"][1] - 676) < 0.5
+          and abs(Dq["oshima_gain_ms"] - 200.8) < 1e-6)
+
     width = max(len(c[1]) for c in checks)
     for claim, desc, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {claim:8s} {desc}")

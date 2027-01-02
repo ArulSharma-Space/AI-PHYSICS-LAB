@@ -72,14 +72,19 @@
   url: https://ui.adsabs.harvard.edu/abs/1980CeMec..22..241R/abstract
   grade: LOCATED
 - id: S-ITN-14
-  cite: "E. A. Belbruno, J. K. Miller, Sun-perturbed Earth-to-Moon transfers with ballistic capture, J. Guidance, Control, and Dynamics (1993)"
-  url: https://ntrs.nasa.gov/citations/19930057901
-  grade: LOCATED
+  cite: "E. A. Belbruno, J. K. Miller, Sun-perturbed Earth-to-Moon transfers with ballistic capture, J. Guidance, Control, and Dynamics 16(4), 770-775 (1993), doi:10.2514/3.21079"
+  url: "https://ntrs.nasa.gov/citations/19930057901"
+  grade: "LOCATED (NASA NTRS record with abstract, opened 2027-01-02 through an automated fetch; no full text there). Pages and DOI as given in the reference lists of S-ITN-15 and S-ITN-30."
+  checked: "Abstract: low-energy transfer with ballistic capture using the Earth, Moon and Sun in three dimensions ('weak stability boundaries'); about 18 percent less Delta-V than a Hohmann transfer to enter lunar circular orbit; used by Hiten (arrival 2 Oct 1991); applied to the Lunar Observer mission. S-ITN-30 (Table 1) lists it as 3838 m/s and 160 days. See literature/EARTH_MOON_TRANSFER_BENCHMARKS.md for what the 18 percent most likely refers to."
   note: "The Hiten rescue trajectory; weak stability boundary."
+
 - id: S-ITN-15
-  cite: "W. S. Koon, M. W. Lo, J. E. Marsden, S. D. Ross, Low energy transfer to the Moon, Celestial Mechanics and Dynamical Astronomy 81 (2001)"
+  cite: "W. S. Koon, M. W. Lo, J. E. Marsden, S. D. Ross, Low energy transfer to the Moon, Celestial Mechanics and Dynamical Astronomy 81, 63-73 (2001)"
   doi: 10.1023/A:1013359120468
-  grade: LOCATED
+  url: "https://rossaoe.s4.es.cloud.vt.edu/papers/low_energy_moon_2001.pdf"
+  grade: "OPENED (author's PDF, all 10 pages, 2027-01-02)"
+  checked: "Two coupled planar CR3BPs (Sun-Earth, Earth-Moon) glued on a Poincare section x = const through the Earth (Sun-Earth frame); final trajectory in the planar bicircular model, JPL-ephemeris correction left to a future paper. 200 km circular Earth orbit; ballistic capture (enter the Moon's 20,000 km sphere of influence, at least one revolution) with zero capture Delta-V; 34 m/s mid-course burn at the patch point; on-board fuel about 20 percent below a Hohmann transfer (Sec. 3.5). Sec. 3.6: about 3150 m/s from a 200 km orbit to reach the Earth-Moon L1/L2, another 50 m/s for the Sun-Earth L1/L2 (checked in E16). No mass ratios, total Delta-V or flight time given."
+
 - id: S-ITN-16
   cite: "E. Canalias, J. J. Masdemont, Homoclinic and heteroclinic transfer trajectories between planar Lyapunov orbits in the Sun-Earth and Earth-Moon systems, Discrete Contin. Dyn. Syst. (2006)"
   url: https://portal.mardi4nfdi.de/wiki/Publication:2496404
@@ -154,13 +159,20 @@
     from the Sun-Earth line; catalogue of 27 Jul 2012; 12 objects below 500 m/s (2006 RH120 best at 58 m/s).
     Volume 116 from memory.
 - id: S-ITN-29
-  cite: "F. Topputo, On optimal two-impulse Earth-Moon transfers in a four-body model, Celest. Mech. Dyn. Astron. (2013)"
-  grade: "UNVERIFIED (identified as the benchmark on 2026-12-30; title and journal from memory, not opened)"
-  note: "Benchmark for the Earth-Moon transfer track (roadmap day 8 opens it)."
+  cite: "F. Topputo, On optimal two-impulse Earth-Moon transfers in a four-body model, Celest. Mech. Dyn. Astron. 117, 279-313 (2013)"
+  doi: 10.1007/s10569-013-9513-8
+  url: "https://link.springer.com/article/10.1007/s10569-013-9513-8"
+  grade: "LOCATED (publisher's page with abstract, footnotes and references, 2027-01-02, through an automated fetch; body paywalled; the Politecnico di Milano copy, re.public.polimi.it/handle/11311/746573, is restricted access). Volume and pages confirmed by S-ITN-30's reference list."
+  checked: "Footnote: 3.986e5 and 4.902e3 km^3/s^2 (Earth, Moon) for patched conics. Model, orbits and cost as described by S-ITN-30 (planar bicircular four-body problem; 167 km circular Earth orbit to 100 km circular Moon orbit; two tangential impulses; flight time up to 100 days). NOT seen: Table 3 (constants), the Pareto front, the minimum. Second-hand values: Hohmann 3954 m/s, 5 days (S-ITN-30 Table 1 and S-ITN-34); fastest two-impulse 3944.8 m/s in 4.6 days (S-ITN-34); minimum close to 3769 m/s at about 83 days (S-ITN-30 Sec. 6.2.1)."
+  note: "Benchmark for the Earth-Moon transfer track (blocks 2-3). Open question OQ-07: the velocity unit of its Table 3."
+
 - id: S-ITN-30
-  cite: "K. Oshima, F. Topputo, T. Yanao, Low-energy transfers to the Moon with long transfer time, Celest. Mech. Dyn. Astron. (2019)"
-  grade: "UNVERIFIED (identified on 2026-12-30; title and journal from memory, not opened)"
-  note: "Reported lower-cost long transfers than the 2013 benchmark; roadmap day 8."
+  cite: "K. Oshima, F. Topputo, T. Yanao, Low-energy transfers to the Moon with long transfer time, Celest. Mech. Dyn. Astron. 131(1), article 4 (2019)"
+  doi: 10.1007/s10569-019-9883-7
+  url: "https://re.public.polimi.it/bitstream/11311/1073952/4/OSHIK_OA_01-19.pdf"
+  grade: "OPENED (accepted manuscript, post-peer-review and pre-copyedit, 2027-01-02; the published version may differ in layout and small details)"
+  checked: "Planar bicircular four-body problem with the constants of Topputo 2013's Table 3; Omega3 includes mu(1-mu)/2. 167 km circular Earth orbit to 100 km circular Moon orbit, tangential impulses, Delta-v = Delta-v_i + Delta-v_f, flight time up to 200 days. Grid search (373 x 500 x 500) plus direct transcription and multiple shooting (fmincon, constraint tolerance 1e-10; RK7(8), tolerances 1e-12). Minimum 3753.2 m/s in 182.9 days (Sec. 6.2.4); Pareto samples 3769.4 (82.7 d), 3764.2 (92.5 d), 3756.3 (138.3 d); without lunar gravity assist 3908.0 (70.0 d), 3856.4 (80.1 d), 3831.5 (90.0 d), 3824.5 (110.0 d). Table 1: 47 earlier values. Maximum gain over Hohmann about 200 m/s (3954 - 3753.2 = 200.8, checked in E16)."
+  note: "The current record for two-impulse transfers in this model, as far as checked on day 8 (newer papers: day 20)."
 
 - id: S-ITN-31
   cite: "T. Levi-Civita, Sur la regularisation du probleme des trois corps, Acta Mathematica 42 (1920) 99-144"
@@ -176,6 +188,27 @@
   cite: "V. Szebehely, Theory of Orbits: The Restricted Problem of Three Bodies, Academic Press (1967), ch. 3"
   grade: "UNVERIFIED (from memory, not opened)"
   note: "Regularisation of the restricted problem at either primary."
+
+- id: S-ITN-34
+  cite: "A. K. de Almeida Junior, H. Johnston, C. Leake, D. Mortari, Fast 2-impulse non-Keplerian orbit-transfer using the Theory of Functional Connections, arXiv:2102.11837 (2021)"
+  url: "https://ar5iv.labs.arxiv.org/html/2102.11837"
+  grade: "OPENED (ar5iv HTML, 2027-01-02, through an automated fetch; publication year inferred from the arXiv number)"
+  checked: "Table 1: bicircular-model constants in SI units, attributed to Simo et al. 1995 (S-ITN-35): R = 3.84405e8 m, R_s = 1.49460947424915e11 m, mu1 = 3.975837768911438e14, mu2 = 4.890329364450684e12, mu_s = 1.3237395128595653e20 m^3/s^2, omega = 2.66186135e-6 /s, omega_s = -2.462743433827215e-6 /s, radii 6378 and 1738 km; 167 km and 100 km orbits. Quotes Topputo 2013: Hohmann 3954 m/s, 5 days; bicircular 3944.8 m/s, 4.6 days. Derived dimensionless constants in E16 (part C)."
+
+- id: S-ITN-35
+  cite: "C. Simo, G. Gomez, A. Jorba, J. Masdemont, The bicircular model near the triangular libration points of the RTBP, in: From Newton to Chaos, Plenum (1995)"
+  grade: "UNVERIFIED (not opened; cited as the source of the bicircular constants by S-ITN-34 and S-ITN-36; title and book from memory)"
+
+- id: S-ITN-36
+  cite: "On optimal three-impulse Earth-Moon transfers in a four-body model, Celest. Mech. Dyn. Astron. (2024), doi:10.1007/s10569-024-10193-4"
+  url: "https://link.springer.com/article/10.1007/s10569-024-10193-4"
+  grade: "LOCATED (publisher's page seen only through an automated summary, 2027-01-02; authors not checked; the Politecnico di Milano copy is filed under G. Grossi)"
+  checked: "Three-impulse follow-up to Topputo 2013 in the planar bicircular model; constants attributed to Simo et al. 1995; describes Topputo 2013's database as almost 280,000 solutions with flight times under 100 days. To open properly on roadmap day 20."
+
+- id: S-ITN-37
+  cite: "T. H. Sweetser, An estimate of the global minimum Delta-v needed for Earth-Moon transfer, Adv. Astronaut. Sci. 75, 111-120 (1991)"
+  grade: "UNVERIFIED (not opened; reference and the value 3726 m/s from S-ITN-30's Table 1 and reference list)"
+  note: "Three-body (Jacobi-energy) estimate of the minimum two-impulse cost; not a bound for the four-body problem, where the Jacobi energy is not conserved."
 
 # ===================================================================== N-body / Arnold diffusion
 - id: S-NB-01
