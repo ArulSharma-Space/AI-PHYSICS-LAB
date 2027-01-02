@@ -162,6 +162,21 @@
   grade: "UNVERIFIED (identified on 2026-12-30; title and journal from memory, not opened)"
   note: "Reported lower-cost long transfers than the 2013 benchmark; roadmap day 8."
 
+- id: S-ITN-31
+  cite: "T. Levi-Civita, Sur la regularisation du probleme des trois corps, Acta Mathematica 42 (1920) 99-144"
+  grade: "UNVERIFIED (from memory, not opened; vol./pages from memory, not checked)"
+  note: "The planar regularisation z = u^2 used in cr3bp/regularize.py (E13, roadmap day 5)."
+
+- id: S-ITN-32
+  cite: "E. L. Stiefel, G. Scheifele, Linear and Regular Celestial Mechanics, Springer (1971)"
+  grade: "UNVERIFIED (from memory, not opened)"
+  note: "Canonical form of the Levi-Civita transformation and the Poincare time transformation K = |u|^2 (H - h)."
+
+- id: S-ITN-33
+  cite: "V. Szebehely, Theory of Orbits: The Restricted Problem of Three Bodies, Academic Press (1967), ch. 3"
+  grade: "UNVERIFIED (from memory, not opened)"
+  note: "Regularisation of the restricted problem at either primary."
+
 # ===================================================================== N-body / Arnold diffusion
 - id: S-NB-01
   cite: "V. I. Arnold, Instability of dynamical systems with several degrees of freedom, Dokl. Akad. Nauk SSSR (1964)"

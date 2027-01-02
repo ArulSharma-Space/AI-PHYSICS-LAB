@@ -223,6 +223,28 @@ def main():
     check("PHY-C25", f"evidence: log-log correlation of JPL's deviation with |M_listed| = {corr:.2f} >= 0.95; "
           "JPL inside our listed spread for 33/52", corr >= 0.95 and ins["jpl_within_listed_spread"] == 33)
 
+    # ---------------------------------------------------------------- Levi-Civita regularisation (E13)
+    s = load("E13_regularization_tests", "summary.json")
+    tr = s["transformations"]
+    check("PHY-C26", "transformations: round trip <= 1e-14 and K <= 4e-14 at 2000 random states",
+          max(tr["k1"]["round_trip_max"], tr["k2"]["round_trip_max"]) <= 1e-14
+          and max(tr["k1"]["K_max"], tr["k2"]["K_max"]) <= 4e-14)
+    fr = load("E13_regularization_tests", "family_rows.json")
+    far = [r for rows in fr.values() for r in rows if min(r["min_r1"], r["min_r2"]) > 0.05]
+    check("PHY-C26", f"{len(far)} orbits >= 19,500 km from both primaries: state <= 1.6e-12, STM <= 1.4e-10 vs plain",
+          len(far) == 26 and max(r[f"k{k}"]["state_diff"] for r in far for k in (1, 2)) <= 1.6e-12
+          and max(r[f"k{k}"]["stm_rel_diff"] for r in far for k in (1, 2)) <= 1.4e-10)
+    nc = s["near_collision"]
+    check("PHY-C26", "pericentres 390 km .. 0.39 m: dC <= 1.6 ulp(2 Omega), tolerance change <= 7.0e-13, round trip <= 6.6e-14, <= 31 steps",
+          len(nc) == 4 and all(abs(r["lc"]["C_end_minus_C"]) <= 1.6 * r["ulp_of_2_Omega"]
+                               and max(r["lc"]["tol_change_from_pericentre"], r["lc"]["tol_change_through_pericentre"]) <= 7.0e-13
+                               and r["lc"]["round_trip_through_pericentre"] <= 6.6e-14
+                               and r["lc"]["steps_through_pericentre"] <= 31 for r in nc))
+    check("PHY-C26", "plain DOP853 for comparison: dC 9.5e-2 at 39 m and 1.3e4 at 0.39 m; 39 m pass-through fails",
+          abs(nc[2]["plain"]["C_end_minus_C"]) > 0.09 and abs(nc[3]["plain"]["C_end_minus_C"]) > 1e4
+          and "through_pericentre_failed" in nc[2]["plain"])
+    check("PHY-C26", "exact collision: out and back to 2.8e-17", s["collision"]["return_error"] <= 3e-17)
+
     width = max(len(c[1]) for c in checks)
     for claim, desc, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {claim:8s} {desc}")

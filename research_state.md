@@ -18,6 +18,9 @@ Last updated: 2027-01-02.
   likely cause JPL computing at the near-Moon crossing (PHY-C25, CONJECTURE). The reversing-symmetry formula
   is NOT a good third method here (7e-7): its half-period matrix ends at the near crossing. PHY-C07 itself
   stays UNVERIFIED until day 6 (third method: regularised integration). Corrected PHY-X12 (distance range).
+- **Regularisation (2 Jan, E13):** `cr3bp/regularize.py` (Levi-Civita at either primary; physical STM at
+  fixed time). Validated: agrees with the plain integrator away from the primaries, accurate through
+  pericentres down to 0.39 m, through an exact collision (PHY-C26).
 - **Problem set (2 Jan):** worked solutions Q1-Q10 in `problems/` (E10) and an errata of the first chat
   answers (PHY-X07..X11).
 - **Theorem T01 (2 Jan): POTENTIALLY NEW, pending expert review.** Shape-independent lower bound on the
@@ -29,9 +32,9 @@ Last updated: 2027-01-02.
 - **Open for us:** OQ-01..06 and RQ-01..11 in `open_questions/OPEN_QUESTIONS.md`.
 
 ## Next task
-Day 5 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): Levi-Civita regularisation
-(`cr3bp/regularize.py`), then day 6 (the 52 indices with it, settling PHY-C07). Day 4 was done on 2 Jan, a
-day early, at Arul's request. Days 1 and 2 were missed (the scheduled sessions did not run). Then follow the
+Day 6 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): the 52 near-Moon stability indices
+with the regularised integrator (third method), settling PHY-C07. Days 4 and 5 were done on 2 Jan, early,
+at Arul's request. Days 1 and 2 were missed (the scheduled sessions did not run). Then follow the
 roadmap one day at a time.
 
 ## Practical notes for the next session
@@ -46,6 +49,11 @@ roadmap one day at a time.
 - arXiv PDFs may not download directly; abstract pages and ar5iv HTML can be fetched.
 - Quick experiments E10 (16 s) and E11 (under 5 s) are re-run by `./check.sh --rerun-fast`; E12 takes 2 min
   (`python3 -I scripts/e12_far_crossing_stability.py`).
+- A forward/backward "mirror" test from a symmetric state (y = vx = 0) is worthless: the two runs are
+  mirror images bit for bit whatever the error (found while writing E13). Use Jacobi, tolerance changes,
+  round trips through the pericentre.
+- Near a primary, the Jacobi constant of a double-precision state is only defined to ~ulp(2 Omega)
+  (3.7e-9 at 1e-9 from the Moon): judge conservation against that.
 - Newton from the far crossing: the residual is evaluated at the near-Moon crossing and cannot go below
   ~1e-11 (noise); stop on the step size instead (E12 `correct_C`).
 - For Planck-scale walls, write R2^2 - R1^2 as Delta (2 R1 + Delta) and use high precision (E11 lesson).

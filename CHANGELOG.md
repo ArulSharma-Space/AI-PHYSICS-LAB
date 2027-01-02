@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-02 (v0.2.2, roadmap day 5)
+- `cr3bp/regularize.py`: Levi-Civita regularisation of the planar CR3BP at either primary, in canonical form
+  with the Poincare time transformation; the physical time and the Jacobi constant are carried along, so the
+  physical state-transition matrix at fixed time comes out too. All derivatives by sympy, not by hand.
+- E13 (`scripts/e13_regularization_tests.py`) and `tests/test_regularize.py`: agreement with the plain
+  integrator away from the primaries, near-collision passes from 390 km down to 0.39 m from the Moon's
+  centre (the plain integrator loses the Jacobi constant completely there), an exact collision (PHY-C26).
+- Sources S-ITN-31..33 (Levi-Civita 1920, Stiefel-Scheifele 1971, Szebehely 1967; UNVERIFIED, from memory).
+- Claim register 59 -> 60 entries; `verify_results.py` 59 -> 64 checks; 21 unit tests.
+
 ## 2027-01-02 (v0.2.1, roadmap day 4)
 - E12 (`scripts/e12_far_crossing_stability.py`): the stability index of the 200 sampled Earth-Moon L2
   Lyapunov orbits computed from the crossing far from the Moon. For the 52 that pass inside the Moon's

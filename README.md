@@ -34,6 +34,7 @@ complexity). Same conventions.
 | PHY-C23 | Earth-Moon L2 Lyapunov orbits that pass inside the Moon's radius: computed from the orbit's crossing *far* from the Moon, the stability index is reproducible to 1.9e-9 (JPL's and our own initial data, three tolerances, two formulas) | EXPERIMENTALLY TESTED | E12 |
 | PHY-C24 | JPL's listed stability index for those orbits differs from that value by up to 2.4e-4, and the difference shrinks steadily with the closest approach to the Moon (≤ 1.3e-8 beyond 12,000 km) | EXPERIMENTALLY TESTED | E12 ([figure](experiments/E12_far_crossing_stability/deviation_vs_distance.png)) |
 | PHY-C25 | Likely cause: those values were computed at the near-Moon crossing, where the monodromy matrix has entries up to 1e9 | CONJECTURE | E12 |
+| PHY-C26 | A Levi-Civita (regularised) integrator: matches the plain one away from the primaries, and stays accurate through passes as close as 0.39 m to the Moon's centre, where the plain integrator fails | EXPERIMENTALLY TESTED | E13, `tests/test_regularize.py` |
 | PHY-X12 | Our first write-up gave the closest approaches of those orbits as 820-880 km; the data say 824-1721 km | INCORRECT (kept on record) | `claims/claims.yaml` |
 
 Four new targets for the rest of the 90 days (cheaper Earth-Moon transfers, an updated census of easily
@@ -60,7 +61,7 @@ retrievable asteroids, proofs about the Gateway orbit, and two more theorem cand
 | PHY-L01..L05 | Literature claims we track: positive-energy subluminal shells, 5-body central configurations, warp-energy bounds | UNVERIFIED (to audit) | roadmap |
 | PHY-X01..X06 | Six mistakes in our own first runs and write-ups, found and fixed the same day | INCORRECT (kept on record) | `claims/claims.yaml` |
 
-Full register: `claims/claims.yaml` (59 entries).
+Full register: `claims/claims.yaml` (60 entries).
 
 ### Status labels
 
@@ -92,7 +93,7 @@ through GitHub issues (template "Correction").
 ├── README.md, REVIEW_GUIDE.md, CHANGELOG.md, CITATION.cff, research_state.md, requirements.txt, check.sh
 ├── cr3bp/            library: core (EOM, STM, Lagrange points), certified (interval enclosures),
 │                     periodic (correction, continuation, bifurcations), manifolds (tubes, Poincaré cuts)
-├── scripts/          one driver per experiment (e01..e12), fetch_jpl.py, verify_results.py, common.py
+├── scripts/          one driver per experiment (e01..e13), fetch_jpl.py, verify_results.py, common.py
 ├── experiments/      one folder per run: outputs, stdout, command.txt, environment.txt
 ├── data/jpl/         NASA/JPL periodic-orbit data as downloaded, with MANIFEST.json (URLs, SHA-256)
 ├── proofs/           hand proofs (collinear points; Alcubierre energy)
