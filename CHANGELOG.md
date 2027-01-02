@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-02 (v0.2.3, roadmap day 6)
+- E14 (`scripts/e14_regularized_stability.py`): the 52 near-Moon L2 Lyapunov stability indices with the
+  regularised integrator alone, starting from JPL's data: they agree with E12's two DOP853 computations to
+  9.0e-10, so three methods agree to 1.4e-9 (PHY-C27). At the near-Moon crossing a one-unit change in the
+  last digit of the state moves the index by up to 5.7e-4, with any integrator (PHY-C28). PHY-C07 is settled
+  (EXPERIMENTALLY TESTED); open question OQ-01 answered; PHY-C25 stays a CONJECTURE, with more evidence.
+- Claim register 60 -> 62 entries; `verify_results.py` 64 -> 67 checks.
+
 ## 2027-01-02 (v0.2.2, roadmap day 5)
 - `cr3bp/regularize.py`: Levi-Civita regularisation of the planar CR3BP at either primary, in canonical form
   with the Poincare time transformation; the physical time and the Jacobi constant are carried along, so the

@@ -34,6 +34,8 @@ complexity). Same conventions.
 | PHY-C23 | Earth-Moon L2 Lyapunov orbits that pass inside the Moon's radius: computed from the orbit's crossing *far* from the Moon, the stability index is reproducible to 1.9e-9 (JPL's and our own initial data, three tolerances, two formulas) | EXPERIMENTALLY TESTED | E12 |
 | PHY-C24 | JPL's listed stability index for those orbits differs from that value by up to 2.4e-4, and the difference shrinks steadily with the closest approach to the Moon (≤ 1.3e-8 beyond 12,000 km) | EXPERIMENTALLY TESTED | E12 ([figure](experiments/E12_far_crossing_stability/deviation_vs_distance.png)) |
 | PHY-C25 | Likely cause: those values were computed at the near-Moon crossing, where the monodromy matrix has entries up to 1e9 | CONJECTURE | E12 |
+| PHY-C27 | Third method (the regularised integrator alone) agrees: all three methods give the same stability index to 1.4e-9 for every one of the 52 orbits. PHY-C07 settled | EXPERIMENTALLY TESTED | E14 |
+| PHY-C28 | Why the listed crossing fails: there, changing the starting state by one unit in its last digit moves the index by up to 5.7e-4 | EXPERIMENTALLY TESTED | E14 |
 | PHY-C26 | A Levi-Civita (regularised) integrator: matches the plain one away from the primaries, and stays accurate through passes as close as 0.39 m to the Moon's centre, where the plain integrator fails | EXPERIMENTALLY TESTED | E13, `tests/test_regularize.py` |
 | PHY-X12 | Our first write-up gave the closest approaches of those orbits as 820-880 km; the data say 824-1721 km | INCORRECT (kept on record) | `claims/claims.yaml` |
 
@@ -53,7 +55,7 @@ retrievable asteroids, proofs about the Gateway orbit, and two more theorem cand
 | PHY-C10 | The 9:2 NRHO (the Gateway orbit class): perilune 2,936 km in JPL's units, 3,249 km in 384,400 km units vs 3,233 km published. The difference is the choice of units | EXPERIMENTALLY TESTED | E05, R01 §5 |
 | PHY-C11 | Conley's transit criterion: 2000/2000 random Sun-Jupiter states behave as the theorem says (C = 3.037) | EXPERIMENTALLY TESTED (of a KNOWN theorem) | E07 |
 | PHY-C12, C13 | L1 → L2 heteroclinic connections in Sun-Jupiter: KLMR's published connection (their (2,2) point at y = 0.0422) and one at the energy of the Wilczak-Zgliczyński proof, both validated by integration | EXPERIMENTALLY TESTED (existence KNOWN) | E06, E06b |
-| PHY-C07 | Stability index of L2 Lyapunov orbits passing inside the Moon | UNVERIFIED (ill-conditioned; explained by E12, section 1b; settled on roadmap day 6) | E04, E12 |
+| PHY-C07 | Stability index of L2 Lyapunov orbits passing inside the Moon: our listed-crossing values disagree with JPL's by up to 2.3e-3 | EXPERIMENTALLY TESTED (settled 2 Jan: see PHY-C23..C28, section 1b) | E04, E12, E14 |
 | PHY-C14, C15 | Figure-eight three-body choreography reproduced to 1e-12. Its stability not yet resolved | EXPERIMENTALLY TESTED / INCOMPLETE | E08 |
 | PHY-C16, C17 | Alcubierre metric: ρ = -(v²/32π)(F_y² + F_z²) for any shift profile F. Alcubierre's formula follows | PROVED (hand + computer algebra), KNOWN | E09, `proofs/alcubierre_energy.md` |
 | PHY-C18 | Null energy condition violated at sampled points (tanh wall) | EXPERIMENTALLY TESTED (general theorem KNOWN) | E09 |
@@ -61,7 +63,7 @@ retrievable asteroids, proofs about the Gateway orbit, and two more theorem cand
 | PHY-L01..L05 | Literature claims we track: positive-energy subluminal shells, 5-body central configurations, warp-energy bounds | UNVERIFIED (to audit) | roadmap |
 | PHY-X01..X06 | Six mistakes in our own first runs and write-ups, found and fixed the same day | INCORRECT (kept on record) | `claims/claims.yaml` |
 
-Full register: `claims/claims.yaml` (60 entries).
+Full register: `claims/claims.yaml` (62 entries).
 
 ### Status labels
 
@@ -93,7 +95,7 @@ through GitHub issues (template "Correction").
 ├── README.md, REVIEW_GUIDE.md, CHANGELOG.md, CITATION.cff, research_state.md, requirements.txt, check.sh
 ├── cr3bp/            library: core (EOM, STM, Lagrange points), certified (interval enclosures),
 │                     periodic (correction, continuation, bifurcations), manifolds (tubes, Poincaré cuts)
-├── scripts/          one driver per experiment (e01..e13), fetch_jpl.py, verify_results.py, common.py
+├── scripts/          one driver per experiment (e01..e14), fetch_jpl.py, verify_results.py, common.py
 ├── experiments/      one folder per run: outputs, stdout, command.txt, environment.txt
 ├── data/jpl/         NASA/JPL periodic-orbit data as downloaded, with MANIFEST.json (URLs, SHA-256)
 ├── proofs/           hand proofs (collinear points; Alcubierre energy)

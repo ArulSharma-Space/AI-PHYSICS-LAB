@@ -17,7 +17,9 @@ Last updated: 2027-01-02.
   trace); JPL's listed values differ by up to 2.4e-4, shrinking with the closest approach (PHY-C23, C24);
   likely cause JPL computing at the near-Moon crossing (PHY-C25, CONJECTURE). The reversing-symmetry formula
   is NOT a good third method here (7e-7): its half-period matrix ends at the near crossing. PHY-C07 itself
-  stays UNVERIFIED until day 6 (third method: regularised integration). Corrected PHY-X12 (distance range).
+  was settled on day 6 (E14): the regularised integrator alone agrees to 9.0e-10, three methods to 1.4e-9
+  (PHY-C27); at the near-Moon crossing a one-ulp change of the state moves the index by up to 5.7e-4
+  (PHY-C28). Corrected PHY-X12 (distance range).
 - **Regularisation (2 Jan, E13):** `cr3bp/regularize.py` (Levi-Civita at either primary; physical STM at
   fixed time). Validated: agrees with the plain integrator away from the primaries, accurate through
   pericentres down to 0.39 m, through an exact collision (PHY-C26).
@@ -32,9 +34,9 @@ Last updated: 2027-01-02.
 - **Open for us:** OQ-01..06 and RQ-01..11 in `open_questions/OPEN_QUESTIONS.md`.
 
 ## Next task
-Day 6 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): the 52 near-Moon stability indices
-with the regularised integrator (third method), settling PHY-C07. Days 4 and 5 were done on 2 Jan, early,
-at Arul's request. Days 1 and 2 were missed (the scheduled sessions did not run). Then follow the
+Day 7 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): the Sun-Earth L2 Lyapunov family past
+its stall at C = 2.998804 (PHY-C22), then the block write-up R05. Days 4-6 were done on 2 Jan, early, at
+Arul's request. Days 1 and 2 were missed (the scheduled sessions did not run). Then follow the
 roadmap one day at a time.
 
 ## Practical notes for the next session

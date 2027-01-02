@@ -43,7 +43,7 @@ has a "done when" test.
 | 3 | Sat 2 Jan | Worked solutions Q1–Q10 with checks (E10) and an errata of the first answers; theorem T01 with a review packet (E11); candidate-theorem scan (R04); roadmap version 3. | ✓ |
 | 4 | Sun 3 Jan | Far-crossing test for PHY-C07: recompute the stability index of the 52 Earth-Moon L2 Lyapunov orbits that pass inside the Moon's radius from their crossing far from the Moon (from JPL's states and from ours) and compare with JPL. | ✓ (done 2 Jan, a day early at Arul's request): E12; reproducible to 1.9e-9 from the far crossing, JPL differs by up to 2.4e-4 (PHY-C23..C25); PHY-X12 |
 | 5 | Mon 4 Jan | Levi-Civita regularisation of the planar CR3BP near each primary (`cr3bp/regularize.py`). Tests: Jacobi constant conserved, agreement with the plain integrator away from the primaries, a near-collision test orbit. | ✓ (done 2 Jan): `cr3bp/regularize.py`, E13, 6 unit tests; PHY-C26 |
-| 6 | Tue 5 Jan | Recompute the 52 stability indices with the regularised integrator (third method) and settle PHY-C07. |  |
+| 6 | Tue 5 Jan | Recompute the 52 stability indices with the regularised integrator (third method) and settle PHY-C07. | ✓ (done 2 Jan): E14; three methods agree to 1.4e-9; PHY-C07 settled (PHY-C27, C28) |
 | 7 | Wed 6 Jan | Sun-Earth L2 Lyapunov family past its stall at C = 2.998804 (PHY-C22); block write-up (report R05), claims, review. |  |
 
 **Done when:** PHY-C07 settled (three methods agree to 1e-8, or the disagreement is explained); the Sun-Earth L2 stall explained.

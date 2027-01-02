@@ -58,9 +58,9 @@
 - id: PHY-C07
   statement: "For the 52 sampled Earth-Moon L2 Lyapunov orbits whose path passes inside the Moon's radius (closest approach 824-1721 km from the centre), our stability index computed from JPL's listed crossing agrees with JPL's only to 2.3e-3 (A) / 3.3e-4 (B) relative."
   evidence: [{type: computation, path: experiments/E04_lyapunov_L2/summary.json, part: passing_inside_moon}, {type: computation, path: experiments/E12_far_crossing_stability/summary.json}]
-  status: UNVERIFIED
-  status_note: "ill-conditioned at the listed crossing: the index changes by up to 1.5% between tolerances there (E12). E12 explains the disagreement: from the crossing far from the Moon the index is reproducible to 1.9e-9 (PHY-C23), and JPL's values differ from that by up to 2.4e-4 (PHY-C24; possible cause PHY-C25). To be settled on roadmap day 6 with a third method (regularised integration)."
-  history: ["2026-12-30: UNVERIFIED", "2027-01-02: distance range corrected from '820-880 km' to '824-1721 km' (PHY-X12); E12 added; still UNVERIFIED until day 6"]
+  status: EXPERIMENTALLY TESTED
+  status_note: "settled on 2027-01-02 (roadmap day 6). The numbers in the statement are right, and the disagreement is explained: at the listed (near-Moon) crossing a double-precision state does not determine the index to better than ~1e-3, whatever the integrator (PHY-C28). From the crossing far from the Moon three methods agree to 1.35e-9 (PHY-C23, PHY-C27), and JPL's listed values differ from that by up to 2.4e-4 (PHY-C24; possible cause PHY-C25)."
+  history: ["2026-12-30: UNVERIFIED", "2027-01-02: distance range corrected from '820-880 km' to '824-1721 km' (PHY-X12); E12 added", "2027-01-02: EXPERIMENTALLY TESTED (settled with E14, roadmap day 6)"]
 
 - id: PHY-C08
   statement: "Earth-Moon L1 northern halo family from our own vertical bifurcation (C = 3.1743519541, T = 2.7429940694): 97 orbits down to C = 2.948; on the 61 JPL orbits in that range the period differs by <= 5.1e-12 relative, the initial state by <= 3.0e-12, the stability index by <= 1.8e-10 relative."
@@ -129,8 +129,22 @@
   statement: "JPL's listed stability indices for the large Earth-Moon L2 Lyapunov orbits were computed from the monodromy at the listed (near-Moon) crossing, so they carry that crossing's conditioning error."
   evidence: [{type: computation, path: experiments/E12_far_crossing_stability/rows.json}]
   status: CONJECTURE
-  status_note: "evidence for: over the 200 orbits, JPL's deviation from the far-crossing value grows with the size of the listed-crossing monodromy (correlation of the logarithms 0.96) and follows our own listed-crossing computation (figure in E12); for 33 of the 52 orbits JPL's value lies inside the spread of our listed-crossing values over five tolerances; the sign of the deviation is mixed. We have not seen JPL's procedure documented, so this is not established."
-  history: ["2027-01-02: CONJECTURE"]
+  status_note: "evidence for: over the 200 orbits, JPL's deviation from the far-crossing value grows with the size of the listed-crossing monodromy (correlation of the logarithms 0.96) and follows our own listed-crossing computation (figure in E12); for 33 of the 52 orbits JPL's value lies inside the spread of our listed-crossing values over five tolerances; the sign of the deviation is mixed; and a change of one unit in the last place of the listed state already moves the listed-crossing index by 1.9e-5 to 5.7e-4 (E14), the size of JPL's deviations. We have not seen JPL's procedure documented, so this is not established."
+  history: ["2027-01-02: CONJECTURE", "2027-01-02: E14 evidence added; still CONJECTURE"]
+
+- id: PHY-C27
+  statement: "Third method for the 52 orbits of PHY-C07: with the regularised integrator alone (JPL's listed state carried to the far crossing, Newton at JPL's Jacobi constant with the regularised state-transition matrix, monodromy from there), the stability indices agree with E12's two DOP853 values to <= 9.0e-10 (JPL's data) and <= 7.4e-10 (our family); the corrected far-crossing states agree to 1.7e-14 and the periods to 3.3e-14 relative. The three methods agree to 1.35e-9 relative for every orbit; the regularised values change by <= 8.4e-11 between tolerances 1e-12 and 1e-13."
+  evidence: [{type: computation, path: experiments/E14_regularized_stability/summary.json}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "meets the roadmap's test for block 1 (three methods agree to 1e-8). The values are in experiments/E14_regularized_stability/rows.json (key lc_far_1e-13)."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E14, roadmap day 6)"]
+
+- id: PHY-C28
+  statement: "At the near-Moon crossing a double-precision state does not determine the stability index of these orbits. With the regularised integrator at tolerance 1e-13, four starting states (JPL's listed state; our own near-crossing state, which differs from JPL's by at most 7.8e-10; JPL's state with x, or with vy, changed by one unit in the last place) give indices that spread by up to 3.2e-3 relative (median 3.6e-4); a one-unit change in the last place alone moves the index by 1.9e-5 to 5.7e-4. From the far crossing the same integrator changes by <= 8.4e-11 between tolerances."
+  evidence: [{type: computation, path: experiments/E14_regularized_stability/summary.json, part: near_spread_rel}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "so the 1% scatter in E04 came from the starting state and the integration error at the pericentre together, not from the eigenvalue solver; any computation started at the near-Moon crossing in double precision inherits it. (The textbook remedy, used here, is to start from a point of the orbit where the state-transition matrix is well conditioned.)"
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E14)"]
 
 - id: PHY-C26
   statement: "Our Levi-Civita integrator for the planar CR3BP (cr3bp/regularize.py; regularisation at either primary, fictitious time, physical time and Jacobi constant carried along, physical state-transition matrix at fixed time) passes these tests at tolerance 1e-13 (Earth-Moon): transformations and K = 0 to 3.8e-14 at 2000 random states; on 26 JPL L1/L3 Lyapunov orbits that stay 19,500 km or more from both primaries it agrees with the plain integrator to 1.6e-12 in the state after one period and 1.4e-10 in the state-transition matrix; through pericentres from 390 km down to 0.39 m from the Moon's centre it keeps the Jacobi constant to within 1.6 units in the last place of 2 Omega at the pericentre, changes by at most 7.0e-13 between tolerances 1e-12 and 1e-13, and returns from a round trip through the pericentre to 6.6e-14, in at most 31 steps; it integrates through an exact collision and back to 2.8e-17."

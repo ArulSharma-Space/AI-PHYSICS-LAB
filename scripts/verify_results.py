@@ -245,6 +245,17 @@ def main():
           and "through_pericentre_failed" in nc[2]["plain"])
     check("PHY-C26", "exact collision: out and back to 2.8e-17", s["collision"]["return_error"] <= 3e-17)
 
+    # ---------------------------------------------------------------- third method (E14)
+    s = load("E14_regularized_stability", "summary.json")
+    check("PHY-C27", "52 orbits: regularised vs DOP853 <= 9.0e-10 (JPL data) and 7.4e-10 (ours); three methods within 1.35e-9",
+          s["n"] == 52 and s["lc_vs_E12_A_far_rel"]["max"] <= 9.0e-10 and s["lc_vs_E12_B_far_rel"]["max"] <= 7.4e-10
+          and s["three_methods_max_rel_spread"] <= 1.35e-9 and s["lc_state_vs_E12_A_far"]["max"] <= 1.8e-14
+          and s["lc_tol_change_rel"]["max"] <= 8.4e-11)
+    check("PHY-C28", "near-Moon crossing: spread up to 3.2e-3 over four starting states; one ulp moves it 1.9e-5..5.7e-4",
+          3.1e-3 <= s["near_spread_rel"]["max"] <= 3.3e-3 and s["one_ulp_change_rel"]["min"] >= 1.9e-5
+          and s["one_ulp_change_rel"]["max"] <= 5.7e-4 and s["near_state_ours_minus_jpl_max_abs"]["max"] <= 7.8e-10)
+    check("PHY-C07", "settled: E14 JPL-vs-far deviation reproduces E12's (<= 2.4e-4)", s["jpl_vs_lc_far_rel"]["max"] <= 2.4e-4)
+
     width = max(len(c[1]) for c in checks)
     for claim, desc, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {claim:8s} {desc}")
