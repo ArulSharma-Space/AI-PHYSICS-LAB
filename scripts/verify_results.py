@@ -327,6 +327,37 @@ def main():
           and abs(Dq["loi_if_18pct_less_ms"][0] - 674) < 0.5 and abs(Dq["loi_if_18pct_less_ms"][1] - 676) < 0.5
           and abs(Dq["oshima_gain_ms"] - 200.8) < 1e-6)
 
+    # ---------------------------------------------------------------- bicircular model validation (E17)
+    s = load("E17_bcr4bp_validation", "summary.json")
+    ns, vi, eb, dv, sc = (s["no_sun_vs_cr3bp"], s["vs_inertial_formulation"], s["energy_balance"],
+                          s["derivatives_vs_40_digits"], s["scales"])
+    c = s["constants"]
+    # independent recomputation of the exact near-side tidal value from the constants
+    exact = {r: c["m_s"] / c["a_s"] ** 2 * ((1 - r / c["a_s"]) ** -2 - 1) for r in (1.0, 1.5, 3.89)}
+    check("PHY-C36", "four-body model: no Sun = CR3BP to 1.2e-9; inertial form 6.8e-10 (47/50); energy balance 5.9e-12 (18/20), x15/decade; derivatives; tidal exact to 3.4e-13",
+          ns["n"] == 50 and ns["max_err"] <= 1.2e-9 and ns["median_err"] <= 7.2e-13
+          and vi["n"] == 50 and vi["n_outside_bodies"] == 47 and vi["max_err_outside_bodies"] <= 6.8e-10
+          and vi["passing_inside_earth_km"] == [2941, 3338, 4080] and vi["max_err_passing_inside"] <= 8.4e-8
+          and s["energy_balance_n"] == 20 and s["energy_balance_n_outside_bodies"] == 18
+          and eb["1e-13"]["max_outside_bodies"] <= 5.9e-12 and eb["1e-12"]["max_outside_bodies"] <= 8.6e-11
+          and eb["1e-11"]["max_outside_bodies"] <= 1.3e-9
+          and eb["1e-11"]["max_outside_bodies"] / eb["1e-12"]["max_outside_bodies"] >= 10
+          and eb["1e-12"]["max_outside_bodies"] / eb["1e-13"]["max_outside_bodies"] >= 10
+          and s["energy_balance_dJ4_range"][0] >= 2.7e-4 and s["energy_balance_dJ4_range"][1] <= 7.4
+          and dv["grad"] <= 1.0e-15 and dv["hess"] <= 4.5e-16 and dv["dt_rel"] <= 2.2e-15 and dv["stm_rel"] <= 5.3e-10
+          and sc["sun_tidal_accel_max"]["r=0.0"] <= 8.9e-16
+          and all(abs(sc["sun_tidal_accel_max"][f"r={r}"] - exact[r]) / exact[r] <= 3.4e-13 for r in exact)
+          and sc["tidal_max_rel_diff_vs_exact"] <= 3.4e-13)
+    jc = sc["jacobi_change_100_days"]
+    acc = 384405e3 / (c.get("t_unit_s", 4.34811305 * 86400)) ** 2        # l/t^2 in m/s^2
+    tid1 = sc["sun_tidal_accel_max"]["r=1.0"] * acc
+    check("PHY-C37", "Sun changes C: median |dC| 0.040 in 100 days (26/200 kept; 3.2e-4..1.19); no Sun 1.9e-10; two forms agree 4.9e-9; tidal 3.06e-5 m/s^2 = 1.14 %",
+          jc["n_started"] == 200 and jc["n_kept"] == 26 and abs(jc["with_sun_median_abs"] - 0.040) < 5e-4
+          and jc["with_sun_min_abs"] >= 3.2e-4 and jc["with_sun_max_abs"] <= 1.19
+          and jc["without_sun_max_abs"] <= 1.9e-10 and jc["rotating_vs_inertial_max_abs_diff"] <= 4.9e-9
+          and abs(tid1 - 3.06e-5) < 5e-8 and abs(tid1 / ((1 - c["mu"]) * acc) - 0.0114) < 5e-5
+          and abs((1 - c["mu"]) * acc - 2.69e-3) < 5e-6)
+
     width = max(len(c[1]) for c in checks)
     for claim, desc, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {claim:8s} {desc}")

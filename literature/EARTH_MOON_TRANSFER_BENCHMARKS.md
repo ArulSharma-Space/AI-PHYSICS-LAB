@@ -1,4 +1,4 @@
-# Earth-Moon transfer benchmarks (roadmap day 8)
+# Earth-Moon transfer benchmarks (roadmap days 8 and 9)
 
 Date: 2027-01-02. Blocks 2 and 3 of the roadmap try to find two-impulse Earth-Moon transfers that are cheaper
 than the published ones. This note records, for the four benchmark papers, what each one computed: the
@@ -93,3 +93,34 @@ settle it without Table 3 itself (open question OQ-07).
 - **Still to open:** Topputo 2013's Table 3 and its Pareto front; Belbruno and Miller's full text; papers
   since 2019 (day 20), including the 2024 three-impulse follow-up. Three impulses can beat two, so any
   comparison must say which class it is in.
+
+## 5. Our implementation of the model (day 9, E17)
+
+`cr3bp/bcr4bp.py` implements the planar bicircular restricted four-body problem with the constants of
+section 2: the equations of motion, their state-transition matrix, the benchmark's departure and arrival
+conditions (Oshima et al. 2019, eqs. 10-14) and both velocity units. Conventions: the Earth-Moon rotating frame
+of `cr3bp/core.py`; the Sun at angle θ0 + ω_s t; Ω3 includes μ(1-μ)/2, so the benchmark's C is ours plus
+μ(1-μ). C is not conserved; J4 = 2Ω4 - v^2 changes at the rate 2∂Ω4/∂t instead.
+
+How we checked it (E17, `scripts/e17_bcr4bp_validation.py`, 18 s; 10 unit tests in `tests/test_bcr4bp.py`),
+each time against a second computation that does not share the code being tested:
+
+| test | against | result |
+|---|---|---|
+| the Sun's mass set to zero, 50 random trajectories, one sidereal month | the CR3BP integrator of `cr3bp/core.py` (matched to JPL in E01-E15) | 1.2e-9 at worst, median 7.2e-13 |
+| with the Sun, 50 random trajectories, one month | the same forces written independently in a non-rotating frame, integrated separately and rotated back | 6.8e-10 on the 47 that stay outside the Earth and the Moon; 8.4e-8 on 3 that pass inside the Earth (2,941-4,080 km from its centre) |
+| energy balance, 20 trajectories, one month | dJ4/dt = 2∂Ω4/∂t integrated alongside | 1.3e-9, 8.6e-11, 5.9e-12 at tolerances 1e-11, 1e-12, 1e-13 (18 outside both bodies); J4 itself changes by up to 7.4 |
+| gradient, Hessian, ∂Ω4/∂t | 40-digit arithmetic (mpmath) | 1.0e-15, 4.5e-16 absolute; 2.2e-15 relative |
+| state-transition matrix | central differences of the flow | 5.3e-10 relative |
+| the Sun's net acceleration | zero at the barycentre; exact near-side value (m_s/a_s^2)((1 - r/a_s)^-2 - 1) | 8.9e-16; 3.4e-13 relative at r = 1, 1.5, 3.89 |
+
+The constants give a synodic month of 29.529 days, a sidereal month of 27.320 days and a year of 365.221
+days. At one length unit from the barycentre the Sun's tidal acceleration is at most 3.06e-5 m/s^2, 1.14 %
+of the Earth's pull there, and on free trajectories it changes C by a median 0.040 in 100 days
+(PHY-C37). That the Sun changes the three-body energy, and that low-energy transfers use it, is known
+(Belbruno and Miller 1993; Koon et al. 2001); E17 only sizes it in this model.
+
+One weakness found and fixed before publishing: the first version of ∂Ω4/∂t lost up to 1e-10 (relative)
+to cancellation (two terms near 2 leave about 0.01, and the naive form also cancels a_s^2 terms). It is now
+evaluated without cancellation (see the function's comment); this matters only for the energy-balance
+test, not for the equations of motion.

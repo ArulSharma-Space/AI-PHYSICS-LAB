@@ -203,6 +203,20 @@
   status_note: "our reading of the abstract (S-ITN-14; full text not seen). For it: 82 percent of the 3954 m/s Hohmann total would be 3242 m/s, far below every published two-impulse value (lowest 3753.2 m/s) and below Sweetser's three-body estimate (3726 m/s); 82 percent of our Hohmann insertion burn (PHY-C32) is 674-676 m/s, the 676 m/s that Oshima et al. 2019 add to circularise ballistic-capture arrivals at 100 km."
   history: ["2027-01-02: CONJECTURE"]
 
+- id: PHY-C36
+  statement: "cr3bp/bcr4bp.py implements the planar bicircular restricted four-body problem (Sun, Earth, Moon) with the benchmark constants of PHY-C34 correctly, to integration accuracy. (a) With the Sun's mass set to zero it reproduces the CR3BP integrator of cr3bp/core.py to 1.2e-9 over one sidereal month (50 random trajectories; median 7.2e-13). (b) It agrees with an independently derived non-rotating formulation to 6.8e-10 over one month on the 47 of 50 random trajectories that stay outside the Earth and the Moon (8.4e-8 on the 3 that pass 2,941-4,080 km from the Earth's centre, inside the Earth). (c) The energy balance dJ4/dt = 2 dOmega4/dt (explicit) holds to 5.9e-12 at tolerance 1e-13 on the 18 of 20 trajectories that stay outside both bodies, falling by about 15 per decade of tolerance (1.3e-9, 8.6e-11, 5.9e-12), while J4 itself changes by 2.7e-4 to 7.4. (d) The gradient and Hessian of Omega4 agree with 40-digit arithmetic to 1.0e-15 and 4.5e-16 (absolute) and its explicit time derivative to 2.2e-15 (relative); the state-transition matrix agrees with central differences to 5.3e-10 (relative). (e) The Sun's net (tidal) acceleration vanishes at the barycentre (8.9e-16), and its maximum at 1, 1.5 and 3.89 length units equals the exact near-side value (m_s/a_s^2)((1 - r/a_s)^-2 - 1) to 3.4e-13 (relative)."
+  evidence: [{type: computation, path: experiments/E17_bcr4bp_validation/summary.json}, {type: code, path: tests/test_bcr4bp.py}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "the model is the benchmark's (Oshima et al. 2019, eqs. 1-9; S-ITN-30) as far as we can check without Topputo 2013's Table 3 (OQ-07). Its Omega3 includes mu(1-mu)/2, so its Jacobi constant is ours (E01-E15) plus mu(1-mu). Sampled trajectories, not a proof; the three close passes inside the Earth are non-physical and lose accuracy near the singularity, as expected without regularisation. The first version of the explicit time derivative lost up to 1e-10 (relative) to cancellation; rewritten before publication (contribution log)."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E17)"]
+
+- id: PHY-C37
+  statement: "In the benchmark bicircular model the Sun changes the Earth-Moon Jacobi energy C: over 100 days, on the 26 of 200 random trajectories that never come within 38,440 km of the Earth or 19,220 km of the Moon and stay within 4 length units of the barycentre, |Delta C| has median 0.040 (range 3.2e-4 to 1.19). Without the Sun the same trajectories keep C to 1.9e-10; the rotating and the non-rotating formulations give the same Delta C to 4.9e-9. At one length unit (384,405 km) from the barycentre the Sun's tidal acceleration is at most 3.06e-5 m/s^2, 1.14 % of the Earth's pull at that distance (2.69e-3 m/s^2)."
+  evidence: [{type: computation, path: experiments/E17_bcr4bp_validation/summary.json, part: scales}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "a random sample, not representative of transfer trajectories. That the Sun's perturbation changes the three-body energy, and that low-energy transfers use it, is KNOWN (Belbruno and Miller 1993, S-ITN-14; Koon et al. 2001, S-ITN-15); the numbers here only size the effect in this model."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E17)"]
+
 # ------------------------------------------------------------------ N-body
 - id: PHY-C14
   statement: "The equal-mass figure-eight choreography (G = m = 1, x1 = (0.97000436, -0.24308753)) has v2 = (-0.9324073681390599, -0.8647314618352135) and period T = 6.325914009781168, to about 1e-12 (periodicity residual 4.8e-13, energy drift 2.0e-12, choreography error 2.4e-12)."

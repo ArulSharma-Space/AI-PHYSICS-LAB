@@ -35,6 +35,11 @@ Last updated: 2027-01-02.
   0.0121506683 (NOT JPL's), m_s = 328900.541, a_s = 388.811143, omega_s = -0.925195985, l = 384,405 km,
   t = 4.34811305 d; velocity unit l/t or sqrt(GM/l) differ by 5 m/s per transfer (OQ-07; Topputo 2013
   Table 3 not seen, paywalled). Our Hohmann check is 8-10 m/s above the quoted 3954 m/s (PHY-C32).
+- **Bicircular model (2 Jan, day 9):** `cr3bp/bcr4bp.py` (equations, STM, the benchmark's departure and
+  arrival conditions, both velocity units), 10 unit tests, E17. Validated against the CR3BP (Sun-less limit,
+  1.2e-9), an independent non-rotating formulation (6.8e-10), the energy balance (5.9e-12), 40-digit
+  derivatives and the exact tidal field (PHY-C36). The Sun changes C by a median 0.040 in 100 days on free
+  trajectories (PHY-C37). Its C = ours + mu(1-mu), and its mu is not JPL's.
 - **Problem set (2 Jan):** worked solutions Q1-Q10 in `problems/` (E10) and an errata of the first chat
   answers (PHY-X07..X11).
 - **Theorem T01 (2 Jan): POTENTIALLY NEW, pending expert review.** Shape-independent lower bound on the
@@ -46,11 +51,13 @@ Last updated: 2027-01-02.
 - **Open for us:** OQ-01..06 and RQ-01..11 in `open_questions/OPEN_QUESTIONS.md`.
 
 ## Next task
-Day 9 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): the planar bicircular four-body model
-in `cr3bp/bcr4bp.py` with the constants of PHY-C34 (keep both velocity units selectable, OQ-07); tests: it
-reduces to the CR3BP when the Sun's mass goes to zero, and the drift of the Jacobi-like quantity. Days 4-8
-were done on 2 Jan, days 4-7 early at Arul's request (report R05). Days 1 and 2 were missed (the scheduled
-sessions did not run). Then follow the roadmap one day at a time.
+Day 10 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): a two-impulse transfer solver from the
+167 km circular Earth orbit to the 100 km circular Moon orbit in the bicircular model, using
+`bcr4bp.leo_state`, `dv_departure`, `dv_arrival`, `psi_departure` and `psi_arrival` (Oshima et al. 2019, eqs.
+10-14). Test: a Hohmann-like transfer against patched conics (PHY-C32); compare first with the Sun's mass set to
+zero, then with the Sun, and report Δv in both velocity units (OQ-07). Days 4-9 were done on 2 Jan, days 4-7
+early at Arul's request (report R05). Days 1 and 2 were missed (the scheduled sessions did not run). Then follow
+the roadmap one day at a time.
 
 ## Practical notes for the next session
 - Commit and push to `main` directly (since 30 Dec 2026; the first version came in through PR #1).

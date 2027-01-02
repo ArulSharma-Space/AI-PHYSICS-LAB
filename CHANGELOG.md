@@ -1,5 +1,18 @@
 # Changelog
 
+## 2027-01-02 (v0.2.6, roadmap day 9)
+- `cr3bp/bcr4bp.py`: the planar bicircular restricted four-body problem (Sun, Earth, Moon) with the benchmark
+  constants: equations of motion, state-transition matrix, the benchmark's departure and arrival conditions
+  (Oshima et al. 2019, eqs. 10-14), both velocity units (OQ-07), and an independent non-rotating formulation
+  for testing. 10 unit tests (`tests/test_bcr4bp.py`).
+- E17 (`scripts/e17_bcr4bp_validation.py`, 18 s): the model against the CR3BP with the Sun removed (1.2e-9),
+  the non-rotating formulation (6.8e-10 on trajectories outside the Earth and Moon), the energy balance
+  (5.9e-12, converging with the tolerance), 40-digit derivatives and the exact tidal field (PHY-C36); how much
+  the Sun changes the Jacobi energy (median 0.040 in 100 days, PHY-C37).
+- Found by E17 and fixed before publishing: the explicit time derivative of the potential lost up to 1e-10
+  (relative) to cancellation; rewritten.
+- Claim register 70 -> 72 entries; `verify_results.py` 78 -> 80 checks; 21 -> 31 unit tests.
+
 ## 2027-01-02 (v0.2.5, roadmap day 8: block 2 starts)
 - `literature/EARTH_MOON_TRANSFER_BENCHMARKS.md`: the four Earth-Moon transfer benchmarks (Topputo 2013,
   Oshima-Topputo-Yanao 2019, Belbruno-Miller 1993, Koon et al. 2001): model, constants, orbits, cost, best

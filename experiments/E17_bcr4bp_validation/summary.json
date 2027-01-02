@@ -1,0 +1,97 @@
+{
+ "constants": {
+  "mu": 0.0121506683,
+  "m_s": 328900.541,
+  "a_s": 388.811143,
+  "omega_s": -0.925195985
+ },
+ "no_sun_vs_cr3bp": {
+  "n": 50,
+  "max_err": 1.1198213467622509e-09,
+  "median_err": 7.172040739078511e-13,
+  "min_dist_earth": 0.02044637770158785,
+  "min_dist_moon": 0.009647565612572039
+ },
+ "vs_inertial_formulation": {
+  "n": 50,
+  "max_err": 8.391295214238426e-08,
+  "median_err": 3.4772185131259903e-12,
+  "min_dist_earth": 0.0076498530687826695,
+  "min_dist_moon": 0.018241975712939167,
+  "n_outside_bodies": 47,
+  "max_err_outside_bodies": 6.798899221394095e-10,
+  "passing_inside_earth_km": [
+   2941,
+   3338,
+   4080
+  ],
+  "max_err_passing_inside": 8.391295214238426e-08
+ },
+ "energy_balance": {
+  "1e-11": {
+   "max": 6.634678893385239e-07,
+   "median": 1.8343634337197878e-11,
+   "max_outside_bodies": 1.2837570277646204e-09
+  },
+  "1e-12": {
+   "max": 4.238803189997092e-08,
+   "median": 1.4830784170194455e-12,
+   "max_outside_bodies": 8.56326155818099e-11
+  },
+  "1e-13": {
+   "max": 2.957240383127946e-09,
+   "median": 4.0545344859310717e-13,
+   "max_outside_bodies": 5.8135128655489865e-12
+  }
+ },
+ "energy_balance_n": 20,
+ "energy_balance_n_outside_bodies": 18,
+ "energy_balance_dJ4_range": [
+  0.0002707693895445118,
+  7.368406469252932
+ ],
+ "derivatives_vs_40_digits": {
+  "grad": 9.992007221626409e-16,
+  "hess": 4.440892098500626e-16,
+  "dt": 1.0408340855860843e-17,
+  "dt_rel": 2.1302753212009725e-15,
+  "stm_rel": 5.227330157433495e-10,
+  "stm_max_abs": 4.0183605911145275
+ },
+ "scales": {
+  "sun_tidal_accel_max": {
+   "r=0.0": 8.881784197001252e-16,
+   "r=1.0": 0.011234570239125219,
+   "r=1.5": 0.01688451582355959,
+   "r=3.89": 0.0441961021935327
+  },
+  "tidal_formula_2ms_r_over_as3": {
+   "r=1.0": 0.011191246834705973,
+   "r=1.5": 0.016786870252058963,
+   "r=3.89": 0.04353395018700624
+  },
+  "tidal_ratio_expected_1_plus_1p5r_over_as": {
+   "r=1.0": 1.0038579141236186,
+   "r=1.5": 1.0057868711854279,
+   "r=3.89": 1.0150072859408765
+  },
+  "tidal_exact_near_side": {
+   "r=1.0": 0.011234570239121434,
+   "r=1.5": 0.01688451582355825,
+   "r=3.89": 0.044196102193531796
+  },
+  "tidal_max_rel_diff_vs_exact": 3.36921354712844e-13,
+  "jacobi_change_100_days": {
+   "n_started": 200,
+   "n_kept": 26,
+   "with_sun_median_abs": 0.039839256786431854,
+   "with_sun_max_abs": 1.186878287679277,
+   "with_sun_min_abs": 0.0003201102092829089,
+   "without_sun_max_abs": 1.823252659960417e-10,
+   "rotating_vs_inertial_max_abs_diff": 4.806397058132461e-09
+  },
+  "sun_period_rotating_days": 29.52887871829508,
+  "sun_period_inertial_days": 365.2210383589511
+ },
+ "runtime_s": 18.495537757873535
+}
