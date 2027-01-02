@@ -37,7 +37,14 @@ complexity). Same conventions.
 | PHY-C27 | Third method (the regularised integrator alone) agrees: all three methods give the same stability index to 1.4e-9 for every one of the 52 orbits. PHY-C07 settled | EXPERIMENTALLY TESTED | E14 |
 | PHY-C28 | Why the listed crossing fails: there, changing the starting state by one unit in its last digit moves the index by up to 5.7e-4 | EXPERIMENTALLY TESTED | E14 |
 | PHY-C26 | A Levi-Civita (regularised) integrator: matches the plain one away from the primaries, and stays accurate through passes as close as 0.39 m to the Moon's centre, where the plain integrator fails | EXPERIMENTALLY TESTED | E13, `tests/test_regularize.py` |
+| PHY-C29 | The Sun-Earth L2 Lyapunov family continued past its old stall, down to orbits that graze the Earth: it passes through all 332 of JPL's orbits in that range (period to 4.3e-11, stability index to 2.6e-8) | EXPERIMENTALLY TESTED | E15 ([figure](experiments/E15_sun_earth_L2_past_stall/family_past_stall.png)) |
+| PHY-C30 | Why the old continuation stalled: near the Earth both periodicity equations mostly measure *when* the orbit crosses the axis. Rewriting one of them (same solutions) improves the conditioning about 200-fold | EXPERIMENTALLY TESTED | E15 |
+| PHY-C31 | JPL's family ends with an orbit that passes 464 km above the Earth's radius; ours reaches the radius at C = 2.998383 | EXPERIMENTALLY TESTED | E15 |
 | PHY-X12 | Our first write-up gave the closest approaches of those orbits as 820-880 km; the data say 824-1721 km | INCORRECT (kept on record) | `claims/claims.yaml` |
+| PHY-X13 | E04's closest approaches for the Sun-Earth L2 orbits were sampled too coarsely and are up to 54% too large; no claim used them | INCORRECT (kept on record) | E15b |
+
+Block 1 of the roadmap (days 4-7: orbits that pass close to the Moon or the Earth) is written up in
+[`reports/R05_BLOCK1_NEAR_PRIMARY_ORBITS.md`](reports/R05_BLOCK1_NEAR_PRIMARY_ORBITS.md).
 
 Four new targets for the rest of the 90 days (cheaper Earth-Moon transfers, an updated census of easily
 retrievable asteroids, proofs about the Gateway orbit, and two more theorem candidates) are described in
@@ -50,7 +57,7 @@ retrievable asteroids, proofs about the Gateway orbit, and two more theorem cand
 | PHY-C01, C03, C04 | Equilibria of the CR3BP. Collinear points are saddle × centre × centre for all μ (c2 > 1). Routh's μ_R = (1 - √69/9)/2 | PROVED (hand), KNOWN | `proofs/collinear_points.md`, E02 |
 | PHY-C02 | L1, L2, L3 of 8 systems enclosed to width 2e-35 with their Jacobi constants. Agrees with JPL to ≤ 1.3e-12 | PROVED (computer-assisted, interval arithmetic) | E01 |
 | PHY-C06 | Our Earth-Moon Lyapunov families (L1, L2, L3) pass through JPL's orbits: period ≤ 5.6e-12 relative over 594 orbits | EXPERIMENTALLY TESTED | E04 |
-| PHY-C22 | The same for Sun-Earth L1 and L2: period ≤ 1.6e-11. The near-Earth end of L2 is not yet covered | EXPERIMENTALLY TESTED / INCOMPLETE part | E04 |
+| PHY-C22 | The same for Sun-Earth L1 and L2: period ≤ 1.6e-11. The near-Earth end of L2 was completed on 2 Jan (PHY-C29, section 1b) | EXPERIMENTALLY TESTED | E04, E15 |
 | PHY-C08, C09 | Halo families from our own bifurcations (L1 north, L2 south, the latter through the NRHO part) match JPL: period ≤ 5.1e-12 (L1) and 4.3e-11 (L2) relative | EXPERIMENTALLY TESTED | E05 |
 | PHY-C10 | The 9:2 NRHO (the Gateway orbit class): perilune 2,936 km in JPL's units, 3,249 km in 384,400 km units vs 3,233 km published. The difference is the choice of units | EXPERIMENTALLY TESTED | E05, R01 §5 |
 | PHY-C11 | Conley's transit criterion: 2000/2000 random Sun-Jupiter states behave as the theorem says (C = 3.037) | EXPERIMENTALLY TESTED (of a KNOWN theorem) | E07 |
@@ -84,6 +91,7 @@ through GitHub issues (template "Correction").
 | `reports/R02_LITERATURE_REVIEW.md` | ITN, Arnold diffusion and N-body, warp energy conditions, lowering warp energy, positive-energy subluminal shells (66 graded sources at the time; 86 in `literature/sources.yaml` now) |
 | `reports/R03_NBODY_AND_WARP_FIRST_CHECKS.md` | figure-eight choreography; Alcubierre energy density, NEC, total energy |
 | `reports/R04_CANDIDATE_THEOREMS.md` | where new results are realistic: theorem candidates T-A (done, T01), T-B, T-C, and the four new targets |
+| `reports/R05_BLOCK1_NEAR_PRIMARY_ORBITS.md` | roadmap block 1: stability of orbits that pass inside the Moon, the regularised integrator, the Sun-Earth L2 family past its stall, and what went wrong on the way |
 | `problems/` | worked solutions Q1-Q10 and the errata of the first answers |
 | `papers/T01_alcubierre_energy_bound/` | review packet: one-page summary, paper with proofs, literature search, verification |
 | `roadmap/ROADMAP_90_DAYS.md` | 90 daily research sessions, 31 Dec 2026 to 30 Mar 2027 (version 3, with the four new targets) |
@@ -95,11 +103,11 @@ through GitHub issues (template "Correction").
 ├── README.md, REVIEW_GUIDE.md, CHANGELOG.md, CITATION.cff, research_state.md, requirements.txt, check.sh
 ├── cr3bp/            library: core (EOM, STM, Lagrange points), certified (interval enclosures),
 │                     periodic (correction, continuation, bifurcations), manifolds (tubes, Poincaré cuts)
-├── scripts/          one driver per experiment (e01..e14), fetch_jpl.py, verify_results.py, common.py
+├── scripts/          one driver per experiment (e01..e15b), fetch_jpl.py, verify_results.py, common.py
 ├── experiments/      one folder per run: outputs, stdout, command.txt, environment.txt
 ├── data/jpl/         NASA/JPL periodic-orbit data as downloaded, with MANIFEST.json (URLs, SHA-256)
 ├── proofs/           hand proofs (collinear points; Alcubierre energy)
-├── reports/          R01-R04
+├── reports/          R01-R05
 ├── problems/         worked solutions Q1-Q10, errata of the first answers
 ├── papers/           review packets for POTENTIALLY NEW results (T01)
 ├── claims/           claims.yaml (the register)

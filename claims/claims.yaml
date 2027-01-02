@@ -108,8 +108,8 @@
   statement: "Our Sun-Earth planar Lyapunov families pass through JPL's orbits: L1, 195 of 200 sampled JPL orbits matched, period <= 1.3e-11 relative, stability index <= 1.0e-4 relative; L2, 143 matched (all with C >= 2.99975), period <= 1.6e-11, stability index <= 4.9e-6."
   evidence: [{type: computation, path: "experiments/E04_lyapunov_sun-earth_L1|L2/summary.json"}]
   status: EXPERIMENTALLY TESTED
-  status_note: "reproduction of KNOWN RESULT data (S-ITN-22). L2 is INCOMPLETE below C = 2.99975: our continuation stalled at C = 2.998804 (orbit passes 10,640 km from the Earth's centre; 7 JPL orbits beyond), and 50 near-Earth JPL orbits failed the stay-on-family test. Roadmap week 1."
-  history: ["2026-12-30: EXPERIMENTALLY TESTED / INCOMPLETE part"]
+  status_note: "reproduction of KNOWN RESULT data (S-ITN-22). The L2 part below C = 2.99975 was INCOMPLETE until 2027-01-02: E04's continuation stalled at C = 2.998804 (orbit passes 10,640 km from the Earth's centre; 7 JPL orbits beyond), and 50 near-Earth JPL orbits failed the stay-on-family test. Completed by PHY-C29 (E15): all 332 JPL orbits with C < 2.99975 matched; cause of the stall in PHY-C30."
+  history: ["2026-12-30: EXPERIMENTALLY TESTED / INCOMPLETE part", "2027-01-02: INCOMPLETE part completed by PHY-C29 (E15, roadmap day 7)"]
 
 - id: PHY-C23
   statement: "For the 52 Earth-Moon L2 Lyapunov orbits of PHY-C07, the stability index computed from the y = 0 crossing far from the Moon (158,000-184,000 km from its centre) is reproducible to <= 1.9e-9 relative across tolerances 1e-12, 1e-13 and 3e-14, across initial data (JPL's states and our own family; the two corrected far-crossing states agree to 6.7e-15), and between the eigenvalue and in-plane trace formulas (3.2e-10). The values run from 55.444 to 72.745. The monodromy from the listed crossing has entries up to 9.7e8; from the far crossing, up to 2.6e3."
@@ -152,6 +152,27 @@
   status: EXPERIMENTALLY TESTED
   status_note: "for comparison, plain DOP853 at the same tolerance loses the Jacobi constant by 9.5e-2 at a 39 m pericentre and by 1.3e4 at 0.39 m (1.1 million steps), and stops at the 39 m pass-through ('step size less than spacing between numbers'). The method is classical (S-ITN-31..33); the code is ours."
   history: ["2027-01-02: EXPERIMENTALLY TESTED (E13, roadmap day 5)"]
+
+- id: PHY-C29
+  statement: "Continued from its y = 0 crossing far from the Earth, with the Levi-Civita integrator regularised at the Earth (tolerance 1e-13) and the periodicity equations of PHY-C30, our Sun-Earth L2 Lyapunov family passes E04's stall at C = 2.998804 and runs from C = 2.99976 down to C = 2.998375 (459 orbits, closure <= 5.9e-11). It passes through all 332 JPL orbits with C < 2.99975, including the 50 of E04's sample that failed and the 7 beyond the stall: periods agree to <= 4.3e-11 relative, the states at JPL's listed crossing (the far one, for all 332) to <= 2.7e-11, and the stability indices to <= 2.6e-8 relative (median 1.9e-9). The regularised planar index and the plain DOP853 6 x 6 index agree to <= 1.8e-8."
+  evidence: [{type: computation, path: experiments/E15_sun_earth_L2_past_stall/summary.json}, {type: figure, path: experiments/E15_sun_earth_L2_past_stall/family_past_stall.png}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "reproduction of KNOWN RESULT data (S-ITN-22). Over the 332 orbits the stability index runs from 84 to 553 and the vertical pair's trace from -26.4 to -7.9, so no in-plane (index 1) or vertical (trace +-2) bifurcation lies in this range. JPL lists these orbits at the far crossing, where the monodromy is well conditioned, and its stability indices agree with ours to 2.6e-8 (compare PHY-C24 for the Earth-Moon orbits JPL lists at the near-Moon crossing)."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E15, roadmap day 7)"]
+
+- id: PHY-C30
+  statement: "E04's stall was numerical. At the fast near-Earth crossing (|ax| = 603 in these units for the stall orbit, about 8.8 km/s) the periodicity equations y(tau) = 0 and vx(tau) = 0 have almost parallel gradients, because both mainly measure when the crossing happens. For the stall orbit the 2 x 3 Jacobian has singular values 2.29e5 and 1.58e-2 when the orbit is started at the far crossing (1.08e5 and 4.57e-2 from the near crossing, E04's set-up), and the Newton matrix with the Jacobi constraint has condition number 1.06e8 (3.2e7 from the near crossing). The equivalent equations y(tau) = 0 and vx(tau) - (ax/vy) y(tau) = 0, which have the same solutions wherever vy != 0, give singular values 2.24e3 and 1.62 and condition number 4.8e5."
+  evidence: [{type: computation, path: experiments/E15_sun_earth_L2_past_stall/summary.json, part: stall_diagnosis}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "with these equations the continuation passes the stall (PHY-C29). A first E15 run that started from the far crossing with the original equations stalled again, at C = 2.99880297, which is how this second cause was found (that run's log was not kept). Starting from the far crossing alone does not help: it removes the large state-transition matrix at the start but not the timing problem at the end of the half period."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E15)"]
+
+- id: PHY-C31
+  statement: "JPL's Sun-Earth L2 Lyapunov family ends at C = 2.998447, and that orbit passes 6,842 km from the Earth's centre, 464 km above the Earth's radius as JPL lists it (6,378 km). Continued further, our family reaches that radius at C = 2.998383 (linear interpolation between neighbouring members); beyond it the orbits would pass through the Earth."
+  evidence: [{type: computation, path: experiments/E15_sun_earth_L2_past_stall/summary.json, part: earth_radius}]
+  status: EXPERIMENTALLY TESTED
+  status_note: "an observation only: we have not seen JPL's stopping rule documented, so the 464 km margin is not offered as its reason. The closest approach is at the near y = 0 crossing; the refined minimum along the whole orbit agrees (E15b: 6,841.7 km)."
+  history: ["2027-01-02: EXPERIMENTALLY TESTED (E15)"]
 
 # ------------------------------------------------------------------ N-body
 - id: PHY-C14
@@ -290,6 +311,13 @@
   status: INCORRECT
   status_note: "the stored E04 data give 824 to 1721 km (only 6 of the 52 pass within 880 km). Found on 2027-01-02 while preparing E12; PHY-C07 corrected, R01 left unchanged as a frozen report."
   history: ["2027-01-02: found and recorded"]
+
+- id: PHY-X13
+  statement: "(E04 output field min_dist_moon, 2026-12-30) These numbers are the closest approaches of the orbits to the secondary."
+  status: INCORRECT
+  status_note: "E04 took the smallest distance over 20,000 equally spaced times along one period. For the Sun-Earth L2 family, which JPL lists at the crossing far from the Earth, those times are about 35 minutes apart and miss the fast pass near the Earth: for JPL's smallest-C orbit E04 gives 10,544 km, the refined value is 6,842 km (54% too large; median over the 200 orbits 2.2e-5). No claim used these values, and no inside/outside classification changes. Earth-Moon L1 values are at most 0.067% too large; Earth-Moon L2 and Sun-Earth L1 agree to 2.7e-9 and 2.2e-8 relative; E12's distance bins (PHY-C24) do not change (E15b, all 800 orbits). Found on 2027-01-02 while checking E15's distances."
+  evidence: [{type: computation, path: experiments/E15b_closest_approach_audit/summary.json}]
+  history: ["2027-01-02: found and recorded; E04 outputs left unchanged"]
 
 - id: PHY-X07
   statement: "(first chat answer to Q9, 2026-12-30) Matter obeying the NEC has a timelike total ADM 4-momentum, by the positive-mass theorem."

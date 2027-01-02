@@ -1,0 +1,242 @@
+diagnosis: {"near": {"x": 1.0000680649062348, "dist_km": 10639.266858811412, "cond_newton": 32170396.02183861, "singular_values": [108464.05788196005, 0.04569619008159475], "half_stm_max_abs": 107677.78605208061, "residual": 2.6187038648650685e-13}, "far": {"x": 1.0469091673745687, "dist_km": 7017968.457362084, "singular_values_plain_form": [228968.05510431158, 0.01584952535869995], "singular_values_timing_corrected": [2238.3873134208134, 1.6212721426486914], "cond_newton_plain_form": 105657924.27716862, "cond_newton_timing_corrected": 483203.6742239514, "half_stm_max_abs": 202123.51243714077, "newton_iterations": 2, "newton_stop": "step", "moved": 1.603517318926606e-11}}
+step 10 (up): C = 2.9988079179 T = 8.46059402 nu = 388.2978 near 10699 km ds = 9.1e-05 t=5s
+step 20 (up): C = 2.9988219978 T = 8.45451502 nu = 382.3165 near 10913 km ds = 1.0e-03 t=9s
+step 30 (up): C = 2.9988680031 T = 8.43369624 nu = 363.0280 near 11658 km ds = 7.2e-04 t=13s
+step 40 (up): C = 2.9989003438 T = 8.41811761 nu = 349.7050 near 12230 km ds = 5.8e-04 t=18s
+step 50 (up): C = 2.9989637182 T = 8.38505102 nu = 324.1732 near 13478 km ds = 2.0e-03 t=22s
+step 60 (up): C = 2.9990265945 T = 8.34843562 nu = 299.6114 near 14915 km ds = 2.0e-03 t=26s
+step 70 (up): C = 2.9990873639 T = 8.30878573 nu = 276.6196 near 16534 km ds = 2.0e-03 t=30s
+step 80 (up): C = 2.9991345049 T = 8.27464255 nu = 259.3025 near 17975 km ds = 1.8e-03 t=34s
+step 90 (up): C = 2.9991804206 T = 8.23808021 nu = 242.8819 near 19565 km ds = 2.0e-03 t=38s
+step 100 (up): C = 2.9992257412 T = 8.19830262 nu = 227.1165 near 21347 km ds = 2.0e-03 t=41s
+step 110 (up): C = 2.9992649543 T = 8.16048526 nu = 213.8394 near 23087 km ds = 2.0e-03 t=45s
+step 120 (up): C = 2.9993009060 T = 8.12264468 nu = 201.9708 near 24871 km ds = 2.0e-03 t=49s
+step 130 (up): C = 2.9993356624 T = 8.08279147 nu = 190.7808 near 26793 km ds = 2.0e-03 t=52s
+step 140 (up): C = 2.9993676360 T = 8.04292013 nu = 180.7403 near 28757 km ds = 2.0e-03 t=55s
+step 150 (up): C = 2.9993957353 T = 8.00502815 nu = 172.1231 near 30659 km ds = 2.0e-03 t=58s
+step 160 (up): C = 2.9994231889 T = 7.96512911 nu = 163.8963 near 32698 km ds = 2.0e-03 t=61s
+step 170 (up): C = 2.9994487017 T = 7.92521888 nu = 156.4271 near 34772 km ds = 2.0e-03 t=64s
+step 180 (up): C = 2.9994724823 T = 7.88529903 nu = 149.6233 near 36879 km ds = 2.0e-03 t=67s
+step 190 (up): C = 2.9994947112 T = 7.84537089 nu = 143.4065 near 39017 km ds = 2.0e-03 t=70s
+step 200 (up): C = 2.9995155453 T = 7.80543555 nu = 137.7102 near 41184 km ds = 2.0e-03 t=73s
+step 210 (up): C = 2.9995351214 T = 7.76549393 nu = 132.4777 near 43380 km ds = 2.0e-03 t=75s
+step 220 (up): C = 2.9995535596 T = 7.72554683 nu = 127.6601 near 45602 km ds = 2.0e-03 t=78s
+step 230 (up): C = 2.9995709653 T = 7.68559490 nu = 123.2152 near 47849 km ds = 2.0e-03 t=81s
+step 240 (up): C = 2.9995874319 T = 7.64563872 nu = 119.1064 near 50121 km ds = 2.0e-03 t=84s
+step 250 (up): C = 2.9996030421 T = 7.60567878 nu = 115.3020 near 52417 km ds = 2.0e-03 t=87s
+step 260 (up): C = 2.9996178695 T = 7.56571549 nu = 111.7741 near 54735 km ds = 2.0e-03 t=89s
+step 270 (up): C = 2.9996319798 T = 7.52574923 nu = 108.4982 near 57076 km ds = 2.0e-03 t=92s
+step 280 (up): C = 2.9996454320 T = 7.48578030 nu = 105.4529 near 59439 km ds = 2.0e-03 t=95s
+step 290 (up): C = 2.9996582788 T = 7.44580900 nu = 102.6192 near 61824 km ds = 2.0e-03 t=98s
+step 300 (up): C = 2.9996705680 T = 7.40583554 nu = 99.9802 near 64230 km ds = 2.0e-03 t=101s
+step 310 (up): C = 2.9996823425 T = 7.36586016 nu = 97.5209 near 66657 km ds = 2.0e-03 t=103s
+step 320 (up): C = 2.9996936413 T = 7.32588303 nu = 95.2280 near 69105 km ds = 2.0e-03 t=106s
+step 330 (up): C = 2.9997044998 T = 7.28590433 nu = 93.0896 near 71574 km ds = 2.0e-03 t=109s
+step 340 (up): C = 2.9997149503 T = 7.24592419 nu = 91.0949 near 74065 km ds = 2.0e-03 t=111s
+step 350 (up): C = 2.9997250221 T = 7.20594274 nu = 89.2343 near 76576 km ds = 2.0e-03 t=114s
+step 360 (up): C = 2.9997347421 T = 7.16596011 nu = 87.4992 near 79110 km ds = 2.0e-03 t=117s
+step 370 (up): C = 2.9997441350 T = 7.12597640 nu = 85.8817 near 81665 km ds = 2.0e-03 t=120s
+step 380 (up): C = 2.9997532233 T = 7.08599169 nu = 84.3749 near 84243 km ds = 2.0e-03 t=122s
+step 10 (down): C = 2.9987969267 T = 8.46524937 nu = 392.9922 near 10537 km ds = 3.0e-04 t=128s
+step 20 (down): C = 2.9987527922 T = 8.48318786 nu = 412.0633 near 9920 km ds = 2.0e-03 t=132s
+step 30 (down): C = 2.9986636618 T = 8.51610028 nu = 451.6389 near 8832 km ds = 1.2e-03 t=137s
+step 40 (down): C = 2.9985548821 T = 8.55120367 nu = 501.8140 near 7733 km ds = 6.0e-04 t=141s
+step 50 (down): C = 2.9985074493 T = 8.56503676 nu = 524.3218 near 7319 km ds = 1.0e-03 t=147s
+step 60 (down): C = 2.9984503989 T = 8.58064337 nu = 551.8893 near 6864 km ds = 8.3e-04 t=151s
+step 70 (down): C = 2.9983754689 T = 8.59960926 nu = 588.9053 near 6330 km ds = 1.9e-03 t=156s
+  compared 5: C = 2.998491349 T_rel 1.9e-12 nu_rel 2.1e-08 lists far t=158s
+  compared 10: C = 2.998544567 T_rel 1.7e-11 nu_rel 1.5e-08 lists far t=160s
+  compared 15: C = 2.998595914 T_rel 2.6e-12 nu_rel 2.6e-08 lists far t=162s
+  compared 20: C = 2.998645401 T_rel 5.2e-12 nu_rel 1.9e-08 lists far t=164s
+  compared 25: C = 2.998693045 T_rel 1.1e-11 nu_rel 1.9e-08 lists far t=166s
+  compared 30: C = 2.998738869 T_rel 1.9e-11 nu_rel 2.7e-09 lists far t=169s
+  compared 35: C = 2.998782900 T_rel 1.8e-12 nu_rel 7.7e-09 lists far t=171s
+  compared 40: C = 2.998825171 T_rel 2.1e-11 nu_rel 7.9e-09 lists far t=173s
+  compared 45: C = 2.998865719 T_rel 2.7e-11 nu_rel 1.1e-08 lists far t=175s
+  compared 50: C = 2.998904587 T_rel 3.1e-12 nu_rel 8.7e-09 lists far t=177s
+  compared 55: C = 2.998941820 T_rel 2.6e-12 nu_rel 3.7e-10 lists far t=179s
+  compared 60: C = 2.998977467 T_rel 1.3e-11 nu_rel 3.4e-09 lists far t=181s
+  compared 65: C = 2.999011582 T_rel 1.1e-11 nu_rel 1.8e-09 lists far t=183s
+  compared 70: C = 2.999044218 T_rel 1.0e-12 nu_rel 2.3e-09 lists far t=185s
+  compared 75: C = 2.999075432 T_rel 2.1e-11 nu_rel 1.5e-09 lists far t=187s
+  compared 80: C = 2.999105280 T_rel 1.1e-11 nu_rel 3.8e-10 lists far t=189s
+  compared 85: C = 2.999133821 T_rel 6.7e-12 nu_rel 2.1e-09 lists far t=191s
+  compared 90: C = 2.999161113 T_rel 9.6e-12 nu_rel 1.8e-09 lists far t=193s
+  compared 95: C = 2.999187211 T_rel 1.3e-12 nu_rel 2.2e-09 lists far t=195s
+  compared 100: C = 2.999212172 T_rel 6.1e-12 nu_rel 3.4e-09 lists far t=197s
+  compared 105: C = 2.999236052 T_rel 1.7e-14 nu_rel 1.4e-09 lists far t=199s
+  compared 110: C = 2.999258904 T_rel 3.0e-12 nu_rel 7.2e-10 lists far t=201s
+  compared 115: C = 2.999280780 T_rel 5.0e-12 nu_rel 1.5e-09 lists far t=203s
+  compared 120: C = 2.999301730 T_rel 4.1e-12 nu_rel 1.3e-09 lists far t=205s
+  compared 125: C = 2.999321801 T_rel 8.5e-12 nu_rel 4.8e-10 lists far t=207s
+  compared 130: C = 2.999341040 T_rel 7.3e-12 nu_rel 2.3e-09 lists far t=209s
+  compared 135: C = 2.999359491 T_rel 1.2e-11 nu_rel 7.0e-10 lists far t=211s
+  compared 140: C = 2.999377195 T_rel 8.5e-12 nu_rel 4.4e-10 lists far t=213s
+  compared 145: C = 2.999394192 T_rel 9.9e-13 nu_rel 7.7e-10 lists far t=215s
+  compared 150: C = 2.999410520 T_rel 2.7e-12 nu_rel 3.0e-10 lists far t=216s
+  compared 155: C = 2.999426213 T_rel 1.9e-14 nu_rel 8.7e-10 lists far t=218s
+  compared 160: C = 2.999441307 T_rel 1.1e-12 nu_rel 1.4e-09 lists far t=220s
+  compared 165: C = 2.999455833 T_rel 4.8e-12 nu_rel 8.5e-10 lists far t=222s
+  compared 170: C = 2.999469820 T_rel 4.5e-12 nu_rel 5.9e-10 lists far t=224s
+  compared 175: C = 2.999483298 T_rel 6.8e-12 nu_rel 5.7e-10 lists far t=226s
+  compared 180: C = 2.999496292 T_rel 9.4e-12 nu_rel 1.9e-10 lists far t=228s
+  compared 185: C = 2.999508828 T_rel 7.4e-13 nu_rel 4.5e-11 lists far t=230s
+  compared 190: C = 2.999520930 T_rel 1.3e-12 nu_rel 2.9e-10 lists far t=232s
+  compared 195: C = 2.999532620 T_rel 3.2e-12 nu_rel 2.2e-10 lists far t=234s
+  compared 200: C = 2.999543920 T_rel 1.3e-11 nu_rel 6.5e-10 lists far t=235s
+  compared 205: C = 2.999554848 T_rel 4.0e-12 nu_rel 5.0e-10 lists far t=237s
+  compared 210: C = 2.999565423 T_rel 6.2e-12 nu_rel 7.8e-11 lists far t=239s
+  compared 215: C = 2.999575664 T_rel 8.3e-12 nu_rel 2.8e-09 lists far t=241s
+  compared 220: C = 2.999585587 T_rel 1.3e-11 nu_rel 2.6e-09 lists far t=243s
+  compared 225: C = 2.999595207 T_rel 7.5e-12 nu_rel 3.0e-09 lists far t=245s
+  compared 230: C = 2.999604539 T_rel 3.8e-12 nu_rel 5.3e-10 lists far t=246s
+  compared 235: C = 2.999613597 T_rel 8.9e-12 nu_rel 2.1e-10 lists far t=248s
+  compared 240: C = 2.999622394 T_rel 4.9e-12 nu_rel 5.7e-10 lists far t=250s
+  compared 245: C = 2.999630942 T_rel 1.1e-11 nu_rel 2.4e-10 lists far t=252s
+  compared 250: C = 2.999639254 T_rel 2.3e-12 nu_rel 7.9e-11 lists far t=254s
+  compared 255: C = 2.999647339 T_rel 1.0e-11 nu_rel 3.3e-09 lists far t=255s
+  compared 260: C = 2.999655210 T_rel 9.5e-12 nu_rel 3.2e-09 lists far t=257s
+  compared 265: C = 2.999662874 T_rel 5.7e-12 nu_rel 4.1e-12 lists far t=259s
+  compared 270: C = 2.999670343 T_rel 1.6e-11 nu_rel 3.5e-09 lists far t=261s
+  compared 275: C = 2.999677624 T_rel 3.4e-12 nu_rel 2.8e-09 lists far t=263s
+  compared 280: C = 2.999684726 T_rel 8.8e-12 nu_rel 3.0e-09 lists far t=264s
+  compared 285: C = 2.999691658 T_rel 3.8e-13 nu_rel 2.3e-09 lists far t=266s
+  compared 290: C = 2.999698425 T_rel 1.6e-12 nu_rel 3.3e-09 lists far t=268s
+  compared 295: C = 2.999705037 T_rel 1.1e-11 nu_rel 2.7e-09 lists far t=269s
+  compared 300: C = 2.999711498 T_rel 6.5e-12 nu_rel 2.9e-09 lists far t=271s
+  compared 305: C = 2.999717817 T_rel 1.1e-11 nu_rel 2.5e-09 lists far t=273s
+  compared 310: C = 2.999723999 T_rel 2.4e-12 nu_rel 2.7e-09 lists far t=275s
+  compared 315: C = 2.999730049 T_rel 9.4e-12 nu_rel 3.2e-09 lists far t=276s
+  compared 320: C = 2.999735974 T_rel 1.3e-11 nu_rel 2.8e-09 lists far t=278s
+  compared 325: C = 2.999741778 T_rel 1.4e-11 nu_rel 2.2e-09 lists far t=280s
+  compared 330: C = 2.999747467 T_rel 4.9e-12 nu_rel 2.2e-09 lists far t=282s
+{
+ "mu": 3.0542e-06,
+ "lunit_km": 149597870.7,
+ "E04_last_orbit": {
+  "x0": 1.0000680649062348,
+  "vy0": 0.29508238886076427,
+  "period": 8.462304668063723,
+  "jacobi": 2.9988039004630163,
+  "stability": 390.0688496904099,
+  "vertical_trace_minus_2": -22.536933359138047,
+  "closure": 1.5693371580710862e-08
+ },
+ "stall_diagnosis": {
+  "near": {
+   "x": 1.0000680649062348,
+   "dist_km": 10639.266858811412,
+   "cond_newton": 32170396.02183861,
+   "singular_values": [
+    108464.05788196005,
+    0.04569619008159475
+   ],
+   "half_stm_max_abs": 107677.78605208061,
+   "residual": 2.6187038648650685e-13
+  },
+  "far": {
+   "x": 1.0469091673745687,
+   "dist_km": 7017968.457362084,
+   "singular_values_plain_form": [
+    228968.05510431158,
+    0.01584952535869995
+   ],
+   "singular_values_timing_corrected": [
+    2238.3873134208134,
+    1.6212721426486914
+   ],
+   "cond_newton_plain_form": 105657924.27716862,
+   "cond_newton_timing_corrected": 483203.6742239514,
+   "half_stm_max_abs": 202123.51243714077,
+   "newton_iterations": 2,
+   "newton_stop": "step",
+   "moved": 1.603517318926606e-11
+  }
+ },
+ "continuation": {
+  "n_orbits": 459,
+  "steps": 458,
+  "C_range": [
+   2.9983754688524757,
+   2.9997602888258657
+  ],
+  "near_dist_km_range": [
+   6330.237034251311,
+   86320.89540045809
+  ],
+  "max_closure": 5.89680197379887e-11,
+  "final_ds": null
+ },
+ "comparison": {
+  "n_jpl_below_2.99975": 332,
+  "n_converged": 332,
+  "n_in_range": 332,
+  "jpl_lists": {
+   "far": 332,
+   "near": 0
+  },
+  "T_rel": {
+   "n": 332,
+   "max": 4.274254908369141e-11,
+   "median": 6.631791034946758e-12
+  },
+  "state_diff": {
+   "n": 332,
+   "max": 2.6866078806087046e-11,
+   "median": 8.163053566434542e-13
+  },
+  "nu_rel_vs_jpl": {
+   "n": 332,
+   "max": 2.5919467007957122e-08,
+   "median": 1.9201504658708323e-09
+  },
+  "nu_lc_vs_plain_rel": {
+   "n": 332,
+   "max": 1.7601195525934082e-08,
+   "median": 3.3683956077958045e-10
+  },
+  "near_dist_km_range": [
+   6841.6892395504365,
+   83234.06748171349
+  ],
+  "by_e04_status": {
+   "ok": {
+    "n": 1,
+    "n_errors": 0,
+    "T_rel_max": 1.2590665797683566e-11,
+    "state_diff_max": 5.853789675214216e-13,
+    "nu_rel_vs_jpl_max": 2.255885266614237e-09
+   },
+   "failed": {
+    "n": 50,
+    "n_errors": 0,
+    "T_rel_max": 2.062896732859075e-11,
+    "state_diff_max": 1.0741477152187429e-11,
+    "nu_rel_vs_jpl_max": 9.903256438826083e-09
+   },
+   "beyond_stall": {
+    "n": 7,
+    "n_errors": 0,
+    "T_rel_max": 3.4413014427304924e-11,
+    "state_diff_max": 2.684898137150782e-11,
+    "nu_rel_vs_jpl_max": 1.6232931990410464e-08
+   },
+   "not_sampled": {
+    "n": 274,
+    "n_errors": 0,
+    "T_rel_max": 4.274254908369141e-11,
+    "state_diff_max": 2.6866078806087046e-11,
+    "nu_rel_vs_jpl_max": 2.5919467007957122e-08
+   }
+  }
+ },
+ "earth_radius": {
+  "radius_km": 6378.0,
+  "n_family_orbits_inside": 1,
+  "C_at_radius": 2.998382519103842,
+  "jpl_smallest_C": 2.99844742259313,
+  "jpl_smallest_C_near_dist_km": 6841.6892395504365,
+  "jpl_smallest_C_altitude_km": 463.68923955043647
+ },
+ "runtime_s": 282.74469661712646
+}

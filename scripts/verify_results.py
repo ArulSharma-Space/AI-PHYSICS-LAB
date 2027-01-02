@@ -256,6 +256,48 @@ def main():
           and s["one_ulp_change_rel"]["max"] <= 5.7e-4 and s["near_state_ours_minus_jpl_max_abs"]["max"] <= 7.8e-10)
     check("PHY-C07", "settled: E14 JPL-vs-far deviation reproduces E12's (<= 2.4e-4)", s["jpl_vs_lc_far_rel"]["max"] <= 2.4e-4)
 
+    # ---------------------------------------------------------------- Sun-Earth L2 past the stall (E15, E15b)
+    s = load("E15_sun_earth_L2_past_stall", "summary.json")
+    rows = load("E15_sun_earth_L2_past_stall", "comparison_rows.json")
+    c, cont, dg, er = s["comparison"], s["continuation"], s["stall_diagnosis"], s["earth_radius"]
+    by = c["by_e04_status"]
+    check("PHY-C29", "E15: 332 JPL orbits with C < 2.99975 all matched: T <= 4.3e-11, state <= 2.7e-11, nu <= 2.6e-8 (median 1.9e-9)",
+          c["n_jpl_below_2.99975"] == 332 and c["n_converged"] == 332 and c["jpl_lists"]["far"] == 332
+          and c["T_rel"]["max"] <= 4.3e-11 and c["state_diff"]["max"] <= 2.7e-11 and c["nu_rel_vs_jpl"]["max"] <= 2.6e-8
+          and 1.85e-9 <= c["nu_rel_vs_jpl"]["median"] <= 1.95e-9 and c["nu_lc_vs_plain_rel"]["max"] <= 1.8e-8)
+    check("PHY-C29", "E15 family: 459 orbits, C from 2.99976 down to 2.998375, closure <= 5.9e-11; 50 E04 failures and 7 beyond the stall included",
+          cont["n_orbits"] == 459 and cont["C_range"][1] > 2.99976 and abs(cont["C_range"][0] - 2.998375) < 5e-7
+          and cont["max_closure"] <= 5.9e-11 and by["failed"]["n"] == 50 and by["beyond_stall"]["n"] == 7
+          and by["failed"]["n_errors"] == 0 and by["beyond_stall"]["n_errors"] == 0)
+    nus = [r["nu_lc"] for r in rows]
+    vt = [r["vertical_trace_minus_2"] + 2.0 for r in rows]
+    check("PHY-C29", "no bifurcation in range: index 84..553, vertical trace -26.4..-7.9",
+          83.5 <= min(nus) and max(nus) <= 553.5 and -26.4 <= min(vt) and max(vt) <= -7.9)
+    near, far = dg["near"], dg["far"]
+
+    def near_value(x, v, rel=5e-3):
+        return abs(x - v) <= rel * abs(v)
+    check("PHY-C30", "stall diagnosis: singular values 2.29e5/1.58e-2 (far), 1.08e5/4.57e-2 (near), 2.24e3/1.62 (corrected); cond 1.06e8, 3.2e7, 4.8e5",
+          near_value(far["singular_values_plain_form"][0], 2.29e5) and near_value(far["singular_values_plain_form"][1], 1.58e-2)
+          and near_value(near["singular_values"][0], 1.08e5) and near_value(near["singular_values"][1], 4.57e-2)
+          and near_value(far["singular_values_timing_corrected"][0], 2.24e3) and near_value(far["singular_values_timing_corrected"][1], 1.62)
+          and near_value(far["cond_newton_plain_form"], 1.06e8) and near_value(near["cond_newton"], 3.2e7, 1e-2)
+          and near_value(far["cond_newton_timing_corrected"], 4.8e5, 1e-2))
+    check("PHY-C31", "JPL's last orbit 6,842 km from the Earth's centre (464 km up); our family reaches 6,378 km at C = 2.998383",
+          abs(er["jpl_smallest_C"] - 2.998447) < 5e-7 and abs(er["jpl_smallest_C_near_dist_km"] - 6842) < 0.5
+          and abs(er["jpl_smallest_C_altitude_km"] - 464) < 0.5 and abs(er["C_at_radius"] - 2.998383) < 5e-7
+          and er["radius_km"] == 6378.0)
+    check("PHY-C22", "completed: the L2 part below C = 2.99975 is covered by E15 (PHY-C29)", c["n_converged"] == c["n_jpl_below_2.99975"] == 332)
+    s = load("E15b_closest_approach_audit", "summary.json")
+    se2, em1, em2, se1 = (s[k] for k in ("E04_lyapunov_sun-earth_L2", "E04_lyapunov_L1", "E04_lyapunov_L2", "E04_lyapunov_sun-earth_L1"))
+    check("PHY-X13", "E04 closest approach: Sun-Earth L2 up to 54% too large (10,544 vs 6,842 km); others <= 0.067%; no classification or E12 bin changes",
+          0.535 <= se2["max_overestimate_rel"] <= 0.545 and abs(se2["worst"]["e04_km"] - 10544) < 0.5
+          and abs(se2["worst"]["refined_km"] - 6842) < 0.5 and em1["max_overestimate_rel"] <= 6.7e-4
+          and em2["max_overestimate_rel"] <= 2.7e-9 and se1["max_overestimate_rel"] <= 2.2e-8
+          and all(s[k]["n_classification_changes"] == 0 and s[k]["n"] == 200 for k in (
+              "E04_lyapunov_sun-earth_L2", "E04_lyapunov_L1", "E04_lyapunov_L2", "E04_lyapunov_sun-earth_L1"))
+          and em2["n_inside_radius_refined"] == 52 and s["E12_bin_changes"] == 0)
+
     width = max(len(c[1]) for c in checks)
     for claim, desc, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'}  {claim:8s} {desc}")

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-02 (v0.2.4, roadmap day 7: end of block 1)
+- E15 (`scripts/e15_sun_earth_L2_past_stall.py`, 5 min): the Sun-Earth L2 Lyapunov family continued past
+  E04's stall, from its crossing far from the Earth, with the regularised integrator and rewritten
+  periodicity equations. It now runs from C = 2.99976 down to C = 2.998375 and passes through all 332 JPL
+  orbits with C < 2.99975, including the 57 that E04 could not reach (PHY-C29). The stall was numerical
+  (PHY-C30). JPL's family ends 464 km above the Earth's radius (PHY-C31). Figure `family_past_stall.png`.
+- E15b (`scripts/e15b_closest_approach_audit.py`, 11 s): PHY-X13, our own error. E04's closest approaches
+  for the Sun-Earth L2 orbits were up to 54% too large (coarse sampling). No claim used them; nothing else
+  changes (checked for all 800 orbits of E04's four comparison sets).
+- PHY-C22 completed (no INCOMPLETE part left). Report R05 (block 1 write-up).
+- Claim register 62 -> 66 entries; `verify_results.py` 67 -> 74 checks.
+
 ## 2027-01-02 (v0.2.3, roadmap day 6)
 - E14 (`scripts/e14_regularized_stability.py`): the 52 near-Moon L2 Lyapunov stability indices with the
   regularised integrator alone, starting from JPL's data: they agree with E12's two DOP853 computations to

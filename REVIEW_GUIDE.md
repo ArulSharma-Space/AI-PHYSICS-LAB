@@ -26,7 +26,8 @@ mechanics or general relativity. Corrections are welcome and are credited.
 | PHY-C11 | Conley's transit criterion on 2000 random states | R01 §6, E07 |
 | PHY-C13, PHY-X06 | the Sun-Jupiter heteroclinic orbit and the cut-counting convention | R01 §7, E06, E06b |
 | PHY-C16, PHY-C17 | the Alcubierre energy density for any shift profile | `proofs/alcubierre_energy.md`, E09 |
-| PHY-C07, PHY-C22 | known weak points (near-Moon stability; the Sun-Earth L2 stall) | R01 §3 |
+| PHY-C07, PHY-C22 | the two former weak points, both settled on 2 Jan 2027 (near-Moon stability: E12, E14; the Sun-Earth L2 stall: E15) | R05 |
+| PHY-C30 | why the Sun-Earth L2 continuation stalled: nearly parallel periodicity equations at the fast near-Earth crossing | R05 §4, E15 |
 | PHY-C23..C25 | near-Moon stability from the far crossing; JPL's listed values differ by up to 2.4e-4 (a possible data issue, worth checking with JPL's own method) | E12 |
 
 ## How to report a correction

@@ -1,0 +1,80 @@
+{
+ "E04_lyapunov_L1": {
+  "n": 200,
+  "radius_secondary_km": 1737.1,
+  "max_overestimate_rel": 0.0006666826225016909,
+  "worst": {
+   "jpl_index": 0,
+   "jpl_C": 2.74151447391072,
+   "e04_km": 2772.8583788897945,
+   "resampled_km": 2772.8583821151055,
+   "refined_km": 2771.0109940133248,
+   "overestimate_rel": 0.0006666826225016909
+  },
+  "median_overestimate_rel": 7.378929775425647e-06,
+  "min_refined_km": 2771.0109940133248,
+  "max_abs_e04_minus_resampled_km": 3.575260052457452e-06,
+  "n_inside_radius_e04": 0,
+  "n_inside_radius_refined": 0,
+  "n_classification_changes": 0
+ },
+ "E04_lyapunov_L2": {
+  "n": 200,
+  "radius_secondary_km": 1737.1,
+  "max_overestimate_rel": 2.6613107273476544e-09,
+  "worst": {
+   "jpl_index": 108,
+   "jpl_C": 2.87492379178699,
+   "e04_km": 877.3876613335635,
+   "resampled_km": 877.3876589985623,
+   "refined_km": 877.3876589985623,
+   "overestimate_rel": 2.6613107273476544e-09
+  },
+  "median_overestimate_rel": 0.0,
+  "min_refined_km": 824.1266821024375,
+  "max_abs_e04_minus_resampled_km": 2.5483968784101307e-06,
+  "n_inside_radius_e04": 52,
+  "n_inside_radius_refined": 52,
+  "n_classification_changes": 0
+ },
+ "E04_lyapunov_sun-earth_L1": {
+  "n": 200,
+  "radius_secondary_km": 6378.0,
+  "max_overestimate_rel": 2.1137220862499362e-08,
+  "worst": {
+   "jpl_index": 51,
+   "jpl_C": 2.99918670966735,
+   "e04_km": 24156.37473015231,
+   "resampled_km": 24156.374219553694,
+   "refined_km": 24156.374219553694,
+   "overestimate_rel": 2.1137220862499362e-08
+  },
+  "median_overestimate_rel": 0.0,
+  "min_refined_km": 17043.156530085176,
+  "max_abs_e04_minus_resampled_km": 0.0006281564201344736,
+  "n_inside_radius_e04": 0,
+  "n_inside_radius_refined": 0,
+  "n_classification_changes": 0
+ },
+ "E04_lyapunov_sun-earth_L2": {
+  "n": 200,
+  "radius_secondary_km": 6378.0,
+  "max_overestimate_rel": 0.5411061275934728,
+  "worst": {
+   "jpl_index": 0,
+   "jpl_C": 2.99844742259313,
+   "e04_km": 10543.769234115018,
+   "resampled_km": 10543.769498413832,
+   "refined_km": 6841.689255093502,
+   "overestimate_rel": 0.5411061275934728
+  },
+  "median_overestimate_rel": 2.1580096014606198e-05,
+  "min_refined_km": 6841.689255093502,
+  "max_abs_e04_minus_resampled_km": 0.001096280524507165,
+  "n_inside_radius_e04": 0,
+  "n_inside_radius_refined": 0,
+  "n_classification_changes": 0
+ },
+ "E12_bin_changes": 0,
+ "runtime_s": 11.219178199768066
+}

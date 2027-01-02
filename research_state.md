@@ -4,8 +4,8 @@ Last updated: 2027-01-02.
 
 ## Where things stand
 - **ITN track:** E01-E07 done (R01). Lagrange points certified; Earth-Moon Lyapunov (L1/L2/L3) and halo
-  (L1 N, L2 S) families reproduce JPL to ~1e-11 in period; Sun-Earth Lyapunov L1 done, L2 INCOMPLETE near
-  the Earth (continuation stalls at C = 2.998804); 9:2 NRHO found and reconciled with the literature
+  (L1 N, L2 S) families reproduce JPL to ~1e-11 in period; Sun-Earth Lyapunov L1 and L2 done (L2 completed
+  on 2 Jan, E15: see below); 9:2 NRHO found and reconciled with the literature
   (units); Conley transit test 2000/2000 at C = 3.037; one validated L1->L2 connection at C = 3.03; at
   C = 3.037 KLMR's published connection (one orbit crossing the section three times; PHY-C13, PHY-X06).
 - **Lesson worth keeping (PHY-X05):** for orbits that pass close to a primary, compute the monodromy and
@@ -23,6 +23,12 @@ Last updated: 2027-01-02.
 - **Regularisation (2 Jan, E13):** `cr3bp/regularize.py` (Levi-Civita at either primary; physical STM at
   fixed time). Validated: agrees with the plain integrator away from the primaries, accurate through
   pericentres down to 0.39 m, through an exact collision (PHY-C26).
+- **Sun-Earth L2 past the stall (2 Jan, E15, day 7):** continued from the far crossing with the regularised
+  integrator AND rewritten periodicity equations G = (y, vx - (ax/vy) y): passes all 332 JPL orbits with
+  C < 2.99975 (period 4.3e-11, index 2.6e-8; PHY-C29). The stall was numerical: at the fast near-Earth
+  crossing y(tau) and vx(tau) both measure the arrival time (singular values 2.29e5 / 1.58e-2; with G
+  2.24e3 / 1.62; PHY-C30). JPL's family ends 464 km above the Earth's radius (PHY-C31). Own error PHY-X13:
+  E04's closest approaches for Sun-Earth L2 were sampled too coarsely (E15b). Block 1 report: R05.
 - **Problem set (2 Jan):** worked solutions Q1-Q10 in `problems/` (E10) and an errata of the first chat
   answers (PHY-X07..X11).
 - **Theorem T01 (2 Jan): POTENTIALLY NEW, pending expert review.** Shape-independent lower bound on the
@@ -34,10 +40,11 @@ Last updated: 2027-01-02.
 - **Open for us:** OQ-01..06 and RQ-01..11 in `open_questions/OPEN_QUESTIONS.md`.
 
 ## Next task
-Day 7 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): the Sun-Earth L2 Lyapunov family past
-its stall at C = 2.998804 (PHY-C22), then the block write-up R05. Days 4-6 were done on 2 Jan, early, at
-Arul's request. Days 1 and 2 were missed (the scheduled sessions did not run). Then follow the
-roadmap one day at a time.
+Day 8 of the daily roadmap (`roadmap/ROADMAP_90_DAYS.md`, version 3): block 2, cheaper Earth-Moon transfers.
+Open Topputo 2013, Oshima-Topputo-Yanao 2019, Belbruno-Miller 1993 and Koon et al. 2001 and record each
+one's model, constants, orbits, cost function and best published dv and flight time. Days 4-7 (block 1)
+were done on 2 Jan, early, at Arul's request (report R05). Days 1 and 2 were missed (the scheduled
+sessions did not run). Then follow the roadmap one day at a time.
 
 ## Practical notes for the next session
 - Commit and push to `main` directly (since 30 Dec 2026; the first version came in through PR #1).
@@ -59,3 +66,7 @@ roadmap one day at a time.
 - Newton from the far crossing: the residual is evaluated at the near-Moon crossing and cannot go below
   ~1e-11 (noise); stop on the step size instead (E12 `correct_C`).
 - For Planck-scale walls, write R2^2 - R1^2 as Delta (2 R1 + Delta) and use high precision (E11 lesson).
+- Periodicity equations at a FAST crossing (near a primary) measure mostly the arrival time: check the
+  singular values of the Jacobian, and use G = (y, vx - (ax/vy) y) or an event-defined section (E15).
+- Never take a closest approach from equally spaced samples: refine around each sampled minimum (E15b).
+- E15 takes 5 min; `--plot-only` redraws its figure from the stored outputs.

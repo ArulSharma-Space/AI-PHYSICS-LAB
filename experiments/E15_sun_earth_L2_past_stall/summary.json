@@ -1,0 +1,130 @@
+{
+ "mu": 3.0542e-06,
+ "lunit_km": 149597870.7,
+ "E04_last_orbit": {
+  "x0": 1.0000680649062348,
+  "vy0": 0.29508238886076427,
+  "period": 8.462304668063723,
+  "jacobi": 2.9988039004630163,
+  "stability": 390.0688496904099,
+  "vertical_trace_minus_2": -22.536933359138047,
+  "closure": 1.5693371580710862e-08
+ },
+ "stall_diagnosis": {
+  "near": {
+   "x": 1.0000680649062348,
+   "dist_km": 10639.266858811412,
+   "cond_newton": 32170396.02183861,
+   "singular_values": [
+    108464.05788196005,
+    0.04569619008159475
+   ],
+   "half_stm_max_abs": 107677.78605208061,
+   "residual": 2.6187038648650685e-13
+  },
+  "far": {
+   "x": 1.0469091673745687,
+   "dist_km": 7017968.457362084,
+   "singular_values_plain_form": [
+    228968.05510431158,
+    0.01584952535869995
+   ],
+   "singular_values_timing_corrected": [
+    2238.3873134208134,
+    1.6212721426486914
+   ],
+   "cond_newton_plain_form": 105657924.27716862,
+   "cond_newton_timing_corrected": 483203.6742239514,
+   "half_stm_max_abs": 202123.51243714077,
+   "newton_iterations": 2,
+   "newton_stop": "step",
+   "moved": 1.603517318926606e-11
+  }
+ },
+ "continuation": {
+  "n_orbits": 459,
+  "steps": 458,
+  "C_range": [
+   2.9983754688524757,
+   2.9997602888258657
+  ],
+  "near_dist_km_range": [
+   6330.237034251311,
+   86320.89540045809
+  ],
+  "max_closure": 5.89680197379887e-11,
+  "final_ds": null
+ },
+ "comparison": {
+  "n_jpl_below_2.99975": 332,
+  "n_converged": 332,
+  "n_in_range": 332,
+  "jpl_lists": {
+   "far": 332,
+   "near": 0
+  },
+  "T_rel": {
+   "n": 332,
+   "max": 4.274254908369141e-11,
+   "median": 6.631791034946758e-12
+  },
+  "state_diff": {
+   "n": 332,
+   "max": 2.6866078806087046e-11,
+   "median": 8.163053566434542e-13
+  },
+  "nu_rel_vs_jpl": {
+   "n": 332,
+   "max": 2.5919467007957122e-08,
+   "median": 1.9201504658708323e-09
+  },
+  "nu_lc_vs_plain_rel": {
+   "n": 332,
+   "max": 1.7601195525934082e-08,
+   "median": 3.3683956077958045e-10
+  },
+  "near_dist_km_range": [
+   6841.6892395504365,
+   83234.06748171349
+  ],
+  "by_e04_status": {
+   "ok": {
+    "n": 1,
+    "n_errors": 0,
+    "T_rel_max": 1.2590665797683566e-11,
+    "state_diff_max": 5.853789675214216e-13,
+    "nu_rel_vs_jpl_max": 2.255885266614237e-09
+   },
+   "failed": {
+    "n": 50,
+    "n_errors": 0,
+    "T_rel_max": 2.062896732859075e-11,
+    "state_diff_max": 1.0741477152187429e-11,
+    "nu_rel_vs_jpl_max": 9.903256438826083e-09
+   },
+   "beyond_stall": {
+    "n": 7,
+    "n_errors": 0,
+    "T_rel_max": 3.4413014427304924e-11,
+    "state_diff_max": 2.684898137150782e-11,
+    "nu_rel_vs_jpl_max": 1.6232931990410464e-08
+   },
+   "not_sampled": {
+    "n": 274,
+    "n_errors": 0,
+    "T_rel_max": 4.274254908369141e-11,
+    "state_diff_max": 2.6866078806087046e-11,
+    "nu_rel_vs_jpl_max": 2.5919467007957122e-08
+   }
+  }
+ },
+ "earth_radius": {
+  "radius_km": 6378.0,
+  "n_family_orbits_inside": 1,
+  "C_at_radius": 2.998382519103842,
+  "jpl_smallest_C": 2.99844742259313,
+  "jpl_smallest_C_near_dist_km": 6841.6892395504365,
+  "jpl_smallest_C_altitude_km": 463.68923955043647
+ },
+ "runtime_s": 282.74469661712646
+}
